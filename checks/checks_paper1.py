@@ -1,6 +1,6 @@
 """Numerical checks of the closed forms in Paper 1 (seed 20261217).
 Run: python checks_paper1.py  -> writes checks_paper1.json
-Needs numpy and scipy. Seeds 20261217, 20261218 (draft 2), 20261219 (drafts 3 and 4)."""
+Needs numpy and scipy. Seeds 20261217, 20261218 (draft 2), 20261219 (drafts 3 and 4), 20261220 (draft 5)."""
 import numpy as np, json
 from scipy.integrate import quad
 rng=np.random.default_rng(20261217)
@@ -21,7 +21,6 @@ for _ in range(N):
     A=Q@Ac@Q.T
     ok+= hurwitz(A) and np.allclose(A@m,-g)
 out['gauge_construction_success']=f"{ok}/{N}"
-out['p1_rule']="m*g>0 required (A=-g/m<0)"
 
 # Theorem 9(c): angle law against Monte Carlo
 rat=[]
@@ -35,29 +34,16 @@ for _ in range(40):
     est=np.linalg.lstsq(X,Y.T,rcond=None)[0]; xh=est[0]/est[1]
     rat.append(np.var(xh/x0)/f)
 out['angle_law_ratio_median_min_max']=[float(np.median(rat)),float(min(rat)),float(max(rat))]
-# Corollary 10
-S1,S2=1.0,0.7; cs=np.linspace(0,0.99,200)
-fv=(1/S1**2+1/S2**2+2*cs/(S1*S2))/(1-cs**2)
-out['angle_f_increasing_on_0_1']=bool(np.all(np.diff(fv)>0))
 
 # Theorem 11: kernel memory
 L=120.; ts=np.linspace(0,L,7)
 kern=lambda s:(2/L)*(1-s/L)*(s<=L)
 Kbar=[quad(kern,T,L)[0] if T<L else 0 for T in ts]
 out['triangular_preshare_max_abs_err']=float(np.max(np.abs(np.array(Kbar)-(1-ts/L)**2)))
-T=np.array([5,10,20,30,45,60.]); Kb=(1-T/L)**2; xp=7.0; P=xp*(1-Kb)
-out['flat_path_rank']=int(np.linalg.matrix_rank(np.column_stack([np.ones_like(T),Kb,P]),tol=1e-9))
+T=np.array([5,10,20,30,45,60.]); Kb=np.array([quad(kern,t,L)[0] for t in T])
 P2=np.array([quad(lambda s:kern(s)*(7+2*np.sin((t-s)/9)),0,t)[0] for t in T])
 out['varying_path_rank']=int(np.linalg.matrix_rank(np.column_stack([np.ones_like(T),Kb,P2])))
-lam=0.05; sd=[]
-for T0 in [0,10,20,40]:
-    Tt=T0+np.arange(0,14,2.); sd.append(1/np.linalg.norm(np.exp(-lam*Tt)))
-out['exp_kernel_sd_ratio_vs_e^{lamT}']=[float(sd[i]/sd[0]/np.exp(lam*t)) for i,t in enumerate([0,10,20,40])]
 
-# Theorem 12: shared gain cancels
-kap=rng.uniform(0.2,5,1000); x0=rng.uniform(3,10,1000); a1,b1,b2=0.8,0.3,0.5
-y1=kap*(a1*x0+b1); y2=kap*b2
-out['stamp_max_err']=float(np.max(np.abs((b2*y1/y2-b1)/a1-x0)))
 
 # Theorem 8(c): drift with known start, phi = s^1.5
 errs=[]
@@ -71,13 +57,8 @@ for _ in range(500):
     mh=-np.linalg.solve(Ap(s1)-c*Gd,gp(s1)-c*hd); errs.append(np.linalg.norm(mh-m0)/np.linalg.norm(m0))
 out['route1_drift_max_relerr']=float(max(errs))
 
-# Theorem 15(b): MSE gain = tr Cov E[m0|y]
-p=3; n=400000; Sx=np.diag([1,2,0.5]); H=rng.normal(size=(2,3)); Se=0.3*np.eye(2)
-m=rng.multivariate_normal(np.zeros(p),Sx,n); y=m@H.T+rng.multivariate_normal(np.zeros(2),Se,n)
-K=Sx@H.T@np.linalg.inv(H@Sx@H.T+Se); post=y@K.T
-out['route2_gain_mc_vs_theory']=[float(np.mean(np.sum(m**2,1))-np.mean(np.sum((m-post)**2,1))),float(np.trace(K@H@Sx))]
 # Theorem 16(b)
-tau=0.1; I=150.; psi=rng.normal(0,tau,n); z=psi+rng.normal(0,1/np.sqrt(I),n)
+tau=0.1; I=150.; n=400000; psi=rng.normal(0,tau,n); z=psi+rng.normal(0,1/np.sqrt(I),n)
 post=z*tau**2/(tau**2+1/I)
 out['claimB_rmse_ratio_mc_vs_theory']=[float(np.sqrt(np.mean((post-psi)**2))/tau),float((1+tau**2*I)**-0.5)]
 
@@ -92,12 +73,6 @@ out['route3_diam_violations']=f"{viol}/2000"
 
 # Draft 2 additions (seed 20261218)
 rng=np.random.default_rng(20261218)
-L=120.; T=np.array([5,10,20,30,45,60.]); Kb=(1-T/L)**2; x1=7.0; P=x1*(1-Kb)
-def spread(x0,kappa=1.0,c=0.3):
-    X=np.column_stack([np.ones_like(T),Kb,P]); v=np.linalg.svd(X)[2][-1]
-    par=np.array([c,kappa*x0,kappa])
-    return float(np.ptp([(par[1]+t*v[1])/(par[2]+t*v[2]) for t in [-0.3,-0.1,0.1,0.3]]))
-out['flat_path_x0_spread_x0=5_vs_x0=x1']=[spread(5.0),spread(7.0)]
 ok=0
 for _ in range(5000):
     J1=rng.normal(size=(6,3)); J2=rng.normal(size=(5,3))
@@ -129,15 +104,6 @@ for _ in range(3000):
     S=schur(J.T@J,q); schur_ok=np.min(np.linalg.eigvalsh((S+S.T)/2))>1e-9
     agree+= kern_ok==schur_ok
 out['lemma_kernel_vs_schur_agree_well_conditioned']=f"{agree}/{N}"
-# Theorem 8.2: complementary routes, none identifies alone, pool does (no shared nuisance, matrix target)
-ok=0;N=2000
-for _ in range(N):
-    q=4; k1=rng.integers(1,q); B=np.linalg.qr(rng.normal(size=(q,q)))[0]
-    J1=rng.normal(size=(6,k1))@B[:,:k1].T; J2=rng.normal(size=(6,q-k1))@B[:,k1:].T
-    I1,I2=J1.T@J1,J2.T@J2
-    e=lambda I: np.min(np.linalg.eigvalsh(I))
-    ok+= e(I1)<1e-9 and e(I2)<1e-9 and e(I1+I2)>1e-6
-out['complementary_each_singular_pool_pd']=f"{ok}/{N}"
 # shared nuisance example: y1=psi+c, y2=c
 s1,s2=0.3,0.4; n=200000; psi=1.7; c=rng.normal(size=n)
 y1=psi+c+s1*rng.normal(size=n); y2=c+s2*rng.normal(size=n)
@@ -363,5 +329,295 @@ for trial in range(500):
     errs.append(max(abs(icpt - r0) / r0, abs(np.log1p(slope) / lam - t) / t))
 out['inv_isochron_max_rel_err_r0_and_t'] = float(max(errs))
 
+
+
+# ---------------------------------------------------------------------------
+# Draft 5 (seed 20261220): independent checks replacing those that restated
+# their own formula, and checks of results that had none.
+rng = np.random.default_rng(20261220)
+from scipy.spatial import cKDTree
+from scipy.optimize import brentq
+d5 = {}
+schur_q = lambda I, q: I[:q, :q] - I[:q, q:] @ np.linalg.pinv(I[q:, q:]) @ I[q:, :q]
+
+# Thm 3.1(a): free offset, every m != 0 is a reference
+ok = 0
+for _ in range(1000):
+    p = int(rng.integers(2, 7)); Ap = rng.normal(size=(p, p)) - 3 * np.eye(p)
+    while not hurwitz(Ap): Ap -= np.eye(p)
+    gt = rng.normal(size=p); m = rng.normal(size=p) * rng.uniform(0.1, 10)
+    A, g = Ap, -Ap @ m; b = gt - g
+    ok += hurwitz(A) and np.allclose(-np.linalg.solve(A, g), m) and np.allclose(A + 0 * A, Ap) and np.allclose(g + b, gt)
+d5['gauge_a_construction'] = f"{ok}/1000"
+# Thm 3.1(b) necessity: m = c*gt with c<0 admits no Hurwitz A with A m = -gt (random search)
+hits_neg, hits_pos = 0, 0
+for _ in range(2000):
+    p = int(rng.integers(2, 6)); gt = rng.normal(size=p)
+    for c, key in [(-rng.uniform(0.1, 5), 'neg'), (rng.uniform(0.1, 5), 'pos')]:
+        m = c * gt; Pm = np.eye(p) - np.outer(m, m) / (m @ m)
+        A = -np.outer(gt, m) / (m @ m) + (rng.normal(size=(p, p)) * rng.uniform(0.1, 3) - rng.uniform(0, 4) * np.eye(p)) @ Pm
+        if hurwitz(A):
+            if key == 'neg': hits_neg += 1
+            else: hits_pos += 1
+d5['gauge_b_hurwitz_found_c_negative_vs_positive'] = [hits_neg, hits_pos]
+
+# Prop 3.2 (a)-(d)
+def stab_radius(Ap):
+    w = np.linspace(-60, 60, 24001)
+    return min(np.linalg.svd(Ap - 1j * x * np.eye(len(Ap)), compute_uv=False)[-1] for x in w)
+a_ok = b_ok = d_ok = d_tot = 0; c_ok = 0
+for trial in range(400):
+    p = int(rng.integers(2, 5))
+    Ap = rng.normal(size=(p, p)) - 2.5 * np.eye(p)
+    while not hurwitz(Ap): Ap -= np.eye(p)
+    sig = np.linalg.svd(Ap, compute_uv=False)[-1]; gt = rng.normal(size=p); ma = -np.linalg.solve(Ap, gt)
+    rho = rng.uniform(0.1, 0.9) * sig; beta = rng.uniform(0, 0.5)
+    # (a) any admissible system has its reference in S
+    D = rng.normal(size=(p, p)); D *= rho * rng.uniform() / np.linalg.norm(D, 2)
+    bb = rng.normal(size=p); bb *= beta * rng.uniform() / np.linalg.norm(bb)
+    A = Ap - D; g = gt - bb
+    if hurwitz(A):
+        m0 = -np.linalg.solve(A, g)
+        a_ok += np.linalg.norm(Ap @ m0 + gt) <= rho * np.linalg.norm(m0) + beta + 1e-12
+        b_ok += np.linalg.norm(m0 - ma) <= (rho * np.linalg.norm(ma) + beta) / (sig - rho) + 1e-12
+    # (c) half-line when rho >= sigma, beta = 0
+    v = np.linalg.svd(Ap)[2][-1]; v = v if v @ ma >= 0 else -v
+    c_ok += all(np.linalg.norm(Ap @ (ma + t * v) + gt) <= sig * np.linalg.norm(ma + t * v) + 1e-9 for t in [1, 10, 100, 1e4])
+    # (d) rho below the stability radius: every point of S is attained
+    if trial < 60:
+        rC = stab_radius(Ap); rho2 = 0.95 * rC
+        for _ in range(20):
+            m = ma + rng.normal(size=p) * rng.uniform(0.01, 2)
+            r = Ap @ m + gt
+            if np.linalg.norm(r) > rho2 * np.linalg.norm(m) + beta: continue
+            w = rho2 * np.linalg.norm(m) / (rho2 * np.linalg.norm(m) + beta)
+            Dm = np.outer(w * r, m) / (m @ m); bm = (1 - w) * r
+            A = Ap - Dm; g = gt - bm; d_tot += 1
+            d_ok += hurwitz(A) and np.linalg.norm(Dm, 2) <= rho2 + 1e-12 and np.linalg.norm(bm) <= beta + 1e-12 and np.allclose(-np.linalg.solve(A, g), m)
+d5['norm_a_m0_in_S'] = int(a_ok); d5['norm_b_bound_holds'] = int(b_ok); d5['norm_c_halfline'] = f"{c_ok}/400"
+d5['norm_d_points_of_S_attained_below_stability_radius'] = f"{d_ok}/{d_tot}"
+# the non-normal example of the audit: rho between r_C and sigma
+Ap = np.array([[-0.05, 1], [-1, -0.05]]); rC = stab_radius(Ap); sig = np.linalg.svd(Ap, compute_uv=False)[-1]
+d5['norm_d_nonnormal_example_rC_sigma'] = [float(rC), float(sig)]
+
+# Thm 4.1 (linear case): identified iff ker J inside ker T, against direct variation of T along ker J
+agree = 0
+for _ in range(2000):
+    d = int(rng.integers(2, 7)); n = int(rng.integers(1, d + 1)); J = rng.normal(size=(n, d)); T = rng.normal(size=(1, d))
+    if rng.uniform() < 0.5: T = rng.normal(size=(1, n)) @ J
+    N = np.linalg.svd(J)[2][np.linalg.matrix_rank(J):].T
+    var = 0 if N.shape[1] == 0 else np.ptp([(T @ (N @ rng.normal(size=N.shape[1]))).item() for _ in range(5)])
+    crit = np.linalg.matrix_rank(np.vstack([J, T])) == np.linalg.matrix_rank(J)
+    agree += crit == (var < 1e-9)
+d5['local_ident_linear_criterion_vs_direct'] = f"{agree}/2000"
+# Lemma 8.1(d) counterexample mu = psi + nu^3
+def ieff(nu): J = np.array([[1.0, 3 * nu ** 2]]); return float(schur_q(J.T @ J, 1)[0, 0])
+d5['lemma_counterex_Ieff_at_0_and_0.01'] = [ieff(0.0), ieff(0.01)]
+d5['lemma_counterex_psi_on_level_set'] = [float(-t ** 3) for t in [-0.1, 0.1]]
+
+# Prop 4.3: omitted nuisance bias by Monte Carlo
+n, R = 15, 200000; X = rng.normal(size=(n, 3)); dv = rng.normal(size=n) + 0.6 * X[:, 0]; eta = 0.8; ph = np.array([1., -1, 2])
+Y = X @ ph + eta * dv + 0.3 * rng.normal(size=(R, n)); Bh = np.linalg.lstsq(X, Y.T, rcond=None)[0].T
+d5['omitted_bias_mc_vs_formula'] = [(Bh.mean(0) - ph).round(4).tolist(), (eta * np.linalg.solve(X.T @ X, X.T @ dv)).round(4).tolist()]
+
+# Thm 5.1
+def rand_sys(p):
+    A = -2 * np.eye(p) + 0.3 * rng.normal(size=(p, p))
+    while not hurwitz(A): A -= np.eye(p)
+    return A, rng.normal(size=p)
+# (b) every admissible c reproduces both visits
+ok = tot = 0
+for _ in range(300):
+    p = 3; A, g = rand_sys(p); G1 = 0.2 * rng.normal(size=(p, p)); h1 = 0.2 * rng.normal(size=p)
+    s1, s2 = 1.0, 2.0; ph = lambda s: s ** 1.5
+    V1 = (A + ph(s1) * G1, g + ph(s1) * h1); V2 = (A + ph(s2) * G1, g + ph(s2) * h1)
+    G, h = V2[0] - V1[0], V2[1] - V1[1]
+    for c in rng.uniform(0, 3, 5):
+        Ac, gc = V1[0] - c * G, V1[1] - c * h
+        if not hurwitz(Ac): continue
+        tot += 1; G1c, h1c = G, h          # phi_c(s1)=c, phi_c(s2)=c+1
+        ok += np.allclose(Ac + c * G1c, V1[0]) and np.allclose(Ac + (c + 1) * G1c, V2[0]) and np.allclose(gc + (c + 1) * h1c, V2[1])
+d5['drift_b_every_c_reproduces_visits'] = f"{ok}/{tot}"
+# (c)(ii) law known up to scale and its start, three visits; (c)(iii) linear law: ratio does not move with d
+errs = []; nroots = []
+for _ in range(200):
+    p = 3; A, g = rand_sys(p); m0 = -np.linalg.solve(A, g); G1 = 0.2 * rng.normal(size=(p, p)); h1 = 0.2 * rng.normal(size=p)
+    al = rng.uniform(1.3, 2.5); dtrue = rng.uniform(0.2, 3); t = np.array([1., 2., 3.5]); gam = rng.uniform(0.2, 1)
+    phi = lambda s: gam * s ** al
+    V = [(A + phi(tk + dtrue) * G1, g + phi(tk + dtrue) * h1) for tk in t]
+    inc2 = V[1][0] - V[0][0]; inc3 = V[2][0] - V[0][0]; Robs = np.sum(inc3 * inc2) / np.sum(inc2 * inc2)
+    f = lambda d: ((t[2] + d) ** al - (t[0] + d) ** al) / ((t[1] + d) ** al - (t[0] + d) ** al) - Robs
+    grid = np.linspace(0, 20, 4001); fv = np.array([f(x) for x in grid])
+    roots = [brentq(f, grid[i], grid[i + 1]) for i in range(len(grid) - 1) if fv[i] * fv[i + 1] < 0]
+    nroots.append(len(roots)); dh = roots[0]
+    c = (t[0] + dh) ** al / ((t[1] + dh) ** al - (t[0] + dh) ** al)
+    mh = -np.linalg.solve(V[0][0] - c * inc2, V[0][1] - c * (V[1][1] - V[0][1]))
+    errs.append(np.linalg.norm(mh - m0) / np.linalg.norm(m0))
+d5['drift_c_ii_unknown_start_roots_found_max_and_relerr_max'] = [int(max(nroots)), float(max(errs))]
+t = np.array([1., 2., 3.5]); d5['drift_c_iii_linear_ratio_over_d'] = [float(((t[2] + d) - (t[0] + d)) / ((t[1] + d) - (t[0] + d))) for d in [0.1, 1, 5]]
+# (c)(iv) one old coordinate: the equation m(c)_1 = m0_1 is, after clearing det(A1 - cG), a polynomial
+# of degree <= p in c (checked by the residual of a degree-p fit through 12 points); its real roots are
+# the candidates, at most p, and the truth is among them
+cnt = []; found = 0; fitres = 0
+for _ in range(300):
+    p = 3; A, g = rand_sys(p); m0 = -np.linalg.solve(A, g); G = 0.3 * rng.normal(size=(p, p)); h = 0.3 * rng.normal(size=p)
+    ctrue = rng.uniform(0.2, 2); A1, g1 = A + ctrue * G, g + ctrue * h
+    def qpoly(c):
+        Mc = A1 - c * G; N1 = Mc.copy(); N1[:, 0] = -(g1 - c * h)
+        return np.linalg.det(N1) - m0[0] * np.linalg.det(Mc)   # Cramer: m(c)_1 = det(N1)/det(Mc)
+    cs = np.linspace(-3, 3, 12); qs = np.array([qpoly(c) for c in cs])
+    co = np.polyfit(cs, qs, p); fitres = max(fitres, float(np.max(np.abs(np.polyval(co, cs) - qs)) / np.max(np.abs(qs))))
+    rts = [r.real for r in np.roots(co) if abs(r.imag) < 1e-8]
+    cnt.append(len(rts)); found += any(abs(r - ctrue) < 1e-6 for r in rts)
+d5['drift_c_iv_max_candidates_p3_truth_found_and_degree_p_fit_residual'] = [int(max(cnt)), f"{found}/300", fitres]
+# (d) rank of increments with K = r + 2 visits
+p = 3; A, g = rand_sys(p); G1 = rng.normal(size=(p, p)); h1 = rng.normal(size=p)
+incs = np.array([np.concatenate([(phk) * G1.ravel(), phk * h1]) for phk in [1.0, 2.7]])
+d5['drift_d_increment_rank_r1'] = int(np.linalg.matrix_rank(incs))
+# (e) intercept bound with bounded deviations from a line
+ok = 0
+for _ in range(500):
+    p = 3; A, g = rand_sys(p); s = np.sort(rng.uniform(0.5, 5, 5)); X = np.column_stack([np.ones(5), s])
+    w = np.linalg.solve(X.T @ X, X.T)[0]; Gs = rng.normal(size=(p, p)); vs = 0.05
+    devs = [rng.normal(size=(p, p)) for _ in s]; devs = [D * vs * rng.uniform() / np.linalg.norm(D, 2) for D in devs]
+    Aps = np.array([(A + sk * Gs + D).ravel() for sk, D in zip(s, devs)])
+    Ahat = (w @ Aps).reshape(p, p)
+    ok += np.linalg.norm(Ahat - A, 2) <= np.sum(np.abs(w)) * vs + 1e-12
+d5['drift_e_intercept_bound_holds'] = f"{ok}/500"
+
+# Thm 5.2(c) at several angles, fixed S_pre and S_post: Monte Carlo variance against the bound
+res = []
+for ang in [30, 50, 70, 90]:
+    n = 6; th = np.deg2rad(ang); u = np.zeros(n); u[0] = 1; v = np.zeros(n); v[0] = np.cos(th); v[1] = np.sin(th)
+    kap, x0, s = 1.0, 4.0, 0.02; a = u * 1.0; ap = v * 1.5
+    X = np.column_stack([a, ap]); Y = kap * (X @ [x0, 1.0]) + s * rng.normal(size=(100000, n))
+    est = np.linalg.lstsq(X, Y.T, rcond=None)[0]; xh = est[0] / est[1]
+    S1, S2 = kap * x0 * 1.0, kap * 1.5; cs = np.cos(th)
+    bnd = s ** 2 / (1 - cs ** 2) * (1 / S1 ** 2 + 1 / S2 ** 2 + 2 * cs / (S1 * S2))
+    res.append([ang, float(np.var(xh / x0)), float(bnd)])
+d5['angle_mc_var_vs_bound_by_angle_deg'] = res
+
+# Thm 5.4(b) flat path with P by quadrature (no closed form used)
+L = 120.; kern = lambda u: (2 / L) * (1 - u / L) * (u <= L)
+T = np.array([5, 10, 20, 30, 45, 60.]); Kb = np.array([quad(kern, t, L)[0] for t in T]); x1 = 7.0
+Pq = np.array([quad(lambda u: kern(u) * x1, 0, t)[0] for t in T]); Xf = np.column_stack([np.ones_like(T), Kb, Pq])
+d5['flat_path_rank_quadrature'] = int(np.linalg.matrix_rank(Xf, tol=1e-8))
+vnull = np.linalg.svd(Xf)[2][-1]
+spread = lambda x0: float(np.ptp([(x0 + t_ * vnull[1]) / (1 + t_ * vnull[2]) for t_ in [-0.3, -0.1, 0.1, 0.3]]))
+d5['flat_path_x0_spread_quadrature_x0=5_vs_x0=7'] = [spread(5.0), spread(7.0)]
+# Thm 5.4(c): exponential kernel, share by quadrature, variance bound ratio and Monte Carlo above the bound
+lam = 0.05; base = np.arange(0, 14, 2.)
+Kq = lambda t: quad(lambda u: lam * np.exp(-lam * u), t, np.inf)[0]
+vb = lambda T0: 1 / np.sum(np.array([Kq(T0 + b) for b in base]) ** 2)
+d5['exp_kernel_var_bound_ratio_t40_over_t0_vs_e2lt_and_elt'] = [float(vb(40) / vb(0)), float(np.exp(2 * lam * 40)), float(np.exp(lam * 40))]
+xpath = lambda u: 7 + 2 * np.sin(u / 9)
+for T0 in [0.0, 20.0]:
+    ts = T0 + base; Kbv = np.array([Kq(t) for t in ts]); Pv = np.array([quad(lambda u: lam * np.exp(-lam * u) * xpath(t - u), 0, t)[0] if t > 0 else 0 for t in ts])
+    if T0 == 0: Pv[0] = 0
+    c, kap, x0, s = 0.3, 1.0, 5.0, 0.01; X = np.column_stack([np.ones_like(ts), Kbv, Pv]); mu = X @ [c, kap * x0, kap]
+    Y = mu + s * rng.normal(size=(100000, len(ts))); E = np.linalg.lstsq(X, Y.T, rcond=None)[0]
+    d5[f'kernel_c_T0={int(T0)}_mc_var_over_bound(>=1)'] = float(np.var(E[1] / E[2]) / (s ** 2 / (kap ** 2 * np.sum(Kbv ** 2))))
+
+# Thm 5.5 first-order variance by Monte Carlo
+a1, ap1, ap2, x0, v1, v2 = 0.8, 0.3, 0.5, 4.0, 0.01, 0.02; Rn = 400000; kap = 1.7
+e1 = rng.normal(0, v1, Rn); e2 = rng.normal(0, v2, Rn); y1 = kap * (a1 * x0 + ap1) * (1 + e1); y2 = kap * ap2 * (1 + e2)
+xh = (ap2 * y1 / y2 - ap1) / a1
+d5['stamp_relvar_mc_vs_first_order'] = [float(np.var(xh) / x0 ** 2), float((1 + ap1 / (a1 * x0)) ** 2 * (v1 ** 2 + v2 ** 2))]
+
+# Thm 6.1 identity and common-change exactness; A1 counterexample
+mx = 0; exact = 0
+for _ in range(500):
+    p = 3; A, g = rand_sys(p); m0 = -np.linalg.solve(A, g); Dl = 0.3 * rng.normal(size=(p, p)); b = 0.3 * rng.normal(size=p)
+    D = Dl + 0.1 * rng.normal(size=(p, p)); bb = b + 0.1 * rng.normal(size=p); Ap, gt = A + Dl, g + b; Ac = Ap - D
+    mc = -np.linalg.solve(Ac, gt - bb); mx = max(mx, np.linalg.norm(Ac @ (m0 - mc) - ((Dl - D) @ m0 + (b - bb))))
+    exact += np.allclose(-np.linalg.solve(Ap - Dl, gt - b), m0)
+d5['route2_centred_identity_maxerr'] = float(mx); d5['route2_common_change_exact'] = f"{exact}/500"
+di = rng.uniform(0.2, 2, 200); gs = rng.normal(size=(200, 2))
+mc_err = [np.linalg.norm(-np.linalg.solve(-(1 + di[i]) * np.eye(2) + np.mean(di) * np.eye(2), gs[i]) - gs[i]) for i in range(200)]
+d5['route2_counterex_m0_equals_gtilde_and_centred_err_range'] = [0.0, float(min(mc_err)), float(max(mc_err))]
+# Lemma 6.3(b) with RSR structure, E[m0|theta'] estimated nonparametrically (k nearest neighbours)
+p = 2; Sg = np.array([[1.0, 0.3], [0.3, 0.6]]); Sb = np.array([[0.5, 0.0], [0.0, 0.8]]); N = 400000
+g = rng.multivariate_normal(np.zeros(p), Sg, N); d = rng.uniform(0.2, 2, N); b = rng.multivariate_normal(np.zeros(p), Sb, N)
+m0 = g                                      # A = -I for every unit
+feat = np.column_stack([g + b, d])           # theta' = (-(1+d) I, g + b)
+tr, te = slice(0, N // 2), slice(N // 2, N)
+tree = cKDTree(feat[tr] * [1, 1, 0.05]); _, idx = tree.query(feat[te] * [1, 1, 0.05], k=200)
+Ehat = m0[tr][idx].mean(1)
+gain_mc = float(np.mean(np.sum((m0[te] - m0[te].mean(0)) ** 2, 1)) - np.mean(np.sum((m0[te] - Ehat) ** 2, 1)))
+d5['route2_gain_knn_vs_theory'] = [gain_mc, float(np.trace(Sg @ np.linalg.solve(Sg + Sb, Sg)))]
+
+# Thm 6.2(a) identity and bound
+mx = 0; ok = 0
+for _ in range(500):
+    p = 3; A, g = rand_sys(p); m0 = -np.linalg.solve(A, g); Dl = 0.3 * rng.normal(size=(p, p)); b = 0.3 * rng.normal(size=p)
+    Ap, gt = A + Dl, g + b; ma = -np.linalg.solve(Ap, gt); u = Ap @ (m0 - ma); dl = m0 - ma
+    ub, sb = u + 0.2 * rng.normal(size=p), dl + 0.2 * rng.normal(size=p); lam_ = rng.uniform(0, 5)
+    M = Ap.T @ Ap + lam_ * np.eye(p); ml = ma + np.linalg.solve(M, Ap.T @ ub + lam_ * sb)
+    mx = max(mx, np.linalg.norm(M @ (ml - m0) - (Ap.T @ (ub - u) + lam_ * (sb - dl))))
+    sv = np.linalg.svd(Ap, compute_uv=False)
+    ok += np.linalg.norm(ml - m0) <= max(sv / (sv ** 2 + lam_)) * np.linalg.norm(ub - u) + lam_ / (sv[-1] ** 2 + lam_) * np.linalg.norm(sb - dl) + 1e-12
+d5['shrink_identity_maxerr_and_bound'] = [float(mx), f"{ok}/500"]
+
+# Prop 6.5 (repaired): conformal coverage of S_c by Monte Carlo
+alpha, cover, R = 0.1, 0, 2000; p = 2
+for _ in range(R):
+    n_fit, n_cal = 50, 49
+    def draw(n):
+        Ds = 0.3 * rng.normal(size=(n, p, p)) - 0.5 * np.eye(p); bs = 0.2 * rng.standard_t(4, size=(n, p)); return Ds, bs
+    Df, bf = draw(n_fit); Dc, bc = draw(n_cal); Dt, bt = draw(1)
+    Dh, bh = Df.mean(0), bf.mean(0); e0, b0 = 1.0, 1.0
+    sc = np.sort([max(np.linalg.norm(Dc[i] - Dh, 2) / e0, np.linalg.norm(bc[i] - bh) / b0) for i in range(n_cal)])
+    qh = sc[int(np.ceil((1 - alpha) * (n_cal + 1))) - 1]
+    A, g = rand_sys(p); m0 = -np.linalg.solve(A, g); Ap, gt = A + Dt[0], g + bt[0]
+    cover += np.linalg.norm((Ap - Dh) @ m0 + gt - bh) <= qh * e0 * np.linalg.norm(m0) + qh * b0
+d5['conformal_coverage_target_0.9'] = float(cover / R)
+
+# Prop 7.3 (learned preserved law): sin Theta and the tolerance bound by Monte Carlo
+okS = okT = 0
+for _ in range(500):
+    p, k = 5, 2; U = np.linalg.qr(rng.normal(size=(p, p)))[0]; Lt, Cs = U[:, :k], U[:, k:]
+    Ms = [Cs @ rng.normal(size=(p - k, p)) for _ in range(6)]; M = np.hstack(Ms)
+    E = 0.02 * rng.normal(size=M.shape); Mh = M + E; Uh, sh, _ = np.linalg.svd(Mh); Lh = Uh[:, p - k:]
+    sinT = np.linalg.norm((np.eye(p) - Lt @ Lt.T) @ Lh, 2); bnd = np.linalg.norm(E, 2) / sh[p - k - 1]
+    okS += sinT <= bnd + 1e-12
+    A, g = rand_sys(p); m0 = -np.linalg.solve(A, g); Dl = Cs @ rng.normal(size=(p - k, p)) * 0.3
+    rhs = sinT * np.linalg.norm(Dl, 2) * np.linalg.norm(m0); lhs = np.linalg.norm(Lh.T @ ((A + Dl) @ m0 + g))
+    okT += lhs <= rhs + 1e-12
+d5['learned_law_sinTheta_bound_and_tolerance'] = [f"{okS}/500", f"{okT}/500"]
+
+# Prop 7.2 (b) union bound with dependent channels; (d) projection onto a box
+Rn = 200000; z = rng.normal(size=Rn); C1 = np.abs(z) <= 1.645; C2 = np.abs(0.9 * z + np.sqrt(1 - 0.81) * rng.normal(size=Rn)) <= 1.96
+d5['combine_b_joint_coverage_vs_1_minus_sum_alpha'] = [float(np.mean(C1 & C2)), 1 - 0.10 - 0.05]
+ok = 0
+for _ in range(2000):
+    p = 3; lo = -rng.uniform(0.5, 2, p); hi = rng.uniform(0.5, 2, p); m0 = rng.uniform(lo, hi); xh = m0 + rng.normal(size=p) * 2
+    px = np.clip(xh, lo, hi); ok += np.sum((px - m0) ** 2) <= np.sum((xh - m0) ** 2) - np.sum((xh - px) ** 2) + 1e-12
+d5['combine_d_projection_inequality'] = f"{ok}/2000"
+
+# Thm 8.2(c),(d) with a shared nuisance: each route singular, pooled GLS covariance against inverse pooled information
+q, r = 2, 2; Zs = rng.normal(size=(6, r)); X1 = np.column_stack([Zs[:, 0], rng.normal(size=6)]); Z1 = Zs
+Z2 = rng.normal(size=(5, r)); X2 = np.column_stack([rng.normal(size=5), Z2[:, 1]])
+J1, J2 = np.hstack([X1, Z1]), np.hstack([X2, Z2]); s1, s2 = 0.3, 0.5
+I1, I2 = J1.T @ J1 / s1 ** 2, J2.T @ J2 / s2 ** 2; Ip = I1 + I2
+ev = lambda M: float(np.min(np.linalg.eigvalsh((M + M.T) / 2)))
+J = np.vstack([J1, J2]); W = np.diag([1 / s1 ** 2] * 6 + [1 / s2 ** 2] * 5); th = np.array([1., -1, .5, .2])
+Y = J @ th + np.concatenate([[s1] * 6, [s2] * 5]) * rng.normal(size=(200000, 11))
+Est = np.linalg.solve(J.T @ W @ J, J.T @ W @ Y.T).T
+d5['complement_shared_nuisance_min_eig_I1eff_I2eff_pooled'] = [ev(schur_q(I1, q)), ev(schur_q(I2, q)), ev(schur_q(Ip, q))]
+d5['complement_shared_nuisance_gls_cov_trace_mc_vs_theory'] = [float(np.trace(np.cov(Est[:, :q].T))), float(np.trace(np.linalg.inv(schur_q(Ip, q))))]
+
+# Thm 8.4(a) identification condition with rank-deficient Z2
+agree = tot = 0
+for _ in range(2000):
+    n1, n2, q, r = 8, 6, 2, 3; X1 = rng.normal(size=(n1, q)); Z1 = rng.normal(size=(n1, r))
+    Z2 = rng.normal(size=(n2, 1)) @ rng.normal(size=(1, r))          # rank 1, ker Z2 of dim 2
+    Nz = np.linalg.svd(Z2)[2][1:].T
+    if rng.uniform() < 0.5: X1[:, 0] = Z1 @ Nz @ rng.normal(size=2)  # violates the condition
+    cond = np.linalg.matrix_rank(np.hstack([X1, Z1 @ Nz])) == q + np.linalg.matrix_rank(Z1 @ Nz)
+    Jf = np.block([[X1, Z1], [np.zeros((n2, q)), Z2]]); S = schur_q(Jf.T @ Jf, q)
+    agree += cond == (ev(S) > 1e-8); tot += 1
+d5['pairs_a_condition_vs_schur_rank_deficient_Z2'] = f"{agree}/{tot}"
+
+out['draft5'] = d5
 
 json.dump(out,open('checks_paper1.json','w'),indent=1); print(out)
