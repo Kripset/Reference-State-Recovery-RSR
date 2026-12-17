@@ -84,5 +84,49 @@
   23.342608586102045,
   23.321262067279136
  ],
- "route1_alone_inspan_misspec_reject_rate": 0.0503
+ "route1_alone_inspan_misspec_reject_rate": 0.0503,
+ "inv_thm_linear_record_max_rel_err": 2.307043613329186e-13,
+ "inv_thm_linear_broken_median_rel_err": 0.11070085865744171,
+ "inv_cor_hurwitz_spectrum_inclusion": "500 of 500",
+ "inv_thm_horizon_conserved_rel_gap_t40": 3.879340544451053e-10,
+ "inv_thm_horizon_limit_rank_equals_rank_L0G": true,
+ "inv_thm_horizon_unloaded_info_t40": 7.026965059283582e-19,
+ "inv_thm_horizon_hurwitz_trace_times_exp(0.6t)": {
+  "10": 9.878958979011463,
+  "20": 7.174957337527559,
+  "40": 7.065384773186157,
+  "80": 7.06414256603844
+ },
+ "inv_prop_leak_max_ratio_to_bound": 0.9695668592872106,
+ "inv_thm_elements_noise_free_max_rel_err_known_kink": 1.44503378945395e-13,
+ "inv_thm_elements_noise_free_median_rel_err_grid_kink": 0.00024658974379082604,
+ "inv_thm_elements_mc_median_rel_err_by_T_days": {
+  "20": 0.01611155198342192,
+  "40": 0.012417008247108008,
+  "60": 0.02168774246216095,
+  "80": 0.04441899870831597,
+  "100": 0.16263240875822738
+ },
+ "inv_stamp_exact_max_err": 2.6645352591003757e-15,
+ "inv_stamp_variance_factor_unfrozen_delay_days": {
+  "0": 1.1051862076239212,
+  "14": 2.241133013549945,
+  "28": 4.6944444444444455,
+  "56": 26.20566316304666,
+  "84": 330.69862968594737
+ },
+ "inv_stamp_rel_bias_onset_misspecified_days": {
+  "-1": 0.008368053103594342,
+  "1": -0.008583534224560041,
+  "2": -0.017390011890606627,
+  "5": -0.04522672096483704
+ },
+ "inv_mass_balance_max_rel_err": 6.188951483876203e-14,
+ "inv_mass_balance_K_misspec_formula_max_dev": 5.972999872483342e-14,
+ "inv_mass_balance_unmeasured_flux_shift_formula_max_dev": 2.0605739337042905e-13,
+ "inv_prop_contexts": {
+  "family_through_reference": "invariant rows equal preserved rows in 500 of 500 (invariant dim 3, preserved dim 3 in last draw)",
+  "family_with_common_offset": "invariant rows equal preserved rows in 0 of 500 (invariant dim 3, preserved dim 2 in last draw)"
+ },
+ "inv_isochron_max_rel_err_r0_and_t": 1.1467440614274393e-14
 }

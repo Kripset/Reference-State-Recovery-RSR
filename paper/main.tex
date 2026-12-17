@@ -11,6 +11,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 \newtheorem{assumption}{Assumption}
 \renewcommand{\theassumption}{A\arabic{assumption}}
 \theoremstyle{remark}
@@ -26,13 +27,13 @@
 
 \title{Reference State Recovery: when the unobserved pre-alteration equilibrium of a stable system can be identified, by any route}
 \author{Nelson Dorbo IGBIRIKI}
-\date{Draft 3.1, 17 December 2026}
+\date{Draft 4, 17 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A stable system sits at an equilibrium, is altered once, and settles at a new equilibrium. Only the altered system is observed. I ask when the equilibrium it would occupy without the alteration, its reference state, can be recovered, and from what. The setting is domain-free: a unit is any system with linear stable dynamics near equilibrium, and an alteration is any change of its rates, couplings or forcing. I prove six things. First, the altered system alone fixes the reference only to the whole state space minus one half-line, so no estimator built on it has a guarantee. Second, any added information identifies the reference locally exactly when its Jacobian kernel lies inside the kernel of the reference map along the set of systems it cannot distinguish, and the attainable precision for any scalar functional is set by the part of its loading orthogonal to the nuisance directions. Third, the unit's own later data (Route 1) identify the reference exactly when the alteration grows along known directions with a known anchor, or when memory units carry pre- and post-alteration loadings that are not proportional; precision then follows an angle law, decays at least as fast as the pre-alteration share of the memory, vanishes at the memory horizon, and a gain shared by the units cancels. Fourth, other units (Route 2) identify the reference pointwise only when the change is common to all units; otherwise the error of the cohort-centred estimate is exactly the unit's own departure, the gain over the population average equals the variance of the reference explained by the altered system, and adding the unit's own data shrinks the error by the factor $(1+\tau^2 I)^{-1/2}$. Fifth, records and preserved laws (Route 3) identify the reference exactly when the stacked constraints reach rank $p$, and each missing rank leaves one direction free. Sixth, the routes work together through one pooled information matrix: routes that each fail can identify the reference jointly, exactly when no direction is left free by all of them; routes that each succeed check one another through an agreement statistic with a $\chi^2$ null law that is blind only to a bias common to all routes; and when the unit's own later data are the only source, recovery rests on a rule fixed in advance whose faults within the span of the model cannot be detected. Set-valued constraints from all routes combine by intersection with coverage at least $1-\sum_k\alpha_k$. Every proof is given, and the closed forms were checked numerically. The application to human baselines is a separate paper.
+A stable system sits at an equilibrium, is altered once, and settles at a new equilibrium. Only the altered system is observed. I ask when the equilibrium it would occupy without the alteration, its reference state, can be recovered, and from what. The setting is domain-free: a unit is any system with linear stable dynamics near equilibrium, and an alteration is any change of its rates, couplings or forcing. I prove six things. First, the altered system alone fixes the reference only to the whole state space minus one half-line, so no estimator built on it has a guarantee. Second, any added information identifies the reference locally exactly when its Jacobian kernel lies inside the kernel of the reference map along the set of systems it cannot distinguish, and the attainable precision for any scalar functional is set by the part of its loading orthogonal to the nuisance directions. Third, the unit's own later data (Route 1) identify the reference exactly when the alteration grows along known directions with a known anchor, or when memory units carry pre- and post-alteration loadings that are not proportional; precision then follows an angle law, decays at least as fast as the pre-alteration share of the memory, vanishes at the memory horizon, and a gain shared by the units cancels. Every strict recovery from present data reads an invariant of the unit, a quantity every admissible alteration leaves readable by a known law; information that lasts beyond the horizon lives only in conservation laws, and an invariant removes the horizon but not an unknown gain. Fourth, other units (Route 2) identify the reference pointwise only when the change is common to all units; otherwise the error of the cohort-centred estimate is exactly the unit's own departure, the gain over the population average equals the variance of the reference explained by the altered system, and adding the unit's own data shrinks the error by the factor $(1+\tau^2 I)^{-1/2}$. Fifth, records and preserved laws (Route 3) identify the reference exactly when the stacked constraints reach rank $p$, and each missing rank leaves one direction free. Sixth, the routes work together through one pooled information matrix: routes that each fail can identify the reference jointly, exactly when no direction is left free by all of them; routes that each succeed check one another through an agreement statistic with a $\chi^2$ null law that is blind only to a bias common to all routes; and when the unit's own later data are the only source, recovery rests on a rule fixed in advance whose faults within the span of the model cannot be detected. Set-valued constraints from all routes combine by intersection with coverage at least $1-\sum_k\alpha_k$. Every proof is given, and the closed forms were checked numerically. The application to human baselines is a separate paper.
 \end{abstract}
 
 \section{The problem and the thesis}
@@ -43,7 +44,7 @@ This paper is the domain-free half of a split. It contains no physiology and no 
 
 \paragraph{The central thesis.} Stated informally, the thesis is this. \emph{The altered equilibrium carries essentially no information about the reference. Every successful recovery breaks this gauge with information from outside the altered state, and that information can only come from the unit's own later behaviour (Route 1), from other units (Route 2), or from records and preserved laws of the unit (Route 3). For each route there is an exact condition under which the reference is identified, an exact description of what is left when the condition fails, and a precision bound fixed by one geometric quantity: the part of the reference's loading that the nuisance directions cannot imitate. The routes are not rivals: one pooled information matrix decides when routes that fail alone succeed together, and routes that succeed alone can be checked against one another.} Theorem~\ref{thm:central} states the thesis formally and assembles the proofs.
 
-\paragraph{What is borrowed and what is added.} The local identification criterion is Rothenberg's (1971) in a constant-rank form. The precision statements are Cram\'er-Rao and Frisch-Waugh algebra, the singular-information case is Stoica and Marzetta (2001), and the prior-assisted bound is the van Trees inequality (Gill and Levit, 1995). The norm-bounded reference set is the exact solution set of Calafiore and El Ghaoui (2004). The conformal channel uses split conformal prediction (Vovk et al., 2005; Lei et al., 2018). What I add is the problem these tools are pointed at and the following results: the sharp description of the gauge (Theorem~\ref{thm:gauge}); the reduction of all three routes to one criterion (Section~\ref{sec:engine}); the drift-and-anchor theorem (Theorem~\ref{thm:drift}); the memory results, namely the angle law as a recovery condition, optimality of orthogonal loadings, the kernel horizon and the flat-path impossibility (Theorems~\ref{thm:angle} to~\ref{thm:stamp}); the cohort identities of Route 2 (Theorems~\ref{thm:centred} to~\ref{thm:claimB}); and the account of how the routes work together, namely complementary identification, concurrent validation, the three pairs and the Route 1 only case (Section~\ref{sec:together}). The agreement statistic is a special case of Hansen's (1982) overidentification test. I state which parts are standard where they occur.
+\paragraph{What is borrowed and what is added.} The local identification criterion is Rothenberg's (1971) in a constant-rank form. The precision statements are Cram\'er-Rao and Frisch-Waugh algebra, the singular-information case is Stoica and Marzetta (2001), and the prior-assisted bound is the van Trees inequality (Gill and Levit, 1995). The norm-bounded reference set is the exact solution set of Calafiore and El Ghaoui (2004). The conformal channel uses split conformal prediction (Vovk et al., 2005; Lei et al., 2018). What I add is the problem these tools are pointed at and the following results: the sharp description of the gauge (Theorem~\ref{thm:gauge}); the reduction of all three routes to one criterion (Section~\ref{sec:engine}); the drift-and-anchor theorem (Theorem~\ref{thm:drift}); the memory results, namely the angle law as a recovery condition, optimality of orthogonal loadings, the kernel horizon and the flat-path impossibility (Theorems~\ref{thm:angle} to~\ref{thm:stamp}); the cohort identities of Route 2 (Theorems~\ref{thm:centred} to~\ref{thm:claimB}); the invariant mechanism inside Route 1, namely that every strict recovery reads an invariant, the horizon dichotomy and element resolution of the flat path (Section~\ref{sec:invariants}); and the account of how the routes work together, namely complementary identification, concurrent validation, the three pairs and the Route 1 only case (Section~\ref{sec:together}). The agreement statistic is a special case of Hansen's (1982) overidentification test. I state which parts are standard where they occur.
 
 \section{Setting}\label{sec:setting}
 
@@ -148,6 +149,7 @@ Route 1 uses nothing but the unit. I call recovery by Route 1 alone \emph{strict
 \item \emph{Drift with an anchor} (Theorem~\ref{thm:drift}): the alteration is still growing, the unit can be observed at two or more times while it grows, the directions of growth are fixed, and either the time course of growth and its start are known or one old coordinate survives.
 \item \emph{Memory units} (Theorems~\ref{thm:angle} and~\ref{thm:kernel}): some part of the unit turns over slowly and still carries exposure from before the alteration, with a known turnover kernel, and the post-alteration driver varies. Use it before the memory horizon $L$; after it, the route is closed.
 \item \emph{Shared-gain tracer} (Theorem~\ref{thm:stamp}): a sample of the unit can be read twice in one measurement run, or a marker with a known post-alteration loading can be introduced, so that an unknown gain is common to both readings.
+\item \emph{Invariants} (Section~\ref{sec:invariants}): the unit holds a store that the alteration cannot reach, such as a conserved quantity, a quantity with a measured balance, a clock of known rate or a closed sample, loaded by the reference in a known way. Use it when the alteration happened long ago, past every memory horizon, or when the unit can be observed only once.
 \end{itemize}
 Do not use Route 1 when the rule itself is uncertain and nothing else is available to check it (Theorem~\ref{thm:r1alone}(c)).
 
@@ -207,6 +209,114 @@ equals $x_0$ for every $\kappa$ when $e_1=e_2=0$. To first order in independent 
 \begin{proof} $y_1/y_2 = (a_1x_0+b_1)(1+e_1)/(b_2(1+e_2))$, so $\hat x_0 = x_0+(x_0+b_1/a_1)\{(1+e_1)/(1+e_2)-1\}$, and $(1+e_1)/(1+e_2)-1 = e_1-e_2+O(e^2)$.\end{proof}
 
 Theorem~\ref{thm:stamp} is standard addition done in time on the unit's own material: a unit with pure pre-alteration loading and a unit with pure post-alteration loading, measured together, so that every multiplicative unknown divides out. It is the $\theta=90^\circ$ case of Theorem~\ref{thm:angle} and the optimum of Corollary~\ref{cor:orth}. The price is visible in the variance: the relative error grows with the share $b_1/(a_1x_0)$ of post-alteration exposure that leaks into the archive unit.
+
+\subsection{Invariants: why some Route 1 items do not fade}\label{sec:invariants}
+
+Theorem~\ref{thm:kernel} shows that a memory loses its information at a horizon, and the gauge shows that the altered equilibrium has almost none to begin with. This subsection asks whether some quantity of the unit can carry the reference past both barriers, and what it must satisfy. I call such a quantity an \emph{invariant}. An invariant read today is a measurement of the unit at $t\ge0$, so it is a Route 1 item, and the partition of Proposition~\ref{prop:partition} is unchanged. What it adds is a mechanism: it explains why some Route 1 items keep their information indefinitely and others lose it at the horizon, and it shows that every strict recovery from present data works through one.
+
+\paragraph{Extended state.} I keep A1 to A3 for the regulated state $m\in\R^p$ and add \emph{stores}: quantities the regulated dynamics ignore or change slowly, such as a pool of long-lived elements, a reservoir, a closed sample or the amount of a tracer. The full state is $z=(m,w)\in\R^{p+p_w}$. Before the alteration it is $z_0=(m_0,w_0)$, with the stores loaded by the reference through a known map, $w_0=W(m_0,\eta)$, and a nuisance $\eta$ (a gain, an offset, a partition coefficient). For $t\ge0$ the full state obeys $\dot z=B_\gamma z+f_\gamma$ for an unknown $\gamma$ in an alteration class $\Gamma$; its $m$-block is $A'$ with forcing $\gtil$. Write $\Phi^\gamma_t$ for the time-$t$ map, $Z_0$ for the set of admissible pre-alteration states and $M(z_0)=m_0$ for the reference map. Data are $y_i=h_i(z(t_i))+\varepsilon_i$ at times $t_i\ge0$, with any known exogenous series such as measured inflows.
+
+\begin{definition}[Invariant and loading]\label{def:invariant} A map $R:\R^{p+p_w}\to\R^k$ is an \emph{invariant on $[0,T]$} for $\Gamma$ if there are known invertible maps $\psi_t:\R^k\to\R^k$, not depending on $\gamma$, with
+\[R(\Phi^\gamma_t z)=\psi_t(R(z))\qquad\text{for all }\gamma\in\Gamma,\ z\in Z_0,\ t\in[0,T].\]
+Its \emph{loading} is the map $\rho$ with $R(z_0)=\rho(m_0,\eta)$. Three cases recur: a \emph{conservation law}, $\psi_t=\mathrm{id}$; a \emph{balance law}, $\psi_t(r)=r+J(t)$ with $J$ computed from measured fluxes; and a \emph{clock}, $\psi_t(r)=e^{\Lambda t}r$ for a known matrix $\Lambda$.\end{definition}
+
+The definition asks for two things. The law $\psi_t$ must be the same for every admissible alteration, so the alteration cannot reach the invariant. And the loading must be known up to $\eta$, so the reference wrote the invariant in a known way.
+
+\begin{theorem}[Recovery from an invariant]\label{thm:invsuff} Let $R$ be an invariant on $[0,T]$ and let $r=R(z(t))$ be observed at some $t\in[0,T]$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\eta$ is known and $\rho(\cdot,\eta)$ is injective, then $m_0=\rho(\cdot,\eta)^{-1}(\psi_t^{-1}(r))$ for every $\gamma\in\Gamma$.
+\item If $\eta$ is unknown, $m_0$ is identified at every value if and only if $\rho(m_0,\eta)=\rho(m_0',\eta')$ implies $m_0=m_0'$. Locally this is Theorem~\ref{thm:local} with data map $\rho$.
+\item If $\psi_t(r)=e^{\Lambda t}r+c_t$, $r$ is measured with error of covariance $\Sigma$, and $\eta$ is known, the Fisher information for $m_0$ is $D_m\rho^\top e^{-\Lambda^\top t}\Sigma^{-1}e^{-\Lambda t}D_m\rho$. For a conservation or balance law it does not depend on $t$.
+\end{enumerate}\end{theorem}
+\begin{proof} (a) $\psi_t^{-1}(r)=R(z_0)=\rho(m_0,\eta)$, and $\rho(\cdot,\eta)$ is invertible on its image. (b) The observation determines $\rho(m_0,\eta)$ and nothing else about $(m_0,\eta)$, whatever $\gamma$, so the fibre of the data is $\{(m,\eta'):\rho(m,\eta')=\rho(m_0,\eta)\}$. (c) $R(z_0)=e^{-\Lambda t}(r-c_t)$ is an affine image of the observation, so the information for $R(z_0)$ is $e^{-\Lambda^\top t}\Sigma^{-1}e^{-\Lambda t}$, and the chain rule through $\rho$ gives the display.\end{proof}
+
+\begin{theorem}[Every strict recovery reads an invariant]\label{thm:invnec} Let the noise-free data be $D=H(z_0,\gamma)$. Suppose $m_0$ is identified at every $(z_0,\gamma)\in Z_0\times\Gamma$, that is, $H(z_0,\gamma)=H(z_0',\gamma')$ implies $M(z_0)=M(z_0')$. Then there is a map $\mathcal T$ on the range of $H$ with $\mathcal T(H(z_0,\gamma))=M(z_0)$ for all $z_0$ and $\gamma$. For data at one time, $D=h(z(t))$, the map $R=\mathcal T\circ h$ is an invariant at time $t$ with $\psi_t=\mathrm{id}$ on its range and loading $M$. Equivalently, strict recovery fails if and only if two admissible histories with different references produce the same data.\end{theorem}
+\begin{proof} Define $\mathcal T(D)=M(z_0)$ for any $(z_0,\gamma)$ with $H(z_0,\gamma)=D$; identification says the value does not depend on the pair chosen. Then $R(\Phi^\gamma_tz_0)=\mathcal T(h(\Phi^\gamma_tz_0))=M(z_0)$ for every $\gamma$, which is the invariant property with identity law and loading $M$. The last sentence restates identification.\end{proof}
+
+Theorem~\ref{thm:invnec} is close to a tautology, and that is its use. It moves the burden of recovery from the mathematics to the unit: any design succeeds exactly when it finds something in the data that every admissible alteration leaves readable.
+
+\begin{example}[A class with no invariant]\label{ex:noinv} Take $z=m$ with no stores, observe the altered equilibrium, and let the forcing offset be free, as in Theorem~\ref{thm:gauge}(a). Its proof exhibits, for every $m\ne0$, an admissible pre-alteration system with reference $m$ and the same altered system. The data coincide, so by Theorem~\ref{thm:invnec} no invariant exists. The same happens with stores whenever the class may add an unmeasured flux to them (Example~\ref{ex:mass}).\end{example}
+
+\begin{theorem}[Linear invariants]\label{thm:invlinear} Let $L\in\R^{k\times(p+p_w)}$ have full row rank, let $\psi_t$ be affine, and let the affine hull of $Z_0$ be $\R^{p+p_w}$. Then $R(z)=Lz$ is an invariant on $[0,T]$ with $T>0$ if and only if there are $\Lambda\in\R^{k\times k}$ and $j\in\R^k$, both independent of $\gamma$, with
+\[LB_\gamma=\Lambda L\quad\text{and}\quad Lf_\gamma=j\qquad\text{for every }\gamma\in\Gamma.\]
+Then $\psi_t(r)=e^{\Lambda t}r+\int_0^te^{\Lambda(t-s)}j\,ds$.\end{theorem}
+\begin{proof} If the identities hold, $\frac{d}{dt}Lz=\Lambda(Lz)+j$, a linear equation for $Lz$ alone with the stated solution. Conversely, write $\psi_t(r)=\Psi_tr+c_t$. Since $Lz(t)=Le^{B_\gamma t}z_0+L\int_0^te^{B_\gamma s}ds\,f_\gamma$, the invariant property says that two affine functions of $z_0$ agree on $Z_0$, hence everywhere, so $Le^{B_\gamma t}=\Psi_tL$ and $L\int_0^te^{B_\gamma s}ds\,f_\gamma=c_t$. Full row rank gives $\Psi_t=Le^{B_\gamma t}L^+$, differentiable in $t$. Differentiating at $t=0$ gives $LB_\gamma=\Psi'_0L$ and $Lf_\gamma=c'_0$, and both are fixed by the known $\psi_t$, so they do not depend on $\gamma$.\end{proof}
+
+When $Z_0$ is thinner, for instance $w_0=Km_0$, the two identities remain sufficient, and the necessary form holds for $L$ restricted to the affine hull of $Z_0$.
+
+\begin{corollary}[Conservation and balance laws]\label{cor:conserve} A row $\ell^\top z$ is conserved under every admissible alteration if and only if $\ell^\top B_\gamma=0$ and $\ell^\top f_\gamma=0$ for every $\gamma$. It obeys a balance law with known flux $j$ if instead $\ell^\top f_\gamma=j$.\end{corollary}
+
+\begin{corollary}[The regulated state has no lasting invariant]\label{cor:invhurwitz} With $z=m$ and $B_\gamma=A'$ Hurwitz: (a) no nonzero conservation law exists; (b) for any linear invariant the eigenvalues of $\Lambda$ are eigenvalues of $A'$, so $\psi_t$ contracts and the invariant fades at a rate set by $A'$. A lasting invariant needs directions outside the regulated dynamics, with zero or known rates, that the alteration does not reach.\end{corollary}
+\begin{proof} (a) $A'$ is invertible. (b) If $\Lambda^\top u=\mu u$ with $u\ne0$, then $A'^\top(L^\top u)=L^\top\Lambda^\top u=\mu L^\top u$, and $L^\top u\neq0$ by full row rank.\end{proof}
+
+\begin{proposition}[Leaky invariant]\label{prop:leak} Let $\ell^\top f_\gamma=0$ and $\ell^\top B_\gamma=\epsilon_\gamma^\top$ with $\|\epsilon_\gamma\|\le\epsilon$. Then $|\ell^\top z(t)-\ell^\top z_0|\le\epsilon\int_0^t\|z(s)\|\,ds\le\epsilon\,t\sup_{s\le t}\|z(s)\|$, so the band in which the conserved value is known grows with elapsed time.\end{proposition}
+\begin{proof} $\frac{d}{dt}\ell^\top z=\epsilon_\gamma^\top z$; integrate and apply Cauchy-Schwarz.\end{proof}
+
+\begin{theorem}[Horizon dichotomy]\label{thm:invhorizon} Fix the alteration, so that $B$ and $f$ are known; this can only help. Let $z_0$ depend differentiably on $m_0$ with Jacobian $G=\partial z_0/\partial m_0$, observe $y=Hz(t)+\varepsilon$ with $\varepsilon\sim N(0,s^2I)$, and let $I_t=G^\top e^{B^\top t}H^\top He^{Bt}G/s^2$.
+\begin{enumerate}[label=(\alph*)]
+\item If $B$ is Hurwitz with spectral abscissa $-\alpha<0$, then for every $\delta\in(0,\alpha)$ there is $C$ with $\|I_t\|\le C\|H\|^2e^{-2(\alpha-\delta)t}/s^2$.
+\item If the spectrum of $B$ lies in $\{0\}\cup\{\mathrm{Re}\,\lambda<0\}$ with $0$ semisimple, let the rows of $L_0$ span the left null space of $B$. Then $I_t\to I_\infty=G^\top\Pi^\top H^\top H\Pi G/s^2$, with $\Pi=\lim e^{Bt}=S_0L_0$ for some $S_0$ of full column rank. If $H$ is injective, $I_\infty\ne0$ if and only if $L_0G\neq0$: some conservation law of the altered dynamics is loaded by the reference.
+\end{enumerate}
+With the alteration unknown the information can only be smaller, and the conservation law must be common to the class (Corollary~\ref{cor:conserve}).\end{theorem}
+\begin{proof} (a) $\|e^{Bt}\|\le Ce^{(-\alpha+\delta)t}$ and submultiplicativity. (b) Write $B=S\,\mathrm{diag}(0_k,J_-)\,S^{-1}$ in a Jordan basis, with $J_-$ Hurwitz. Then $e^{Bt}\to S\,\mathrm{diag}(I_k,0)S^{-1}$, which equals $S_0L_0$ with $S_0$ the first $k$ columns of $S$ and $L_0$ the first $k$ rows of $S^{-1}$. Then $L_0B=0$, and as $0$ is semisimple the rows of $L_0$ span the left null space. With $H$ injective, $I_\infty=0$ iff $\Pi G=0$ iff $L_0G=0$. Unknown nuisance can only lower efficient information.\end{proof}
+
+So the information a unit keeps about its reference indefinitely is the information in its conserved quantities, and nothing else. A slow store is an invariant that fades at its own rate; a conserved store does not fade.
+
+\begin{theorem}[What an invariant escapes]\label{thm:invescape} Suppose an invariant $R$ with loading $\rho$ is observed together with the altered system.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Gauge.} The identified set becomes $\{m\in I_\Gamma(\theta'):\ \rho(m,\eta)=\psi_t^{-1}(r)\}$, which is $\{m_0\}$ when $\eta$ is known and $\rho(\cdot,\eta)$ is injective.
+\item \emph{Horizon.} For a conservation or balance law the information about $m_0$ is the same at every $t$. For a scalar clock $r(t)=e^{-\lambda t}r_0$ measured with relative error $v$, the relative error of $e^{\lambda t}\hat r$ is $v$ at every $t$; only an additive noise floor brings back a horizon.
+\item \emph{Calibration.} Let scalar invariants be loaded as $R_j(z_0)=c+\kappa(a_jx_0+b_j)$, $j=1,\dots,n$, with known $a,b$ and unknown $c$ and $\kappa\neq0$. Then $x_0$ is identified at every value if and only if $\mathbf 1$, $a$ and $b$ are linearly independent, and with $c$ known if and only if $a$ and $b$ are. One invariant, or a pooled one whose loadings are proportional over its read-outs, identifies nothing.
+\end{enumerate}\end{theorem}
+\begin{proof} (a) Intersect the identified set with the fibre of Theorem~\ref{thm:invsuff}(a). (b) Theorem~\ref{thm:invsuff}(c) with $\Lambda=0$; and $e^{\lambda t}r(t)(1+e)=r_0(1+e)$. (c) The argument of Theorem~\ref{thm:kernel}(a) with columns $\mathbf 1$, $a$, $b$.\end{proof}
+
+Part (c) is the limit. An invariant cures forgetting; it does not cure calibration. A conserved store read through a unit-specific gain is still subject to the flat-path impossibility of Theorem~\ref{thm:kernel}(b). Three structures break calibration, each by changing the data model: a \emph{universal loading} with no unit-specific constant, so that $\eta$ is known and Theorem~\ref{thm:invsuff}(a) applies; a \emph{shared gain} with an invariant loaded only after the alteration, which is Theorem~\ref{thm:stamp}; and \emph{element resolution}, which follows.
+
+\begin{theorem}[Element resolution breaks the flat path]\label{thm:elements} Let elements $e=1,\dots,n$ of ages $u_e$ at the present time be closed, each carrying an accumulator and a clock,
+\[A_e=c+\kappa\int_{t-u_e}^{t}x(s)\,ds,\qquad C_e=\omega u_e,\]
+with unknown offset $c$, gain $\kappa\neq0$ and clock rate $\omega>0$. Let the driver be $x_0$ before the alteration and $x_1$ after it, with $x_1$ measured, and let the alteration lie a time $T$ before the present. Then, with $C_T=\omega T$,
+\[A_e=c+\beta_1\min(C_e,C_T)+\beta_0(C_e-C_T)_+,\qquad\beta_1=\kappa x_1/\omega,\ \beta_0=\kappa x_0/\omega,\]
+and $x_0=x_1\beta_0/\beta_1$, free of $c$, $\kappa$ and $\omega$.
+\begin{enumerate}[label=(\alph*)]
+\item With $C_T$ known, $x_0$ is identified at every value if and only if $\mathbf 1$, $\min(C,C_T)$ and $(C-C_T)_+$ are linearly independent; two distinct clock values on one side of $C_T$ and one strictly on the other suffice.
+\item With $C_T$ unknown, $x_0$ is identified at every value if at least two distinct clock values lie strictly on each side of $C_T$. When $x_0=x_1$ the kink is not identified, but $\beta_0/\beta_1=1$ still is.
+\item The pooled read-out $\sum_e\pi_eA_e$ with known weights, followed over time, is the kernel memory of Theorem~\ref{thm:kernel} with a flat path, and does not identify $x_0$ with $c$ free.
+\end{enumerate}\end{theorem}
+\begin{proof} An element sees $x_1$ for $\min(u_e,T)$ and $x_0$ for $(u_e-T)_+$; substitute $u_e=C_e/\omega$. (a) The model is linear in $(c,\beta_1,\beta_0)$ with the three columns. Rows $(1,C_1,0)$, $(1,C_2,0)$ with $C_1<C_2\le C_T$ and $(1,C_T,C_3-C_T)$ with $C_3>C_T$ are independent; the mirror case is the same. (b) If $x_0\neq x_1$ the noise-free points lie on a continuous broken line with one kink at $C_T$ and different slopes, and the two points on each side fix each line. A different one-kink fit would have to place on one of its pieces three points that are not collinear, two from one true segment and one from the other, because a point beyond the kink lies off the extension of the other segment when the slopes differ; or it keeps the same two lines and hence the same kink at their intersection. If $x_0=x_1$ all points lie on one line and $\beta_0=\beta_1$. (c) Averaging with known weights gives $c+\kappa x_0\bar K(t)+\kappa P(t)$ with $P=x_1(1-\bar K)$ for the flat path, which is Theorem~\ref{thm:kernel}(b).\end{proof}
+
+A pooled memory fails on a flat path because each read-out sees one mixture of pre- and post-alteration exposure. Clocked elements turn one mixture into many with different proportions, so the two loadings stop being proportional and the gain divides out of a ratio of slopes. Element resolution does not escape the horizon: elements born before the alteration still turn over, and the window closes as $T$ approaches their lifespan. The oldest instance of the structure is the isochron of geochronology (Nicolaysen, 1961; Faure and Mensing, 2005).
+
+\begin{proposition}[Common initial composition]\label{prop:isochron} Let closed elements $e=1,\dots,n$ each hold a stable species $S_e$ and a parent $P_e$ that decays at a known rate $\lambda$ into a daughter $D_e$, with a shared initial ratio $r_0=D_e(0)/S_e$. Then $D_e(t)/S_e=r_0+(e^{\lambda t}-1)P_e(t)/S_e$, and $(r_0,t)$ is identified, whatever the amounts $S_e$ and $P_e(0)$, if and only if at least two elements have distinct $P_e(t)/S_e$.\end{proposition}
+\begin{proof} $P_e+D_e$ and $S_e$ are conserved in each closed element (Corollary~\ref{cor:conserve}) and $P_e(t)=e^{-\lambda t}P_e(0)$ is a clock, so $D_e(t)=D_e(0)+P_e(t)(e^{\lambda t}-1)$. Dividing by $S_e$ gives a line in $P_e/S_e$ with intercept $r_0$ and slope $e^{\lambda t}-1$, fixed by two distinct abscissae.\end{proof}
+
+\begin{corollary}[Closure plus shared gain]\label{cor:closure} Let the kernel memory of Theorem~\ref{thm:kernel} be sampled at a time $t_c$ after the alteration and the sample closed, so that $\dot w=0$. Its read-out is a conservation law with loading $y_1=\kappa(\bar K(t_c)x_0+P(t_c))$, which no longer fades. A second invariant formed only after the alteration and read with the same gain gives $y_2=\kappa b_2$. Then $\hat x_0=(b_2y_1/y_2-P(t_c))/\bar K(t_c)$ is exact for every $\kappa$, with relative variance factor $(1+P(t_c)/(\bar K(t_c)x_0))^2$. The loading depends on $t_c$, so an unknown $t_c$ makes $x_0$ and $t_c$ trade off along a curve (Theorem~\ref{thm:invsuff}(b)).\end{corollary}
+\begin{proof} Corollary~\ref{cor:conserve} with the loading the sample had at $t_c$, then Theorem~\ref{thm:stamp} with $a_1=\bar K(t_c)$ and $b_1=P(t_c)$.\end{proof}
+
+Closure escapes the horizon and the shared gain escapes calibration. With the triangular kernel and $L=120$ time units, $t_c=2$, $x_0=6$ and $x_1=9$, the variance factor is 1.11 for a sample closed at $t_c$, and 4.69 or 331 if the same sample is drawn 28 or 84 units later without closure (Appendix~A).
+
+\begin{example}[Mass balance, and how it fails]\label{ex:mass} A regulated pool $m$ exchanges with a store $w$ that sat at partition $w_0=Km_0$ before the alteration. After it the exchange rates $k_1$, $k_2$ are unknown and arbitrary, and the only external flux enters $m$ and is measured: $\dot m=-k_1m+k_2w+j(t)$, $\dot w=k_1m-k_2w$. The row $\ell=(1,1)$ has $\ell^\top B=0$ and $\ell^\top f=j$, a balance law, so $m_0=(m(t)+w(t)-\int_0^tj)/(1+K)$ for every pair of rates. With $K$ misspecified as $\hat K$ the relative error is $(1+K)/(1+\hat K)-1$, which is calibration again. If the class also allows an unmeasured flux $b$ into either pool, the estimate is shifted by $bt/(1+K)$, and with $b$ free the class steers every reference to the same present totals, as in Example~\ref{ex:noinv}.\end{example}
+
+\begin{proposition}[Invariance across contexts]\label{prop:contexts} Let the unit be observed in contexts $k=1,\dots,K$, each identifying $(A'_k,\gtil_k)$, with a common reference and alterations $M_k=[\Delta_k,\ b_k]$. Let $U$ be spanned column-wise by all $M_k$ and $V$ by the increments $M_k-M_1$, which the data identify. Call a row $\ell$ \emph{invariant across contexts} if $\ell^\top V=0$ and \emph{preserved} if $\ell^\top U=0$. Preserved rows give the exact equations $\ell^\top(A'_km_0+\gtil_k)=0$ of Route 3. Every preserved row is invariant across contexts, and the two sets coincide if and only if $M_1\in V$. Otherwise an invariant row can carry a component of the alteration common to all contexts, and its equation is biased by $\ell^\top(\Delta_1m_0+b_1)$.\end{proposition}
+\begin{proof} $U=V+\spn\{M_1\}$, so $V^\perp\supseteq U^\perp$ with equality iff $M_1\in V$. For a preserved $\ell$, $\ell^\top(A'_km_0+\gtil_k)=\ell^\top(\Delta_km_0+b_k)=0$ by Proposition~\ref{prop:master}(a); for an invariant one the left side equals $\ell^\top(\Delta_1m_0+b_1)$ for every $k$.\end{proof}
+
+Under Assumption D the alteration grows from zero along fixed directions, so $M_1\in V$ holds exactly when the anchor of Theorem~\ref{thm:drift} is available. Invariance across contexts cannot by itself tell a law of the reference from a constant part of the alteration.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.2cm}>{\centering\arraybackslash}p{2.6cm}>{\centering\arraybackslash}p{2.6cm}}
+\toprule
+Mechanism & Escapes the horizon & Escapes calibration \\
+\midrule
+Conserved store, known loading & yes & yes \\
+Conserved store, unit-specific gain & yes & no \\
+Closure of a sample & yes & no \\
+Shared gain with a post-alteration invariant & no & yes \\
+Element resolution with a clock & no & yes \\
+Closure plus shared gain (Corollary~\ref{cor:closure}) & yes & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The gauge falls only where both columns read yes, because an invariant with an unknown gain still leaves a curve of references (Theorem~\ref{thm:invescape}(c)). What stays out of reach: a class that can steer two references to the same data (Theorem~\ref{thm:invnec}); calibration, unless one of the three structures above is present; imperfect closure, at a cost growing like $\epsilon t$ (Proposition~\ref{prop:leak}); an unknown closure time wherever the loading depends on it; and elements that have turned over.
 
 \section{Route 2: other units}\label{sec:route2}
 
@@ -396,7 +506,7 @@ none & some direction is free in every available source & singular & no strict r
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Gauge.} The altered system identifies $m_0$ only up to $\R^p$ minus one closed half-line (Theorem~\ref{thm:gauge}). A size bound $\|\Delta\|\le\rho<\smin(A')$ narrows this to a bounded set but leaves every point of it admissible (Proposition~\ref{prop:norm}).
 \item \emph{One criterion.} Any added information identifies $m_0$ locally if and only if its Jacobian kernel lies inside that of the reference map along the set of indistinguishable systems (Theorem~\ref{thm:local}). The attainable precision for any scalar functional is the inverse squared length of its loading after projection off the nuisance span, and is zero information when the nuisance can imitate it (Theorem~\ref{thm:info}).
-\item \emph{Route 1.} Within the drift model D, the unit's later states give strict recovery if and only if an anchor fixes the last free parameter: a known growth law and start, or an old coordinate up to $p$ candidates (Theorem~\ref{thm:drift}). Within the memory model, strict recovery holds at every value if and only if the pre- and post-alteration loadings, together with any free intercept, are linearly independent (Theorems~\ref{thm:angle} and~\ref{thm:kernel}). Precision follows the angle law, is best for orthogonal loadings, decays at least as fast as the pre-alteration share and vanishes at the memory horizon; a flat post-alteration driver with a free intercept identifies nothing; a gain shared by the units cancels exactly (Theorem~\ref{thm:stamp}).
+\item \emph{Route 1.} Within the drift model D, the unit's later states give strict recovery if and only if an anchor fixes the last free parameter: a known growth law and start, or an old coordinate up to $p$ candidates (Theorem~\ref{thm:drift}). Within the memory model, strict recovery holds at every value if and only if the pre- and post-alteration loadings, together with any free intercept, are linearly independent (Theorems~\ref{thm:angle} and~\ref{thm:kernel}). Precision follows the angle law, is best for orthogonal loadings, decays at least as fast as the pre-alteration share and vanishes at the memory horizon; a flat post-alteration driver with a free intercept identifies nothing; a gain shared by the units cancels exactly (Theorem~\ref{thm:stamp}). Every strict recovery from present data reads an invariant of the unit (Theorem~\ref{thm:invnec}); information that survives to long times lives only in conservation laws of the altered dynamics (Theorem~\ref{thm:invhorizon}); an invariant escapes the horizon but not an unknown gain, which only a universal loading, a shared gain or clocked elements remove (Theorems~\ref{thm:invescape} and~\ref{thm:elements}).
 \item \emph{Route 2.} Other units identify $m_0$ pointwise only when the change is common to all units. Otherwise the cohort-centred error equals the unit's own departure (Theorem~\ref{thm:centred}), the gain over the population average is the variance of $m_0$ explained by the altered system (Theorem~\ref{thm:r2limit}), and adding the unit's own information $I$ reduces the error relative to the cohort prior by the factor $(1+\tau^2I)^{-1/2}$ (Theorem~\ref{thm:claimB}).
 \item \emph{Route 3.} Records and preserved laws identify $m_0$ if and only if the stacked constraints have rank $p$; with rank $q<p$, exactly $p-q$ directions stay free (Theorem~\ref{thm:count}).
 \item \emph{Combination.} Constraints from all routes intersect, never widen the reported set, and hold jointly with probability at least $1-\sum_k\alpha_k$; for independent data their informations add (Proposition~\ref{prop:calc}).
@@ -414,6 +524,7 @@ Route & Use when & Identifies $m_0$ exactly when & Precision set by & Typical fa
 \midrule
 1, drift & the unit is observed while the alteration grows along fixed directions (D) & known growth law and start, or an old coordinate & intercept weights $\kappa$ (Thm~\ref{thm:drift}e) & growth law wrong \\
 1, memory & a slow-turnover part still carries pre-alteration exposure; known kernel & $\mathbf1$, $\bar K$, $P$ independent & angle law; share $\bar K$ & flat driver; past horizon; drifting intercept \\
+1, invariant & a store the alteration cannot reach, loaded by $m_0$ in a known way & loading injective with known nuisance (Thm~\ref{thm:invsuff}) & time-independent for a conservation law & unmeasured flux; unit-specific gain \\
 2 & no record; other units seen on both sides of their alteration; exchangeable & change common to all units & idiosyncratic change; $\tau^2I$ & cohort not exchangeable \\
 3 & an old value is recorded or stored, or a preserved law is known & $\rank C=p$ & $\smin(C)$, $\tau$ & stale record; law not preserved \\
 \bottomrule
@@ -427,7 +538,7 @@ Route & Use when & Identifies $m_0$ exactly when & Precision set by & Typical fa
 \begin{proposition}[The routes partition the information]\label{prop:partition} Every information item falls in exactly one of: Route 1, a measurement on $u^*$ at $t\ge0$; Route 2, a measurement on a unit $u\neq u^*$; Route 3, a measurement on $u^*$ at $t<0$ (a record) or a constraint of type (ii) (a law). The altered system $\theta'$ alone is a Route 1 item at a single time, and by Theorem~\ref{thm:gauge} it does not identify $m_0$.\end{proposition}
 \begin{proof} The three conditions on (unit, time) are mutually exclusive and cover every pair, and constraints of type (ii) form their own class.\end{proof}
 
-The content of Proposition~\ref{prop:partition} is in Definition~\ref{def:sources}, not in its proof. A source outside the definition would be a new route: information about the target unit that is neither a measurement of some unit nor a law the class obeys. I have not found one. A twin or relative is another unit (Route 2). A stored sample measured today is a measurement of the unit at the time the sample was taken (Route 3). A tracer given after onset creates new Route 1 items with designed loadings (Theorem~\ref{thm:stamp}).
+The content of Proposition~\ref{prop:partition} is in Definition~\ref{def:sources}, not in its proof. A source outside the definition would be a new route: information about the target unit that is neither a measurement of some unit nor a law the class obeys. I have not found one. A twin or relative is another unit (Route 2). A stored sample measured today is a measurement of the unit at the time the sample was taken (Route 3). A tracer given after onset creates new Route 1 items with designed loadings (Theorem~\ref{thm:stamp}). A conserved store read today is a Route 1 item whose information does not fade (Section~\ref{sec:invariants}); it is a new mechanism within Route 1, not a new source.
 
 \section{Scope}
 
@@ -436,13 +547,14 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \appendix
 \section{Numerical checks}
 
-Each closed form was checked in Python (seeds 20261217, 20261218 and 20261219; script and output in \texttt{checks/} of the repository).
+Each closed form was checked in Python (seeds 20261217, 20261218 and 20261219, the last for the checks of Sections~\ref{sec:invariants} and~\ref{sec:together}; script and output in \texttt{checks/} of the repository).
 
-\begin{center}\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.2cm}}
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{10.4cm}}
 \toprule
 Result & Check and outcome \\
 \midrule
+\endhead
 Theorem~\ref{thm:gauge}(b) & The explicit Hurwitz construction for random $m$, $\gtil$ in dimensions 2 to 6: Hurwitz with $Am=-\gtil$ in 2,000 of 2,000 draws. \\
 Theorem~\ref{thm:angle}(c) & Monte Carlo variance of the ratio estimator over the bound, 40 random designs, 20,000 replicates each: median 1.007, range 0.971 to 1.032. \\
 Corollary~\ref{cor:orth} & Bound strictly increasing in $\cos\theta$ on $[0,0.99]$: true. \\
@@ -455,6 +567,15 @@ Theorem~\ref{thm:count}(b) & Diameter bound violated in 0 of 2,000 random cases.
 Theorem~\ref{thm:kernel}(b), exception & Along the unidentified direction $x_0$ varies by 0.12 when $x_0=5$, $x_1=7$, and by $9\times10^{-16}$ when $x_0=x_1$. \\
 Proposition~\ref{prop:calc}(e) & Schur complement superadditive with a shared two-dimensional nuisance in 5,000 of 5,000 random cases. \\
 Theorem~\ref{thm:angle}(c), $x_0<0$ & Signed form: Monte Carlo over bound 1.007. \\
+Theorem~\ref{thm:invlinear} & 500 random dimensions and invariant subspaces, three alterations each: $Lz(t)$ matches $\psi_t(Lz_0)$ to $2.3\times10^{-13}$ (relative); breaking $LB=\Lambda L$ gives median error 0.11. \\
+Corollary~\ref{cor:invhurwitz} & Spectrum of $\Lambda$ inside that of a random Hurwitz $A'$: 500 of 500. \\
+Theorem~\ref{thm:invhorizon} & Zero eigenvalue of multiplicity 2: $I_{40}$ within $3.9\times10^{-10}$ of $I_\infty$; rank of $I_\infty$ equals rank of $L_0G$; loading on decaying modes only gives $I_{40}=7.0\times10^{-19}$. Hurwitz $B$ with abscissa $-0.3$: $\operatorname{tr}I_t\,e^{0.6t}$ is 9.88, 7.17, 7.07, 7.06 at $t=10,20,40,80$. \\
+Proposition~\ref{prop:leak} & 1,000 random leaky systems: largest ratio of drift to bound 0.970. \\
+Theorem~\ref{thm:elements} & Noise-free, known kink, 300 random cases: largest relative error $1.4\times10^{-13}$; unknown kink on a 239-point grid: median $2.5\times10^{-4}$. With 24 elements, lifespan 120, 1\% errors, $x_0=6$, $x_1=9$: median relative error 0.016, 0.012, 0.022, 0.044, 0.163 at $T=20,40,60,80,100$ (400 replicates each). \\
+Corollary~\ref{cor:closure} & Exact for 1,000 random gains (largest error $2.7\times10^{-15}$); variance factor 1.11 closed at $t_c$, and 2.24, 4.69, 26.2, 331 if drawn 14, 28, 56, 84 later without closure; $t_c$ assumed 1, 2, 5 too early gives relative bias $-0.9\%$, $-1.7\%$, $-4.5\%$. \\
+Example~\ref{ex:mass} & 1,000 random rates, partitions and fluxes: largest relative error $6.2\times10^{-14}$; misspecified-$K$ and unmeasured-flux formulas hold to $6\times10^{-14}$ and $2.1\times10^{-13}$. \\
+Proposition~\ref{prop:contexts} & Invariant rows equal preserved rows in 500 of 500 families through the reference, and in 0 of 500 with a common offset. \\
+Proposition~\ref{prop:isochron} & 500 random element sets: initial ratio and age recovered to $1.1\times10^{-14}$. \\
 Lemma~\ref{lem:pooled}(b) & Kernel test and Schur test agree on 2,999 of 2,999 random, possibly rank-deficient Jacobians (one draw with a near-zero singular value, where numerical rank is ambiguous, excluded). \\
 Theorem~\ref{thm:complement}(c) & Two routes, each singular, pooled positive definite in 2,000 of 2,000 random splits of $\R^4$. \\
 Theorem~\ref{thm:complement}(d) & Efficient information $0$, $0$ and $4.0$ against $1/(s_1^2+s_2^2)=4.0$; variance of $y_1-y_2$ 0.2505 against 0.25. \\
@@ -465,8 +586,8 @@ Theorem~\ref{thm:pairs}(b) & Constrained bound against the limit of very precise
 Theorem~\ref{thm:pairs}(c) & Mean squared error 2.204 simulated against 2.205 in theory; error covariance of rank 2 for $p=4$, $r=2$. \\
 Theorem~\ref{thm:r1alone}(c) & Bias $(0.3486,-0.0453)$ simulated against $(0.3486,-0.0456)$; mean residual statistic 23.34 against 23.32; a fault in the span of the model is rejected at rate 0.0503, the nominal level. \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
+}
 
 \section*{Declarations}
 \textbf{Competing interests.} The author declares no conflict of interest and no competing interest in relation to this work.
@@ -479,6 +600,8 @@ Theorem~\ref{thm:r1alone}(c) & Bias $(0.3486,-0.0453)$ simulated against $(0.348
 \small
 \noindent Calafiore, G. and El Ghaoui, L. (2004). Ellipsoidal bounds for uncertain linear equations and dynamical systems. \emph{Automatica}, 40(5), 773--787.
 
+\noindent Faure, G. and Mensing, T. M. (2005). \emph{Isotopes: Principles and Applications}, 3rd ed. Wiley.
+
 \noindent Frisch, R. and Waugh, F. V. (1933). Partial time regressions as compared with individual trends. \emph{Econometrica}, 1(4), 387--401.
 
 \noindent Gill, R. D. and Levit, B. Y. (1995). Applications of the van Trees inequality: a Bayesian Cram\'er-Rao bound. \emph{Bernoulli}, 1(1--2), 59--79.
@@ -488,6 +611,8 @@ Theorem~\ref{thm:r1alone}(c) & Bias $(0.3486,-0.0453)$ simulated against $(0.348
 \noindent Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J. and Wasserman, L. (2018). Distribution-free predictive inference for regression. \emph{Journal of the American Statistical Association}, 113(523), 1094--1111.
 
 \noindent Manski, C. F. (2003). \emph{Partial Identification of Probability Distributions}. Springer.
+
+\noindent Nicolaysen, L. O. (1961). Graphic interpretation of discordant age measurements on metamorphic rocks. \emph{Annals of the New York Academy of Sciences}, 91, 198--206.
 
 \noindent Rothenberg, T. J. (1971). Identification in parametric models. \emph{Econometrica}, 39(3), 577--591.
 

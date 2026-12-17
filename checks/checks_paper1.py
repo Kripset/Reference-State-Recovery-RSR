@@ -1,6 +1,6 @@
 """Numerical checks of the closed forms in Paper 1 (seed 20261217).
 Run: python checks_paper1.py  -> writes checks_paper1.json
-Needs numpy and scipy. Seeds 20261217, 20261218 (draft 2), 20261219 (draft 3)."""
+Needs numpy and scipy. Seeds 20261217, 20261218 (draft 2), 20261219 (drafts 3 and 4)."""
 import numpy as np, json
 from scipy.integrate import quad
 rng=np.random.default_rng(20261217)
@@ -203,5 +203,165 @@ out['route1_alone_bias_mc_vs_theory']=[(B.mean(0)-phi).tolist(),(eta*np.linalg.s
 out['route1_alone_rss_mean_mc_vs_df_plus_lambda']=[float(rss.mean()),float(n-2+eta**2*np.sum(((np.eye(n)-Px)@dvec)**2)/s**2)]
 dIn=X@np.array([0.3,-0.2]); Y2=X@phi+eta*dIn+s*rng.normal(size=(R,n)); res2=Y2-Y2@Px.T
 out['route1_alone_inspan_misspec_reject_rate']=float(np.mean(np.sum(res2**2,1)/s**2>stats.chi2.ppf(0.95,n-2)))
+
+# Draft 4 additions: invariants in Route 1 (Section 5.6 onward), seed 20261219, from the merged invariant note
+from scipy.linalg import expm
+rng = np.random.default_rng(20261219)
+
+
+def flow(B, f, z0, t):
+    """z(t) for dz/dt = Bz + f, via the augmented matrix exponential."""
+    n = len(z0); M = np.zeros((n + 1, n + 1)); M[:n, :n] = B; M[:n, n] = f
+    E = expm(M * t); return E[:n, :n] @ z0 + E[:n, n]
+
+
+# Theorem 4.1 (linear records): L B = Lam L, L f = j  =>  L z(t) = psi_t(L z0) for every gamma
+errs, fails = [], []
+for trial in range(500):
+    n = int(rng.integers(3, 8)); k = int(rng.integers(1, n))
+    L = rng.normal(size=(k, n)); Lp = np.linalg.pinv(L); P = np.eye(n) - Lp @ L
+    Lam = rng.normal(size=(k, k)) - 1.5 * np.eye(k); j = rng.normal(size=k); z0 = rng.normal(size=n)
+    for g in range(3):
+        B = Lp @ Lam @ L + P @ rng.normal(size=(n, n)) - 1.0 * P
+        f = Lp @ j + P @ rng.normal(size=n); t = rng.uniform(0.1, 2)
+        lhs = L @ flow(B, f, z0, t); rhs = flow(Lam, j, L @ z0, t)
+        errs.append(np.max(np.abs(lhs - rhs)) / max(1, np.max(np.abs(rhs))))
+    B2 = B + 0.1 * rng.normal(size=(n, n))          # breaks L B = Lam L
+    lhs = L @ flow(B2, f, z0, t); fails.append(np.max(np.abs(lhs - rhs)) / max(1, np.max(np.abs(rhs))))
+out['inv_thm_linear_record_max_rel_err'] = float(max(errs))
+out['inv_thm_linear_broken_median_rel_err'] = float(np.median(fails))
+
+# Corollary 4.3: spec(Lam) inside spec(A') for left-invariant subspaces of a Hurwitz A'
+inc = 0
+for trial in range(500):
+    p = int(rng.integers(2, 7))
+    while True:
+        A = rng.normal(size=(p, p)) - 2.5 * np.eye(p)
+        if np.max(np.linalg.eigvals(A).real) < 0: break
+    w, Vl = np.linalg.eig(A.T)
+    real = np.where(np.abs(w.imag) < 1e-12)[0]
+    if len(real) == 0: inc += 1; continue
+    k = 1 + int(rng.integers(0, len(real)))
+    L = Vl[:, real[:k]].real.T; Lam = L @ A @ np.linalg.pinv(L)
+    ok = np.allclose(L @ A, Lam @ L, atol=1e-9) and all(
+        np.min(np.abs(np.linalg.eigvals(A) - e)) < 1e-8 for e in np.linalg.eigvals(Lam))
+    inc += ok
+out['inv_cor_hurwitz_spectrum_inclusion'] = f'{inc} of 500'
+
+# Theorem 5.1: horizon dichotomy
+p, n = 2, 5
+S = rng.normal(size=(n, n)); Si = np.linalg.inv(S); G = rng.normal(size=(n, p))
+def info(B, t, G=G): E = expm(B * t) @ G; return E.T @ E
+Bc = S @ np.diag([0, 0, -0.5, -1, -2]) @ Si; Pi = S @ np.diag([1, 1, 0, 0, 0]) @ Si
+Iinf = G.T @ Pi.T @ Pi @ G
+out['inv_thm_horizon_conserved_rel_gap_t40'] = float(np.linalg.norm(info(Bc, 40) - Iinf) / np.linalg.norm(Iinf))
+out['inv_thm_horizon_limit_rank_equals_rank_L0G'] = bool(np.linalg.matrix_rank(Iinf) == np.linalg.matrix_rank(Si[:2] @ G))
+Gperp = S[:, 2:] @ rng.normal(size=(3, p))      # loads only decaying modes: L0 G = 0
+out['inv_thm_horizon_unloaded_info_t40'] = float(np.trace(info(Bc, 40, Gperp)))
+Bh = S @ np.diag([-0.3, -0.5, -0.7, -1, -2]) @ Si
+out['inv_thm_horizon_hurwitz_trace_times_exp(0.6t)'] = {str(t): float(np.trace(info(Bh, t)) * np.exp(0.6 * t)) for t in [10, 20, 40, 80]}
+
+# Proposition 4.4: leaky record bound
+ratios = []
+for trial in range(1000):
+    n = int(rng.integers(3, 7)); l = rng.normal(size=n); Pl = np.eye(n) - np.outer(l, l) / (l @ l)
+    eps = 0.05 * rng.normal(size=n)
+    B = Pl @ (rng.normal(size=(n, n)) - 2 * np.eye(n)) + np.outer(l, eps) / (l @ l)
+    f = Pl @ rng.normal(size=n); z0 = rng.normal(size=n); T = rng.uniform(0.5, 3)
+    ts = np.linspace(0, T, 801); Z = np.array([flow(B, f, z0, t) for t in ts])
+    integ = np.trapezoid(np.linalg.norm(Z, axis=1), ts)
+    ratios.append(abs(l @ Z[-1] - l @ z0) / (np.linalg.norm(eps) * integ))
+out['inv_prop_leak_max_ratio_to_bound'] = float(max(ratios))
+
+
+# Theorem 7.1: element-resolved isochron with a flat post-alteration path
+def fit_kink(C, A):
+    best = None
+    for K in np.linspace(np.min(C), np.max(C), 241)[1:-1]:
+        X = np.column_stack([np.ones_like(C), np.minimum(C, K), np.maximum(C - K, 0)])
+        coef = np.linalg.lstsq(X, A, rcond=None)[0]; rss = np.sum((X @ coef - A) ** 2)
+        if best is None or rss < best[0]: best = (rss, coef)
+    return best[1]
+
+def elements(n, Lspan, T, x0, x1, kappa, omega, c, rel_A=0., rel_C=0.):
+    u = np.sort(rng.uniform(0, Lspan, n))
+    A = c + kappa * (x1 * np.minimum(u, T) + x0 * np.maximum(u - T, 0)); C = omega * u
+    return C * (1 + rel_C * rng.normal(size=n)), A * (1 + rel_A * rng.normal(size=n))
+
+e_grid, e_known = [], []
+for trial in range(300):
+    x0, x1 = rng.uniform(4, 12, 2); T = rng.uniform(20, 80); om = rng.uniform(0.01, 5)
+    C, A = elements(24, 120, T, x0, x1, rng.uniform(1e-4, 1e-2), om, rng.uniform(-1, 1))
+    coef = fit_kink(C, A); e_grid.append(abs(x1 * coef[2] / coef[1] - x0) / x0)
+    X = np.column_stack([np.ones_like(C), np.minimum(C, om * T), np.maximum(C - om * T, 0)])
+    coef = np.linalg.lstsq(X, A, rcond=None)[0]; e_known.append(abs(x1 * coef[2] / coef[1] - x0) / x0)
+out['inv_thm_elements_noise_free_max_rel_err_known_kink'] = float(max(e_known))
+out['inv_thm_elements_noise_free_median_rel_err_grid_kink'] = float(np.median(e_grid))
+mc = {}
+for T in [20, 40, 60, 80, 100]:
+    e = []
+    for r in range(400):
+        C, A = elements(24, 120, T, 6.0, 9.0, 2e-3, 1.0, 0.0, rel_A=0.01, rel_C=0.01)
+        coef = fit_kink(C, A); e.append(abs(9.0 * coef[2] / coef[1] - 6.0) / 6.0)
+    mc[str(T)] = float(np.median(e))
+out['inv_thm_elements_mc_median_rel_err_by_T_days'] = mc
+
+# Corollary 9.1: stamp-and-calibrate as closure plus shared gain (triangular kernel, L = 120)
+Lk = 120.; Kbar = lambda t: (1 - t / Lk) ** 2
+x0, x1, tc = 6.0, 9.0, 2.0
+errs = []
+for trial in range(1000):
+    kap = rng.uniform(0.1, 10); a1, b1 = Kbar(tc), x1 * (1 - Kbar(tc)); b2 = x1
+    y1, y2 = kap * (a1 * x0 + b1), kap * b2
+    errs.append(abs((b2 * y1 / y2 - b1) / a1 - x0))
+out['inv_stamp_exact_max_err'] = float(max(errs))
+out['inv_stamp_variance_factor_unfrozen_delay_days'] = {
+    str(d): float((1 + x1 * (1 - Kbar(tc + d)) / (Kbar(tc + d) * x0)) ** 2) for d in [0, 14, 28, 56, 84]}
+bias = {}
+for delta in [-1, 1, 2, 5]:
+    y1 = Kbar(tc) * x0 + x1 * (1 - Kbar(tc))                  # kappa = 1, y2 = b2
+    a1, b1 = Kbar(tc + delta), x1 * (1 - Kbar(tc + delta))    # onset assumed delta days earlier
+    bias[str(delta)] = float((y1 - b1) / a1 / x0 - 1)
+out['inv_stamp_rel_bias_onset_misspecified_days'] = bias
+
+# Example 9.3: mass balance
+errs, kdev, fdev = [], [], []
+for trial in range(1000):
+    m0 = rng.uniform(1, 10); K = rng.uniform(0.2, 5); z0 = np.array([m0, K * m0])
+    k1, k2 = rng.uniform(0.01, 3, 2); j = rng.normal(); t = rng.uniform(0.5, 30)
+    B = np.array([[-k1, k2], [k1, -k2]]); z = flow(B, np.array([j, 0.]), z0, t)
+    est = (z.sum() - j * t) / (1 + K); errs.append(abs(est - m0) / m0)
+    Kh = 1.1 * K; kdev.append(abs((z.sum() - j * t) / (1 + Kh) / m0 - (1 + K) / (1 + Kh)))
+    b = rng.normal(); zb = flow(B, np.array([j, b]), z0, t)  # unmeasured flux b into the store
+    fdev.append(abs((zb.sum() - j * t) / (1 + K) - m0 - b * t / (1 + K)))
+out['inv_mass_balance_max_rel_err'] = float(max(errs))
+out['inv_mass_balance_K_misspec_formula_max_dev'] = float(max(kdev))
+out['inv_mass_balance_unmeasured_flux_shift_formula_max_dev'] = float(max(fdev))
+
+# Proposition 8.1: invariance across contexts (rank-one alteration directions in R^p)
+res = {}
+p = 5
+for label, offset in [('family_through_reference', False), ('family_with_common_offset', True)]:
+    agree, bias_inv = 0, []
+    for trial in range(500):
+        Gs = [np.outer(rng.normal(size=p), rng.normal(size=p + 1)) for _ in range(2)]
+        base = np.outer(rng.normal(size=p), rng.normal(size=p + 1)) if offset else np.zeros((p, p + 1))
+        alts = [base + ph[0] * Gs[0] + ph[1] * Gs[1] for ph in rng.normal(size=(4, 2))]
+        incs = np.hstack([alts[k] - alts[0] for k in range(1, 4)])
+        inv = p - np.linalg.matrix_rank(incs); pres = p - np.linalg.matrix_rank(np.hstack([alts[0], incs]))
+        agree += (inv == pres)
+    res[label] = f'invariant rows equal preserved rows in {agree} of 500 (invariant dim {inv}, preserved dim {pres} in last draw)'
+out['inv_prop_contexts'] = res
+
+# Proposition 7.2: geochronological isochron
+errs = []
+for trial in range(500):
+    lam = rng.uniform(0.01, 1); t = rng.uniform(0.1, 5); r0 = rng.uniform(0.1, 2)
+    S_ = rng.uniform(1, 10, 8); P0 = rng.uniform(0, 5, 8) * S_; D0 = r0 * S_
+    Pt = P0 * np.exp(-lam * t); Dt = D0 + P0 - Pt
+    slope, icpt = np.polyfit(Pt / S_, Dt / S_, 1)
+    errs.append(max(abs(icpt - r0) / r0, abs(np.log1p(slope) / lam - t) / t))
+out['inv_isochron_max_rel_err_r0_and_t'] = float(max(errs))
+
 
 json.dump(out,open('checks_paper1.json','w'),indent=1); print(out)
