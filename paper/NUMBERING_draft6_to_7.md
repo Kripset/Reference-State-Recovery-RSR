@@ -8,4 +8,4 @@ What moved:
 - No wording of any statement changed. The checks were not rerun; checks_paper1.py and checks_paper1.json are the draft 6 files.
 
 Length: main text 22 pages (was 26), supplement 7 pages.
-- Title: subtitle changed to "identifying the pre-alteration equilibrium of a stable system" (Nelson chose it on a card).
+- Title: now just "Reference State Recovery"; the abstract carries the explanation (Nelson's call).
