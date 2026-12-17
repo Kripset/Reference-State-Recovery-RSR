@@ -20,9 +20,7 @@ The application to human baselines is a separate paper.
 | Path | What it is |
 |---|---|
 | `paper/main.tex` | LaTeX source (build with XeLaTeX, run twice) |
-| `paper/supplement.tex` | Supplement source: long proofs (S1) and numerical checks (S2); build after main.tex |
-| `paper/RSR_pure_theory.pdf` | Built PDF, draft 8 of 17 December 2026 (26 pp main text with boxed J blocks and four figures; long proofs in the supplement) |
-| `paper/RSR_pure_theory_supplement.pdf` | Built supplement, draft 7 (7 pp), numbered to match the main text |
+| `paper/RSR_pure_theory.pdf` | Built PDF, draft 8 of 17 December 2026: 27 pp main text (boxed J blocks, four figures) then 6 pp Supplementary material after the references (S1 long proofs, S2 numerical checks), one document |
 | `paper/NUMBERING_draft6_to_7.md`, `paper/NUMBERING_draft7_to_8.md` | What moved or was added between drafts (nothing renumbered) |
 | `paper/figs/` | The four figures, drawn by `checks/figures_paper1.py` (seed 20261221) |
 | `checks/figures_paper1.py` | Draws the figures and prints the check next to each (Monte Carlo, quadrature, Jacobian) |
@@ -33,7 +31,7 @@ The application to human baselines is a separate paper.
 ## Build
 
 ```
-cd paper && xelatex main.tex && xelatex main.tex && xelatex supplement.tex && xelatex supplement.tex
+cd paper && xelatex main.tex && xelatex main.tex
 cd ../checks && python checks_paper1.py
 ```
 
