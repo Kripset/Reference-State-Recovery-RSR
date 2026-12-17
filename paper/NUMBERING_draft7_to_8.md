@@ -7,3 +7,4 @@ No result, equation, table or section was renumbered. Added, all unnumbered or n
 
 Length: main text 26 pp (22 in draft 7), supplement 7 pp.
 - Abstract rewritten for grammar and clarity, opening with the question (Nelson approved); 251 words (was 253), same claims.
+- Abstract and Section 1 now state the method: four regimes for using the routes together (complementary routes, concurrent validation, two routes, Route 1 alone), with a three-step paragraph "How the routes work together" in Section 1 (Nelson asked); abstract 294 words; nothing renumbered.
