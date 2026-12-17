@@ -1,8 +1,8 @@
 """Figures for Paper 1 (domain-free RSR theory).
 
 Every figure is drawn from the same closed forms that checks_paper1.py tests, with a
-Monte Carlo or quadrature check printed next to it. Plain matplotlib; run with
-exec(open(path).read()) and then call make_all(outdir), or run as a script.
+Monte Carlo or quadrature check printed next to it. Plain matplotlib with the STYLE settings below; run as a script
+(python figures_paper1.py figs > figures_paper1_output.txt) or call make_all(outdir).
 Seed 20261221.
 """
 import numpy as np
@@ -19,6 +19,25 @@ MID = "#6B6B6B"
 BLUE = "#2F5D8C"
 LIGHT_BLUE = "#BBD0E6"
 ORANGE = "#C4551D"
+
+# Plot style used for the figures in the paper. Applied by make_all(), so the script
+# alone reproduces the shipped PNGs (400 dpi, tight bounding box).
+STYLE = {
+    "font.size": 9.0, "axes.labelsize": 9.0, "axes.titlesize": 9.0,
+    "axes.titlelocation": "left", "legend.fontsize": 8.0, "legend.frameon": False,
+    "xtick.labelsize": 7.0, "ytick.labelsize": 7.0,
+    "xtick.major.size": 3.0, "ytick.major.size": 3.0,
+    "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+    "axes.linewidth": 0.6, "patch.linewidth": 0.6,
+    "axes.spines.right": False, "axes.spines.top": False,
+    "figure.dpi": 200.0, "savefig.dpi": 400.0, "savefig.bbox": "tight",
+    "pdf.fonttype": 42, "ps.fonttype": 42,
+}
+
+
+def apply_style():
+    matplotlib.rcParams.update(STYLE)
+
 
 
 def hurwitz(A):
@@ -87,7 +106,8 @@ def make_fig1():
           f"points with m.(-g)<0 and |angle|>=0: all directions covered = {len(np.unique(np.floor(np.degrees(np.arctan2(ref[:,1], ref[:,0]))/10)))}/36 sectors")
     # on the excluded ray a Hurwitz A would need -1/c eigenvalue >0: check a direct solve fails
     c = -1.7
-    print("fig1(b): m = c g with c=-1.7 needs A g = -g/c = +0.588 g, eigenvalue > 0, so A is not Hurwitz (Theorem 3.1(b))")
+    print(f"fig1(b): m = c g with c={c} needs A g = -g/c = {-1 / c:+.3f} g, an eigenvalue {-1 / c:+.3f} > 0, "
+          f"so A is not Hurwitz (Theorem 3.1(b))")
 
     # (d) flat path of the angle law vs independent loadings
     s = 0.3
@@ -332,11 +352,12 @@ def make_fig4():
 def make_all(outdir=".", dpi=400):
     import os
     os.makedirs(outdir, exist_ok=True)
+    apply_style()
     res = []
     for f in (make_fig1, make_fig2, make_fig3, make_fig4):
         fig, name = f()
         path = os.path.join(outdir, name + ".png")
-        fig.savefig(path, dpi=dpi)
+        fig.savefig(path, dpi=dpi, bbox_inches="tight")
         res.append((fig, path))
     return res
 
