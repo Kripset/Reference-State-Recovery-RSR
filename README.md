@@ -10,7 +10,8 @@ The paper proves the following:
 - **Route 1** uses the unit's own later data: drift with an anchor, memory units, the angle law, the kernel-memory horizon and shared-gain cancellation (Theorems 5.1 to 5.5).
 - **Route 2** uses other units: the cohort-centred estimate, point identification only under a common change, the explained-variance gain over the population average, and prior plus own data (Theorems 6.1 to 6.4, Proposition 6.5).
 - **Route 3** uses records and preserved laws: the counting rule and how constraints combine (Theorem 7.1, Proposition 7.2).
-- Theorem 8.1 assembles the central thesis, and Proposition 8.3 shows the three routes partition the information sources.
+- **Routes together**: pooled identification, complementary routes that fail alone and succeed jointly, concurrent validation with an agreement statistic, the three two-route mechanisms, and the Route 1 only case (Lemma 8.1, Theorems 8.2 to 8.5, Table 2).
+- Theorem 9.1 assembles the central thesis, and Proposition 9.3 shows the three routes partition the information sources.
 
 The application to human baselines is a separate paper.
 
@@ -19,8 +20,8 @@ The application to human baselines is a separate paper.
 | Path | What it is |
 |---|---|
 | `paper/main.tex` | LaTeX source (build with XeLaTeX, run twice) |
-| `paper/RSR_pure_theory.pdf` | Built PDF, draft 2 of 17 December 2026 |
-| `checks/checks_paper1.py` | Numerical checks of the closed forms (numpy, scipy; seed 20261217) |
+| `paper/RSR_pure_theory.pdf` | Built PDF, draft 3 of 17 December 2026 |
+| `checks/checks_paper1.py` | Numerical checks of the closed forms (numpy, scipy; seeds 20261217 to 20261219) |
 | `checks/checks_paper1.json` | Output of the checks |
 
 ## Build
