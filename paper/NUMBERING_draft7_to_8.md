@@ -6,4 +6,4 @@ No result, equation, table or section was renumbered. Added, all unnumbered or n
 - Title is "Reference State Recovery".
 
 Length: main text 26 pp (22 in draft 7), supplement 7 pp.
-- Abstract rewritten for grammar and clarity (Nelson asked); 252 words (was 253), same claims.
+- Abstract rewritten for grammar and clarity, opening with the question (Nelson approved); 251 words (was 253), same claims.
