@@ -1,0 +1,8 @@
+# Numbering, draft 7 to draft 8
+
+No result, equation, table or section was renumbered. Added, all unnumbered or new floats:
+- Boxes ("jbox", unnumbered): the block of a route (Section 4), the block J_1, J_2, J_3 in the Route 1, 2 and 3 sections, the master J, and a box showing how the master J is assembled in each case (complementary with and without a shared nuisance, validation, the three pairs, Route 1 alone), all in Section 8.
+- Figures 1 to 4 (new, from checks/figures_paper1.py): Figure 1 identified sets (Section 3), Figure 2 angle law (Section 5.2), Figure 3 memory horizon (Section 5.2), Figure 4 two routes with a shared nuisance (Section 8). The tables keep their numbers.
+- Title is "Reference State Recovery".
+
+Length: main text 26 pp (22 in draft 7), supplement 7 pp.

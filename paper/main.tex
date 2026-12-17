@@ -1,9 +1,13 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs,longtable,array}
+\usepackage{booktabs,longtable,array,graphicx}
 \usepackage{enumitem}
 \setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{jbox}[1]{colback=white,colframe=black,boxrule=0.7pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=black!8,breakable,before skip=8pt,after skip=8pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.7}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -121,6 +125,12 @@ Theorem~\ref{thm:gauge}(b) is sharper than the half-space $\{m^\top\gtil>0\}$ th
 
 Part (a) is the normwise backward-error theorem of Rigal and Gaches (1967); Oettli and Prager (1964) give the componentwise form. Calafiore and El Ghaoui (2004) bound such sets by ellipsoids for a joint bound on $[\Delta\ b]$; with separate bounds, as here, $S$ is not an ellipsoid when $\beta>0$. Part (d) says that a size bound below the stability radius narrows the gauge to $S$ and no further. For a non-normal $A'$ the stability radius can be far below $\sigma$, and between the two we have only the outer bound.
 
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.84\textwidth]{figs/fig1_identified_sets.png}
+\caption{What the altered system leaves open, drawn for $p=2$ with one stable $A'$ and one forcing $\gtil$; the black dot is the adapted state $\ma$ in (a) to (c) and the true $(x_0,\kappa)$ in (d). (a) If the forcing may change, only the origin is excluded (Theorem~\ref{thm:gauge}(a)). (b) Under A0 with unrestricted dynamics one closed half-line is excluded (Theorem~\ref{thm:gauge}(b)); the references of 6000 random Hurwitz matrices all stay off it, the nearest at 14.3 degrees. (c) A size bound $\rho=0.6\,r_{\mathbb C}$ with $\beta=0$ gives the bounded set $S$ of Proposition~\ref{prop:norm}; dots are the references of 1500 of 4000 sampled admissible systems, and over all 4000 the largest value of $\|A'm+\gtil\|/(\rho\|m\|)$ is $0.995$, below the limit of 1. (d) The angle law of Theorem~\ref{thm:angle} with $n=6$, $s=0.3$, $\kappa=1.2$, $x_0=1$, $c=0.5$: proportional loadings leave the whole curve $\kappa(cx_0+1)=\text{const}$ open, independent loadings give the 95\% ellipse. Code: \texttt{checks/figures\_paper1.py}.}\label{fig:sets}
+\end{figure}
+
+
 \section{One criterion for every route}\label{sec:engine}
 
 A route is any further information. We model it as a map from the unknowns to the distribution of the extra data. Let $\varphi = (\theta,\eta)\in\Phi$, an open subset of $\R^d$, collect the pre-alteration system and every nuisance quantity of the route (a gain, an intercept, a growth rate, a cohort parameter). Let $\mu:\Phi\to\R^N$ be the noise-free value of all data, the altered system included, and $\bar M(\varphi) = M(\theta)$ the reference written as a function of all unknowns.
@@ -139,6 +149,17 @@ where $P_{\tilde J_\nu}$ is the orthogonal projector onto the column space of $\
 
 Theorem~\ref{thm:info} is the precision side of Theorem~\ref{thm:local}: when the nuisance can imitate the reference's signature exactly, the information is zero however many data there are. That covers the gauge, the memory horizon (Theorem~\ref{thm:kernel}(d)) and the flat path (Theorem~\ref{thm:kernel}(b)).
 
+Every route enters in one form, and the next box fixes the notation that the route sections and Section~\ref{sec:together} fill in.
+
+\begin{jbox}{The block of route $k$}
+\[\varphi=(\psi,\nu),\qquad y_k\sim N\bigl(\mu_k(\varphi),\Sigma_k\bigr),\qquad
+J_k=\frac{\partial\mu_k}{\partial\varphi}=\bigl[\,J_{k\psi}\ \ J_{k\nu}\,\bigr],\]
+\[I_k=J_k^\top\Sigma_k^{-1}J_k,\qquad
+I_k^{\mathrm{eff}}=I_{k,\psi\psi}-I_{k,\psi\nu}\,I_{k,\nu\nu}^{+}\,I_{k,\nu\psi}.\]
+Columns of $J_k$ for parameters that route $k$ does not touch are zero. The route identifies $\psi$ alone when $I_k^{\mathrm{eff}}\succ0$, which says that no direction with $u\neq0$ lies in $\ker J_k$.
+\end{jbox}
+
+
 \begin{proposition}[Misspecified nuisance]\label{prop:omit} Let $y = X\varphi + d\,\eta + \varepsilon$ with $E\varepsilon=0$ and $X$ of full column rank, and let $\hat\varphi$ be least squares on $X$ alone. Then $E\hat\varphi-\varphi = \eta\,(X^\top X)^{-1}X^\top d$. For a target coordinate $\psi=e^\top\varphi$ the bias is $\eta$ times the coefficient on the target column in the regression of $d$ on $X$.\end{proposition}
 \begin{proof} $E\hat\varphi = (X^\top X)^{-1}X^\top(X\varphi + d\eta)$.\end{proof}
 
@@ -156,6 +177,16 @@ Route 1 uses nothing but the unit. We call recovery by Route 1 alone \emph{stric
 \item \emph{Invariants} (Section~\ref{sec:invariants}): the unit holds a store that the alteration cannot reach, such as a conserved quantity, a quantity with a measured balance, a clock of known rate or a closed sample, loaded by the reference in a known way. Use it when the alteration happened long ago, past every memory horizon, or when the unit can be observed only once.
 \end{itemize}
 Do not use Route 1 when the rule itself is uncertain and nothing else is available to check it (Theorem~\ref{thm:r1alone}(c)).
+
+\begin{jbox}{Route 1: its block $J_1$}
+The unknowns are the target $\psi$ (the reference, or a driver level $x_0$) and the nuisances $\nu_1$ of the rule that links the unit's later data to it (a gain, an intercept, a growth parameter). With $y_1\sim N(\mu_1(\psi,\nu_1),\,s^2I)$,
+\[J_1=\bigl[\,X_1\ \ Z_1\,\bigr],\quad X_1=\frac{\partial\mu_1}{\partial\psi},\quad Z_1=\frac{\partial\mu_1}{\partial\nu_1},\qquad
+I_1^{\mathrm{eff}}=\frac{1}{s^2}\,X_1^\top\bigl(I-P_{Z_1}\bigr)X_1 .\]
+\emph{Assembled for memory units} (Theorem~\ref{thm:angle}): $\mu_{1,j}=\kappa(a_jx_0+a'_j)$ with $\psi=x_0$ and $\nu_1=\kappa$, so
+\[J_1=\bigl[\ \kappa\,a\ \ \ x_0\,a+a'\ \bigr]\in\R^{n\times2},\qquad
+I_1^{\mathrm{eff}}=\frac{\kappa^2}{s^2}\bigl\|\bigl(I-P_{x_0a+a'}\bigr)a\bigr\|^2,\]
+which is positive if and only if $a$ and $a'$ are linearly independent (for $\kappa\neq0$). The unit alone identifies $\psi$ exactly when $I_1^{\mathrm{eff}}\succ0$.
+\end{jbox}
 
 \subsection{Drift with an anchor}
 
@@ -196,6 +227,12 @@ For a vector target, $y = \kappa(A_{\mathrm{pre}}x_0+a')$, the condition in (a) 
 
 The ratio estimator in (c) is the classical ratio of two normal coefficients, whose exact confidence sets are Fieller's (1954); the angle law is its delta-method variance written in the geometry of the loadings.
 
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.66\textwidth]{figs/fig3_angle_law.png}
+\caption{Relative variance of the ratio estimator $\hat x_0$ against the angle between the pre- and post-alteration loadings, for $\kappa=x_0=1$, unit-length loadings and noise standard deviation $0.05$. Line: the bound of Theorem~\ref{thm:angle}(c). Circles: the variance over 400000 simulated data sets at each angle, between 1.3 and 12 per cent above the bound; the excess is largest at the smallest angle, where the denominator of the ratio is nearest to zero. At 45 degrees the bound equals $1/I_1^{\mathrm{eff}}$ computed from the Jacobian of the Route 1 box ($1.7071\times10^{-2}$ in both).}\label{fig:angle}
+\end{figure}
+
+
 \begin{corollary}[Orthogonal loadings are optimal]\label{cor:orth} If the loadings are non-negative, as exposures are, and $S_{\mathrm{pre}}S_{\mathrm{post}}>0$ (baseline and gain of the same sign), then $\cos\vartheta\in[0,1)$ and for fixed $S_{\mathrm{pre}}$ and $S_{\mathrm{post}}$ the bound of Theorem~\ref{thm:angle}(c) is strictly increasing in $\cos\vartheta$. It is smallest when the loadings are orthogonal: some units carry only pre-alteration exposure and the others only post-alteration exposure.\end{corollary}
 \begin{proof} The numerator increases and the positive denominator $1-\cos^2\vartheta$ decreases as $\cos\vartheta$ increases on $[0,1)$.\end{proof}
 
@@ -212,6 +249,12 @@ Two kernels recur. For a pool of uniformly aged elements with fixed lifespan $L$
 \begin{proof}See the supplement.\end{proof}
 
 The model is a distributed-lag model (Almon, 1965), and (b) is collinearity of a constant input with the intercept: the driver must move after the alteration, and the information comes from where it moves relative to $x_0$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.72\textwidth]{figs/fig4_memory_horizon.png}
+\caption{Information that one draw carries about $x_0$, relative to its value at the alteration, which is $\bar K(t)^2$ (Theorem~\ref{thm:kernel}(c)). The accumulating and snapshot read-outs fall to zero at the horizon $L$. First-order turnover with $\lambda L=3$ has no horizon and is $0.0025$ at $t=L$. A conserved store, whose loading does not decay, stays at 1 (Section~\ref{sec:invariants}). The shares $\bar K$ were computed by quadrature and agree with the closed forms to $1.2\times10^{-4}$ at most.}\label{fig:horizon}
+\end{figure}
+
 
 The angle law suggests making the loadings orthogonal on purpose. The simplest construction uses two units that share every unknown factor.
 
@@ -342,6 +385,14 @@ Do not use Route 2 when the target unit differs systematically from the cohort, 
 
 The premise is exchangeability: the target unit and the members are draws from one law, so the target's change is drawn from the same law as the members'.
 
+\begin{jbox}{Route 2: its block $J_2$}
+The cohort enters in two ways, and each has its own $J_2$.
+\[\text{calibrator of a shared nuisance }c:\quad y_2=Z_2c+\varepsilon_2,\qquad J_2=\bigl[\,0\ \ Z_2\,\bigr],\qquad I_2^{\mathrm{eff}}=0 ;\]
+\[\text{prior on the target }m_0\sim N(\mu,\Omega):\quad J_2=\bigl[\,I_p\ \ 0\,\bigr],\ \Sigma_2=\Omega,\qquad I_2^{\mathrm{eff}}=\Omega^{-1}.\]
+As a calibrator the cohort carries no information about $\psi$ alone ($J_2$ has a zero $\psi$ block), and it helps only through a nuisance that Route 1 shares. As a prior it gives prior-assisted recovery (Proposition~\ref{thm:claimB}), not strict recovery.
+\end{jbox}
+
+
 \begin{theorem}[Cohort-centred estimate]\label{thm:centred} Let $D$ and $\bar b$ be centres of the cohort's $\Delta_i$ and $b_i$, $A_c=A'-D$ invertible, $\sigma_c=\smin(A_c)$, and $m_c=-A_c^{-1}(\gtil-\bar b)$.
 \begin{enumerate}[label=(\alph*)]
 \item Exactly, $A_c(m_0-m_c) = (\Delta-D)m_0+(b-\bar b)$. If $\|\Delta-D\|\le\varepsilon$ and $\|b-\bar b\|\le\beta_c$, then $\|m_0-m_c\|\le(\varepsilon\|m_0\|+\beta_c)/\sigma_c$, and $m_0\in S_c=\{m:\|A_cm+\gtil-\bar b\|\le\varepsilon\|m\|+\beta_c\}$, a set of radius at most $(\varepsilon\|m_c\|+\beta_c)/(\sigma_c-\varepsilon)$ about $m_c$ when $\varepsilon<\sigma_c$.
@@ -400,6 +451,14 @@ Route 3 alone recovers $m_0$ only with $p$ independent constraints. With fewer, 
 
 A combination $\ell$ is \emph{preserved} if $\ell^\top\Delta=0$ and $\ell^\top b=0$. By Proposition~\ref{prop:master}(a) it gives the exact row $\ell^\top A'm_0 = -\ell^\top\gtil$. A record of coordinate $i$ gives the row $e_i^\top m_0=v_i$. With record noise or ageing allowance, stack all rows as $Cm_0=v+\delta$ with $\|\delta\|\le\epsilon$.
 
+\begin{jbox}{Route 3: its block $J_3$}
+Each record or preserved law is one row of $C$; there is no nuisance, so $\psi=m_0$ and
+\[y_3=v=Cm_0+\delta,\qquad J_3=\bigl[\,C\ \ 0\,\bigr],\qquad C=\begin{pmatrix}e_i^\top\\ \vdots\\ \ell^\top A'\\ \vdots\end{pmatrix}\ \begin{matrix}\text{records}\\ \\ \text{preserved laws}\end{matrix},\]
+\[I_3=C^\top\Sigma_3^{-1}C\quad(\Sigma_3\to0\text{ for exact rows}),\qquad \rank J_3=\rank C=k .\]
+The block is a constraint: it fixes $k$ directions of $m_0$ and says nothing about the other $p-k$, the kernel of $C$.
+\end{jbox}
+
+
 \begin{proposition}[Counting rule]\label{thm:count}
 \begin{enumerate}[label=(\alph*)]
 \item If $\rank C=p$ and $\epsilon=0$, $m_0$ is the unique solution.
@@ -442,6 +501,32 @@ The routes are not alternatives. On one unit, some may be available and some not
 \[I^{\mathrm{eff}} = I_{\psi\psi}-I_{\psi\nu}I_{\nu\nu}^{+}I_{\nu\psi}.\]
 We write $I_k^{\mathrm{eff}}$ and $I_S^{\mathrm{eff}}$ for the efficient information of $I_k$ and $I_S$, and call $I_S^{\mathrm{eff}}$ the \emph{pooled information}. The Gaussian form is exact for linear models and holds asymptotically for regular models by local asymptotic normality; we state it once here and use it throughout. Route 3 records that hold exactly enter as constraints rather than as data, and are treated in Theorem~\ref{thm:pairs}(b).
 
+\begin{jbox}{The master $J$: all routes of $S$ stacked}
+\[J=\begin{pmatrix}J_1\\ J_2\\ J_3\end{pmatrix}=\begin{pmatrix}J_{1\psi}&J_{1\nu}\\ J_{2\psi}&J_{2\nu}\\ J_{3\psi}&J_{3\nu}\end{pmatrix},\qquad
+\Sigma=\operatorname{blockdiag}(\Sigma_1,\Sigma_2,\Sigma_3),\]
+\[I_S=J^\top\Sigma^{-1}J=\sum_{k\in S}J_k^\top\Sigma_k^{-1}J_k=\sum_{k\in S}I_k,\]
+\[I_S^{\mathrm{eff}}=\sum_kI_{k,\psi\psi}-\left(\sum_kI_{k,\psi\nu}\right)\left(\sum_kI_{k,\nu\nu}\right)^{+}\left(\sum_kI_{k,\nu\psi}\right),\]
+\[\ker J=\bigcap_{k\in S}\ker J_k .\]
+The set $S$ identifies $\psi$ exactly when $I_S^{\mathrm{eff}}\succ0$, which says that every direction with $u\neq0$ is seen by at least one route. Because the nuisance blocks are added \emph{before} the Schur complement is taken, a nuisance that two routes share can be cancelled between them, and $I_S^{\mathrm{eff}}\succeq\sum_kI_k^{\mathrm{eff}}$.
+\end{jbox}
+
+\begin{jbox}{How the master $J$ is assembled in each case}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.5cm}}
+\textbf{Case} & \textbf{Stacked $J$ and $\Sigma$} & \textbf{Pooled information for $\psi$} \\
+\hline
+No shared nuisance (Thm~\ref{thm:complement}(c)) & $J=\begin{pmatrix}J_{1\psi}&J_{1\nu_1}&0\\ J_{2\psi}&0&J_{2\nu_2}\end{pmatrix}$ & $I_S^{\mathrm{eff}}=I_1^{\mathrm{eff}}+I_2^{\mathrm{eff}}$ \\
+Shared nuisance (Thm~\ref{thm:complement}(d)) & $J=\begin{pmatrix}J_{1\psi}&J_{1\nu}\\ J_{2\psi}&J_{2\nu}\end{pmatrix}$, one $\nu$ for both. Example: $J=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $\Sigma=\operatorname{diag}(s_1^2,s_2^2)$ & $I_S^{\mathrm{eff}}\succeq I_1^{\mathrm{eff}}+I_2^{\mathrm{eff}}$. In the example $I_1^{\mathrm{eff}}=I_2^{\mathrm{eff}}=0$ and $I_S^{\mathrm{eff}}=1/(s_1^2+s_2^2)$ \\
+Validation (Thm~\ref{thm:validate}) & estimates stacked: $J=H=\mathbf1_K\otimes I_q$, $\Sigma=V$ & $H^\top V^{-1}H=\sum_kV_k^{-1}$; agreement $Q\sim\chi^2_{(K-1)q}$ \\
+Routes 1 and 2 (Thm~\ref{thm:pairs}(a)) & $J=\begin{pmatrix}X_1&Z_1\\0&Z_2\end{pmatrix}$, $\Sigma=\operatorname{blockdiag}(A_1^{-1},A_2^{-1})$ & $X_1^\top A_1X_1-X_1^\top A_1Z_1\bigl(Z_1^\top A_1Z_1+Z_2^\top A_2Z_2\bigr)^{-1}Z_1^\top A_1X_1$ \\
+Routes 1 and 3 (Thm~\ref{thm:pairs}(b)) & $J=\begin{pmatrix}J_{1\psi}&J_{1\nu}\\ C&0\end{pmatrix}$, second block exact & covariance at least $N\bigl(N^\top I_1^{\mathrm{eff}}N\bigr)^{-1}N^\top$, $N$ a basis of $\ker C$ \\
+Routes 2 and 3 (Thm~\ref{thm:pairs}(c)) & $J=\begin{pmatrix}I_p\\ C\end{pmatrix}$, $\Sigma=\operatorname{blockdiag}(\Omega,0)$ & covariance $\Omega-\Omega C^\top(C\Omega C^\top)^{-1}C\Omega$ \\
+Route 1 alone (Thm~\ref{thm:r1alone}) & $J=J_1=[X\ \ Z]$, $\Sigma=s^2I$ & $X^\top(I-P_Z)X/s^2$; specification test on $n-d$ degrees of freedom \\
+\end{tabular}
+\end{jbox}
+
 \begin{lemma}[Pooled identification]\label{lem:pooled} Let $J=[J_\psi\ J_\nu]$ be the stacked Jacobian of the routes in $S$ and $I=J^\top\Sigma^{-1}J$ with $\Sigma$ block diagonal and positive definite. Then:
 \begin{enumerate}[label=(\alph*)]
 \item for every $u\in\R^q$, $u^\top I^{\mathrm{eff}}u=\min_{w}\,(u,w)^\top I\,(u,w)$;
@@ -466,6 +551,12 @@ Lemma~\ref{lem:pooled}(c) is the whole mechanism of cooperation. A route leaves 
 \begin{proof}See the supplement.\end{proof}
 
 Theorem~\ref{thm:complement}(d) is the case where routes compensate each other: Route 1 cannot separate the reference from a drift $c$ in its read-out, Route 2 measures $c$ on other units, and together they identify $\psi$ exactly.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.98\textwidth]{figs/fig2_master_j.png}
+\caption{Two routes that each fail alone and succeed together, with a shared nuisance $c$ (Theorem~\ref{thm:complement}(d)); $s_1=0.6$, $s_2=0.8$. (a) Route 1 fixes only $\psi+c$ and route 2 only $c$, so each leaves a direction free; the strips are one standard deviation wide and the ellipse is the 68\% region of the pooled likelihood. (b) Efficient information computed from the stacked $J$: 0 for route 1, 0 for route 2, 0 for their sum, and $1.00=1/(s_1^2+s_2^2)$ pooled. The diamond is $1/\operatorname{Var}(y_1-y_2)$ over 400000 draws, $0.9988$.}\label{fig:master}
+\end{figure}
+
 
 \begin{theorem}[Concurrent validation]\label{thm:validate} Let $S$ contain $K\ge2$ routes, or disjoint groups of routes, that each identify $\psi$ alone, with estimates $\hat\psi_k$. Stack $z=(\hat\psi_1,\dots,\hat\psi_K)$, let $H=\mathbf1_K\otimes I_q$, and suppose that under $H_0$ (every route's premise holds) $z\sim N(H\psi,V)$ with $V$ known and positive definite. When the routes share no nuisance and their data are independent, $V$ is block diagonal with blocks $V_k$.
 \begin{enumerate}[label=(\alph*)]

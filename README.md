@@ -21,9 +21,11 @@ The application to human baselines is a separate paper.
 |---|---|
 | `paper/main.tex` | LaTeX source (build with XeLaTeX, run twice) |
 | `paper/supplement.tex` | Supplement source: long proofs (S1) and numerical checks (S2); build after main.tex |
-| `paper/RSR_pure_theory.pdf` | Built PDF, draft 7 of 17 December 2026 (22 pp main text; long proofs moved to the supplement) |
+| `paper/RSR_pure_theory.pdf` | Built PDF, draft 8 of 17 December 2026 (26 pp main text with boxed J blocks and four figures; long proofs in the supplement) |
 | `paper/RSR_pure_theory_supplement.pdf` | Built supplement, draft 7 (7 pp), numbered to match the main text |
-| `paper/NUMBERING_draft6_to_7.md` | What moved between drafts 6 and 7 (nothing renumbered) |
+| `paper/NUMBERING_draft6_to_7.md`, `paper/NUMBERING_draft7_to_8.md` | What moved or was added between drafts (nothing renumbered) |
+| `paper/figs/` | The four figures, drawn by `checks/figures_paper1.py` (seed 20261221) |
+| `checks/figures_paper1.py` | Draws the figures and prints the check next to each (Monte Carlo, quadrature, Jacobian) |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms (numpy, scipy; seeds 20261217 to 20261220) |
 | `checks/checks_paper1.json` | Output of the checks |
 | `paper/changes/` | Tracked-changes PDFs between drafts (latexdiff) |
