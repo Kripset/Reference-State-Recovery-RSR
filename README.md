@@ -20,7 +20,7 @@ The application to human baselines is a separate paper.
 | Path | What it is |
 |---|---|
 | `paper/main.tex` | LaTeX source (build with XeLaTeX, run twice) |
-| `paper/RSR_pure_theory.pdf` | Built PDF, draft 3 of 17 December 2026 |
+| `paper/RSR_pure_theory.pdf` | Built PDF, draft 3.1 of 17 December 2026 (adds "Use when" statements) |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms (numpy, scipy; seeds 20261217 to 20261219) |
 | `checks/checks_paper1.json` | Output of the checks |
 

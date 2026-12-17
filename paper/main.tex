@@ -26,7 +26,7 @@
 
 \title{Reference State Recovery: when the unobserved pre-alteration equilibrium of a stable system can be identified, by any route}
 \author{Nelson Dorbo IGBIRIKI}
-\date{Draft 3, 17 December 2026}
+\date{Draft 3.1, 17 December 2026}
 
 \begin{document}
 \maketitle
@@ -143,6 +143,14 @@ A nuisance that the model omits biases the reference by the share of it that loo
 
 Route 1 uses nothing but the unit. I call recovery by Route 1 alone \emph{strict recovery}. It comes in two forms: the altered system observed more than once while the alteration grows, and memory units that still carry exposure from before the alteration.
 
+\paragraph{Use when.} The unit can be observed after the alteration began, and the rule that links those observations to $m_0$ is known in advance. Route 1 is the route of last resort and also the only route in two situations: no pre-alteration value of the unit was ever recorded, and no comparable units exist or none can be assumed exchangeable with it. Each form has its own use case.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Drift with an anchor} (Theorem~\ref{thm:drift}): the alteration is still growing, the unit can be observed at two or more times while it grows, the directions of growth are fixed, and either the time course of growth and its start are known or one old coordinate survives.
+\item \emph{Memory units} (Theorems~\ref{thm:angle} and~\ref{thm:kernel}): some part of the unit turns over slowly and still carries exposure from before the alteration, with a known turnover kernel, and the post-alteration driver varies. Use it before the memory horizon $L$; after it, the route is closed.
+\item \emph{Shared-gain tracer} (Theorem~\ref{thm:stamp}): a sample of the unit can be read twice in one measurement run, or a marker with a known post-alteration loading can be introduced, so that an unknown gain is common to both readings.
+\end{itemize}
+Do not use Route 1 when the rule itself is uncertain and nothing else is available to check it (Theorem~\ref{thm:r1alone}(c)).
+
 \subsection{Drift with an anchor}
 
 \begin{assumption}[D, drift along fixed directions]\label{as:D} For time $s\ge0$ since the alteration began, $A'(s) = A+\sum_{j=1}^r\phi_j(s)G_j$ and $\gtil(s) = g+\sum_{j=1}^r\phi_j(s)h_j$, with $\phi_j(0)=0$ and $A'(s)$ Hurwitz. Visits at $0<s_1<\dots<s_K$ identify $A'(s_k)$ and $\gtil(s_k)$.\end{assumption}
@@ -202,7 +210,15 @@ Theorem~\ref{thm:stamp} is standard addition done in time on the unit's own mate
 
 \section{Route 2: other units}\label{sec:route2}
 
-Route 2 takes from a cohort of other units, each observed on both sides of its own alteration, what later visits would have supplied: how the alteration acts. Member $i$ gives $(A_i,g_i)$ and $(A'_i,\gtil_i)$, hence $\Delta_i$, $b_i$, the residual $u_i = A'_i(m_{0,i}-m_{\mathrm a,i}) = \Delta_im_{0,i}+b_i$ and the shift $\delta_i = m_{0,i}-m_{\mathrm a,i}$. The premise is exchangeability (H2): the target unit's change is drawn from the same law as the members'.
+Route 2 takes from a cohort of other units, each observed on both sides of its own alteration, what later visits would have supplied: how the alteration acts. Member $i$ gives $(A_i,g_i)$ and $(A'_i,\gtil_i)$, hence $\Delta_i$, $b_i$, the residual $u_i = A'_i(m_{0,i}-m_{\mathrm a,i}) = \Delta_im_{0,i}+b_i$ and the shift $\delta_i = m_{0,i}-m_{\mathrm a,i}$. \paragraph{Use when.} Other units of the same class have been observed on both sides of their own alteration, and the target unit can be treated as exchangeable with them. Route 2 is the route for a unit with no pre-alteration record and no usable later trajectory of its own. Its forms differ in what they need:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Cohort-centred estimate and shrinkage} (Theorems~\ref{thm:centred} and~\ref{thm:shrink}): only the altered system of the target is available, and an estimate of the cohort's typical alteration is wanted. It is exact only when the alteration is common to all units (Theorem~\ref{thm:r2limit}).
+\item \emph{Prior plus own data} (Theorem~\ref{thm:claimB}): the cohort supplies a prior and the target unit also has some data of its own that bear on $m_0$, too few for strict recovery. This is prior-assisted recovery, and its gain can be computed before any data are collected.
+\item \emph{Cohort-centred channel} (Proposition~\ref{prop:conformal}): a set with stated coverage is wanted rather than a point.
+\end{itemize}
+Do not use Route 2 when the target unit differs systematically from the cohort, because exchangeability is its only premise.
+
+The premise is exchangeability (H2): the target unit's change is drawn from the same law as the members'.
 
 \begin{theorem}[Cohort-centred estimate]\label{thm:centred} Let $D$ and $\bar b$ be centres of the cohort's $\Delta_i$ and $b_i$, $A_c=A'-D$ invertible, $\sigma_c=\smin(A_c)$, and $m_c=-A_c^{-1}(\gtil-\bar b)$.
 \begin{enumerate}[label=(\alph*)]
@@ -247,6 +263,14 @@ Part (b) makes the gain of prior-assisted recovery computable before any data ar
 \section{Route 3: records and preserved laws}\label{sec:route3}
 
 Route 3 uses information about the unit that comes neither from its later data nor from other units: a record of an earlier value, a stored sample, or a relation the alteration leaves intact. These enter as linear constraints on $m_0$.
+
+\paragraph{Use when.} Some pre-alteration value of the unit was recorded or stored, or some combination of its state is known to be untouched by the alteration. Its forms:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Records} (Theorem~\ref{thm:count}): an old measurement or a stored sample exists; it fixes one direction per independent recorded coordinate, after an allowance $\tau$ for its noise and age.
+\item \emph{Preserved laws} (Theorem~\ref{thm:count}): a combination $\ell$ with $\ell^\top\Delta=0$ and $\ell^\top b=0$ is known from the physics of the class, such as a conservation law.
+\item \emph{Learned laws} (the Wedin step below): no preserved combination is known, but a cohort can reveal one; this is Route 3 fed by Route 2.
+\end{itemize}
+Route 3 alone recovers $m_0$ only with $p$ independent constraints. With fewer, use it with another route (Theorem~\ref{thm:pairs}).
 
 A combination $\ell$ is \emph{preserved} if $\ell^\top\Delta=0$ and $\ell^\top b=0$. By Proposition~\ref{prop:master}(a) it gives the exact row $\ell^\top A'm_0 = -\ell^\top\gtil$. A record of coordinate $i$ gives the row $e_i^\top m_0=v_i$. With record noise or ageing allowance, stack all rows as $Cm_0=v+\delta$ with $\|\delta\|\le\tau$.
 
@@ -339,18 +363,29 @@ Theorems~\ref{thm:drift} and~\ref{thm:stamp} are earlier instances of the pair 1
 
 Theorem~\ref{thm:r1alone} is the formal version of the rare case. When no record exists and no comparable units exist, recovery is still possible, but only because a rule known in advance does the work that a record or a cohort would otherwise do. The rule then carries the whole weight: its errors in the span of the model cannot be seen and pass straight into the reference. Any second route, even a weak one, changes this, because a fault in the span of one route's design is generally outside the span of the stacked design, and then Theorem~\ref{thm:validate}(c) gives it a noncentrality.
 
-\begin{table}[ht]\centering\small
+\paragraph{Use when, for each regime.} The regime is decided by which data exist, not by preference.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Complementary} (Theorem~\ref{thm:complement}): every available source is partial. Use it when no route closes the gauge alone, for example when the unit's later data leave a calibration free that other units measured under the same conditions can fix, or when records cover some coordinates and later data the others.
+\item \emph{Supported} (Theorem~\ref{thm:complement}(b)): one route recovers $m_0$ and the others are weak. Use the weak routes to add precision, not as a check.
+\item \emph{Concurrent validation} (Theorem~\ref{thm:validate}): two or more independent sources each recover $m_0$, such as a record and a memory read-out. Use it whenever possible, because it is the only regime in which a recovery is checked by the data rather than by its premises.
+\item \emph{Two routes} (Theorem~\ref{thm:pairs}): exactly two kinds of source exist. Routes 1 and 2 when the unit has no record but can be observed later and a cohort shares its measurement conditions; Routes 1 and 3 when a partial record exists and the unit can be observed later; Routes 2 and 3 when a partial record exists, the unit cannot be observed again, and a cohort exists.
+\item \emph{Route 1 alone} (Theorem~\ref{thm:r1alone}): no record of the unit before the alteration and no comparable units, as for a rare unit, but the unit can be observed later and the rule linking those observations to $m_0$ is fixed in advance.
+\item \emph{Not identified}: the available sources leave a direction free in all of them. Report a prior-assisted estimate or a set, and say which further source would close the gap.
+\end{itemize}
+
+\begin{table}[ht]\centering\footnotesize
 \caption{Regimes, sorted by which routes identify the target alone. ``Alone'' means $I_k^{\mathrm{eff}}\succ0$; ``pooled'' means $I_S^{\mathrm{eff}}\succ0$ for the available set $S$. Degrees of freedom are those of the agreement statistic of Theorem~\ref{thm:validate} for a target of dimension $q$. A group of routes that identifies the target only jointly counts as one identifying unit when counting cross-checks.}\label{tab:regimes}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.2cm}}
 \toprule
-Routes that identify alone & Pooled & What is obtained & Check df & Result \\
+Routes that identify alone & Use when (what data exist) & Pooled & What is obtained & Check df & Result \\
 \midrule
-none & identifies & strict recovery from the pool; routes compensate & 0 & Thm~\ref{thm:complement}(c), (d) \\
-exactly one & identifies & strict recovery; the others add precision & 0 & Thm~\ref{thm:complement}(b) \\
-two & identifies & pooled estimate and one cross-check & $q$ & Thm~\ref{thm:validate} \\
-all three & identifies & pooled estimate and two independent cross-checks & $2q$ & Thm~\ref{thm:validate} \\
-Route 1 only available & identifies under its rule & strict recovery resting on a rule fixed in advance & 0 unless Route 1 splits & Thm~\ref{thm:r1alone} \\
-none & singular & no strict recovery; prior-assisted or set-valued & none & Thm~\ref{thm:claimB}, Prop~\ref{prop:calc} \\
+none & every source is partial, but together they leave no direction free & identifies & strict recovery from the pool; routes compensate & 0 & Thm~\ref{thm:complement}(c), (d) \\
+exactly one & one source suffices, others are weak & identifies & strict recovery; the others add precision & 0 & Thm~\ref{thm:complement}(b) \\
+two & two independent sources each suffice & identifies & pooled estimate and one cross-check & $q$ & Thm~\ref{thm:validate} \\
+all three & later data, a cohort and records each suffice & identifies & pooled estimate and two independent cross-checks & $2q$ & Thm~\ref{thm:validate} \\
+Route 1 only available & no pre-alteration record and no comparable units; later observations under a rule fixed in advance & identifies under its rule & strict recovery resting on the rule & 0 unless Route 1 splits & Thm~\ref{thm:r1alone} \\
+none & some direction is free in every available source & singular & no strict recovery; prior-assisted or set-valued & none & Thm~\ref{thm:claimB}, Prop~\ref{prop:calc} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -375,12 +410,12 @@ Table~\ref{tab:routes} sets the three routes side by side.
 \caption{The three routes in one frame.}\label{tab:routes}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.6cm}}
 \toprule
-Route & Premise & Identifies $m_0$ exactly when & Precision set by & Typical failure \\
+Route & Use when & Identifies $m_0$ exactly when & Precision set by & Typical failure \\
 \midrule
-1, drift & Assumption D & known growth law and start, or an old coordinate & intercept weights $\kappa$ (Thm~\ref{thm:drift}e) & growth law wrong \\
-1, memory & read-out linear in a known kernel & $\mathbf1$, $\bar K$, $P$ independent & angle law; share $\bar K$ & flat driver; past horizon; drifting intercept \\
-2 & exchangeability & change common to all units & idiosyncratic change; $\tau^2I$ & cohort not exchangeable \\
-3 & validity of records and laws & $\rank C=p$ & $\smin(C)$, $\tau$ & stale record; law not preserved \\
+1, drift & the unit is observed while the alteration grows along fixed directions (D) & known growth law and start, or an old coordinate & intercept weights $\kappa$ (Thm~\ref{thm:drift}e) & growth law wrong \\
+1, memory & a slow-turnover part still carries pre-alteration exposure; known kernel & $\mathbf1$, $\bar K$, $P$ independent & angle law; share $\bar K$ & flat driver; past horizon; drifting intercept \\
+2 & no record; other units seen on both sides of their alteration; exchangeable & change common to all units & idiosyncratic change; $\tau^2I$ & cohort not exchangeable \\
+3 & an old value is recorded or stored, or a preserved law is known & $\rank C=p$ & $\smin(C)$, $\tau$ & stale record; law not preserved \\
 \bottomrule
 \end{tabular}
 \end{table}
