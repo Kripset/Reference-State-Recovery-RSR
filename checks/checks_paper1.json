@@ -1,0 +1,30 @@
+{
+ "gauge_construction_success": "2000/2000",
+ "p1_rule": "m*g>0 required (A=-g/m<0)",
+ "angle_law_ratio_median_min_max": [
+  1.0065258280744396,
+  0.9710514516599696,
+  1.032048190281206
+ ],
+ "angle_f_increasing_on_0_1": true,
+ "triangular_preshare_max_abs_err": 2.220446049250313e-16,
+ "flat_path_rank": 2,
+ "varying_path_rank": 3,
+ "exp_kernel_sd_ratio_vs_e^{lamT}": [
+  1.0,
+  0.9999999999999999,
+  1.0000000000000002,
+  0.9999999999999999
+ ],
+ "stamp_max_err": 1.7763568394002505e-15,
+ "route1_drift_max_relerr": 5.697285375516745e-15,
+ "route2_gain_mc_vs_theory": [
+  2.6740406651584463,
+  2.6700963194776315
+ ],
+ "claimB_rmse_ratio_mc_vs_theory": [
+  0.6335732741059059,
+  0.6324555320336759
+ ],
+ "route3_diam_violations": "0/2000"
+}
