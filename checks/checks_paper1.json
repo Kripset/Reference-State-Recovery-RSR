@@ -26,5 +26,11 @@
   0.6335732741059059,
   0.6324555320336759
  ],
- "route3_diam_violations": "0/2000"
+ "route3_diam_violations": "0/2000",
+ "flat_path_x0_spread_x0=5_vs_x0=x1": [
+  0.12071427808390922,
+  8.881784197001252e-16
+ ],
+ "schur_superadditive": "5000/5000",
+ "angle_law_negative_x0_ratio": 1.0072822957427767
 }

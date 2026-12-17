@@ -90,4 +90,25 @@ for _ in range(2000):
     viol+= np.linalg.norm(m1-m2) > 2*tau/np.linalg.svd(C,compute_uv=False)[-1]+1e-12
 out['route3_diam_violations']=f"{viol}/2000"
 
+# Draft 2 additions (seed 20261218)
+rng=np.random.default_rng(20261218)
+L=120.; T=np.array([5,10,20,30,45,60.]); Kb=(1-T/L)**2; x1=7.0; P=x1*(1-Kb)
+def spread(x0,kappa=1.0,c=0.3):
+    X=np.column_stack([np.ones_like(T),Kb,P]); v=np.linalg.svd(X)[2][-1]
+    par=np.array([c,kappa*x0,kappa])
+    return float(np.ptp([(par[1]+t*v[1])/(par[2]+t*v[2]) for t in [-0.3,-0.1,0.1,0.3]]))
+out['flat_path_x0_spread_x0=5_vs_x0=x1']=[spread(5.0),spread(7.0)]
+ok=0
+for _ in range(5000):
+    J1=rng.normal(size=(6,3)); J2=rng.normal(size=(5,3))
+    eff=lambda I: I[0,0]-I[0,1:]@np.linalg.solve(I[1:,1:],I[1:,0])
+    I1,I2=J1.T@J1,J2.T@J2; ok+= eff(I1+I2)>=eff(I1)+eff(I2)-1e-10
+out['schur_superadditive']=f"{ok}/5000"
+a=np.abs(rng.normal(size=8)); b=np.abs(rng.normal(size=8)); g_,x0,s=1.3,-5.0,0.05
+X=np.column_stack([a,b]); al,be=g_*x0,g_
+S1,S2=al*np.linalg.norm(a),be*np.linalg.norm(b); c=a@b/np.linalg.norm(a)/np.linalg.norm(b)
+f=s**2*(1/S1**2+1/S2**2+2*c/(S1*S2))/(1-c**2)
+Y=(X@[al,be])[None,:]+s*rng.normal(size=(40000,8)); est=np.linalg.lstsq(X,Y.T,rcond=None)[0]
+out['angle_law_negative_x0_ratio']=float(np.var(est[0]/est[1]/x0)/f)
+
 json.dump(out,open('checks_paper1.json','w'),indent=1); print(out)
