@@ -20,19 +20,21 @@ The application to human baselines is a separate paper.
 | Path | What it is |
 |---|---|
 | `paper/main.tex` | LaTeX source (build with XeLaTeX, run twice) |
-| `paper/RSR_pure_theory.pdf` | Built PDF, draft 8 of 17 December 2026: 27 pp main text (boxed J blocks, four figures) then 6 pp Supplementary material after the references (S1 long proofs, S2 numerical checks), one document |
+| `paper/RSR_pure_theory.pdf` | Built PDF, draft 8 of 17 December 2026 with the independent-audit fixes: 29 pp main text and references (boxed J blocks, four figures) then 6 pp Supplementary material (S1 long proofs, S2 numerical checks), one document |
 | `paper/NUMBERING_draft6_to_7.md`, `paper/NUMBERING_draft7_to_8.md` | What moved or was added between drafts (nothing renumbered) |
 | `paper/figs/` | The four figures, drawn by `checks/figures_paper1.py` (seed 20261221) |
 | `checks/figures_paper1.py` | Draws the figures and prints the check next to each (Monte Carlo, quadrature, Jacobian) |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms (numpy, scipy; seeds 20261217 to 20261220) |
 | `checks/checks_paper1.json` | Output of the checks |
+| `checks/checks_audit8b.py` | Regression checks, one per finding of the independent audit of draft 8 (seed 20261222), plus text checks on `paper/main.tex` |
+| `checks/checks_audit8b.json` | Output of those checks |
 | `paper/changes/` | Tracked-changes PDFs between drafts (latexdiff) |
 
 ## Build
 
 ```
 cd paper && xelatex main.tex && xelatex main.tex
-cd ../checks && python checks_paper1.py
+cd ../checks && python checks_paper1.py && python checks_audit8b.py
 ```
 
 ## Status
