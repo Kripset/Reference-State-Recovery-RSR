@@ -20,7 +20,10 @@ The application to human baselines is a separate paper.
 | Path | What it is |
 |---|---|
 | `paper/main.tex` | LaTeX source (build with XeLaTeX, run twice) |
-| `paper/RSR_pure_theory.pdf` | Built PDF, draft 6 of 17 December 2026 (26 pp; "we" voice; shortened) |
+| `paper/supplement.tex` | Supplement source: long proofs (S1) and numerical checks (S2); build after main.tex |
+| `paper/RSR_pure_theory.pdf` | Built PDF, draft 7 of 17 December 2026 (22 pp main text; long proofs moved to the supplement) |
+| `paper/RSR_pure_theory_supplement.pdf` | Built supplement, draft 7 (7 pp), numbered to match the main text |
+| `paper/NUMBERING_draft6_to_7.md` | What moved between drafts 6 and 7 (nothing renumbered) |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms (numpy, scipy; seeds 20261217 to 20261220) |
 | `checks/checks_paper1.json` | Output of the checks |
 | `paper/changes/` | Tracked-changes PDFs between drafts (latexdiff) |
@@ -28,7 +31,7 @@ The application to human baselines is a separate paper.
 ## Build
 
 ```
-cd paper && xelatex main.tex && xelatex main.tex
+cd paper && xelatex main.tex && xelatex main.tex && xelatex supplement.tex && xelatex supplement.tex
 cd ../checks && python checks_paper1.py
 ```
 
