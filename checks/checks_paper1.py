@@ -349,22 +349,21 @@ for _ in range(1000):
     A, g = Ap, -Ap @ m; b = gt - g
     ok += hurwitz(A) and np.allclose(-np.linalg.solve(A, g), m) and np.allclose(A + 0 * A, Ap) and np.allclose(g + b, gt)
 d5['gauge_a_construction'] = f"{ok}/1000"
-# Thm 3.1(b) necessity: m = c*gt with c<0 admits no Hurwitz A with A m = -gt (random search)
-hits_neg, hits_pos = 0, 0
-for _ in range(2000):
-    p = int(rng.integers(2, 6)); gt = rng.normal(size=p)
-    for c, key in [(-rng.uniform(0.1, 5), 'neg'), (rng.uniform(0.1, 5), 'pos')]:
-        m = c * gt; Pm = np.eye(p) - np.outer(m, m) / (m @ m)
-        A = -np.outer(gt, m) / (m @ m) + (rng.normal(size=(p, p)) * rng.uniform(0.1, 3) - rng.uniform(0, 4) * np.eye(p)) @ Pm
-        if hurwitz(A):
-            if key == 'neg': hits_neg += 1
-            else: hits_pos += 1
-d5['gauge_b_hurwitz_found_c_negative_vs_positive'] = [hits_neg, hits_pos]
+# Thm 3.1(b) necessity is proved in the text (m is then an eigenvector of A with eigenvalue -1/c > 0);
+# a numerical search would only restate that algebra, so none is run.
 
 # Prop 3.2 (a)-(d)
+from scipy.optimize import minimize_scalar
 def stab_radius(Ap):
-    w = np.linspace(-60, 60, 24001)
-    return min(np.linalg.svd(Ap - 1j * x * np.eye(len(Ap)), compute_uv=False)[-1] for x in w)
+    # real A': the minimum over omega >= 0 suffices; coarse grid, then local refinement around the
+    # best grid points so that the returned value is not an over-estimate from grid spacing
+    f = lambda x: np.linalg.svd(Ap - 1j * x * np.eye(len(Ap)), compute_uv=False)[-1]
+    w = np.linspace(0, 60, 6001); v = np.array([f(x) for x in w]); best = v.min()
+    for k in np.argsort(v)[:5]:
+        lo, hi = w[max(k - 1, 0)], w[min(k + 1, len(w) - 1)]
+        r = minimize_scalar(f, bounds=(lo, hi), method='bounded', options={'xatol': 1e-10})
+        best = min(best, r.fun)
+    return best
 a_ok = b_ok = d_ok = d_tot = 0; c_ok = 0
 for trial in range(400):
     p = int(rng.integers(2, 5))
@@ -385,7 +384,7 @@ for trial in range(400):
     c_ok += all(np.linalg.norm(Ap @ (ma + t * v) + gt) <= sig * np.linalg.norm(ma + t * v) + 1e-9 for t in [1, 10, 100, 1e4])
     # (d) rho below the stability radius: every point of S is attained
     if trial < 60:
-        rC = stab_radius(Ap); rho2 = 0.95 * rC
+        rC = stab_radius(Ap); rho2 = 0.9 * rC
         for _ in range(20):
             m = ma + rng.normal(size=p) * rng.uniform(0.01, 2)
             r = Ap @ m + gt

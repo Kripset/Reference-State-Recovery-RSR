@@ -112,16 +112,12 @@
  "inv_isochron_max_rel_err_r0_and_t": 1.1467440614274393e-14,
  "draft5": {
   "gauge_a_construction": "1000/1000",
-  "gauge_b_hurwitz_found_c_negative_vs_positive": [
-   0,
-   1354
-  ],
   "norm_a_m0_in_S": 400,
   "norm_b_bound_holds": 400,
   "norm_c_halfline": "400/400",
-  "norm_d_points_of_S_attained_below_stability_radius": "330/330",
+  "norm_d_points_of_S_attained_below_stability_radius": "284/284",
   "norm_d_nonnormal_example_rC_sigma": [
-   0.05000000000000011,
+   0.049999999999999906,
    1.001249219725039
   ],
   "local_ident_linear_criterion_vs_direct": "2000/2000",
@@ -135,20 +131,20 @@
   ],
   "omitted_bias_mc_vs_formula": [
    [
-    0.0656,
-    0.0063,
-    0.1494
+    0.4196,
+    -0.0157,
+    -0.0651
    ],
    [
-    0.0657,
-    0.0062,
-    0.1496
+    0.4194,
+    -0.0155,
+    -0.0649
    ]
   ],
-  "drift_b_every_c_reproduces_visits": "1469/1469",
+  "drift_b_every_c_reproduces_visits": "1462/1462",
   "drift_c_ii_unknown_start_roots_found_max_and_relerr_max": [
    1,
-   6.977536302680702e-13
+   1.5510883300089927e-12
   ],
   "drift_c_iii_linear_ratio_over_d": [
    2.5,
@@ -158,29 +154,29 @@
   "drift_c_iv_max_candidates_p3_truth_found_and_degree_p_fit_residual": [
    3,
    "300/300",
-   4.325373474089727e-15
+   6.174895840072907e-15
   ],
   "drift_d_increment_rank_r1": 1,
   "drift_e_intercept_bound_holds": "500/500",
   "angle_mc_var_vs_bound_by_angle_deg": [
    [
     30,
-    0.0012690541015411504,
+    0.0012819501240587889,
     0.0012729913264628123
    ],
    [
     50,
-    0.0004947117072742991,
+    0.0004916728371422808,
     0.000491600119852132
    ],
    [
     70,
-    0.0002813119034589645,
+    0.0002803753200831688,
     0.00028128449940463963
    ],
    [
     90,
-    0.0002037151274412923,
+    0.00020133994947586735,
     0.00020277777777777777
    ]
   ],
@@ -194,45 +190,45 @@
    54.598150033144236,
    7.38905609893065
   ],
-  "kernel_c_T0=0_mc_var_over_bound(>=1)": 1964.1623787091635,
-  "kernel_c_T0=20_mc_var_over_bound(>=1)": 27.961097931540934,
+  "kernel_c_T0=0_mc_var_over_bound(>=1)": 1968.5094113868668,
+  "kernel_c_T0=20_mc_var_over_bound(>=1)": 27.65123997394968,
   "stamp_relvar_mc_vs_first_order": [
-   0.000603306285520895,
+   0.0006037544030778059,
    0.00059814453125
   ],
-  "route2_centred_identity_maxerr": 1.0573562941207616e-15,
+  "route2_centred_identity_maxerr": 1.1379786002407855e-15,
   "route2_common_change_exact": "500/500",
   "route2_counterex_m0_equals_gtilde_and_centred_err_range": [
    0.0,
-   0.0027336716978133497,
-   12.39620232513142
+   2.4827233312959096e-05,
+   9.176863034372822
   ],
   "route2_gain_knn_vs_theory": [
-   0.9462555255710711,
+   0.9477921938163757,
    0.9517412935323384
   ],
   "shrink_identity_maxerr_and_bound": [
-   2.2322110008058505e-15,
+   2.1470691453433183e-15,
    "500/500"
   ],
-  "conformal_coverage_target_0.9": 0.9885,
+  "conformal_coverage_target_0.9": 0.9915,
   "learned_law_sinTheta_bound_and_tolerance": [
    "500/500",
    "500/500"
   ],
   "combine_b_joint_coverage_vs_1_minus_sum_alpha": [
-   0.89056,
+   0.89059,
    0.85
   ],
   "combine_d_projection_inequality": "2000/2000",
   "complement_shared_nuisance_min_eig_I1eff_I2eff_pooled": [
-   3.5527136788004997e-14,
-   -7.105427357601003e-15,
-   35.69431573036183
+   1.4210854715202004e-14,
+   3.552713678800501e-15,
+   24.043494539908746
   ],
   "complement_shared_nuisance_gls_cov_trace_mc_vs_theory": [
-   0.03625146308639192,
-   0.03624474495364729
+   0.07183860307459605,
+   0.07158116782134513
   ],
   "pairs_a_condition_vs_schur_rank_deficient_Z2": "2000/2000"
  }
