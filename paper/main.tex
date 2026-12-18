@@ -6,9 +6,10 @@
 \setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
 \usepackage[most]{tcolorbox}
 \newtcolorbox{jbox}[1]{colback=white,colframe=black,boxrule=0.7pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
-  title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=black!8,breakable,before skip=8pt,after skip=8pt}
+  title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=black!8,before skip=8pt,after skip=8pt}
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.7}
 \usepackage[hidelinks]{hyperref}
+\makeatletter\@secpenalty=0\makeatother
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -833,8 +834,8 @@ Now let $p\ge 2$ and $m$, $\gtil$ be linearly independent. Complete them to a ba
 
 Each result was checked in Python (seeds 20261217 to 20261220; script and full output in \texttt{checks/} of the repository). A check counts only if it computes the quantity a second way: by simulation, quadrature, a construction tested against its defining property, or a search. Necessity in Theorem~\ref{thm:gauge}(b) is proved, not checked.
 
-{\footnotesize
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{12.1cm}}
+{\footnotesize\renewcommand{\arraystretch}{0.82}\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{12.7cm}}
 \toprule
 Result & Check and outcome \\
 \midrule
