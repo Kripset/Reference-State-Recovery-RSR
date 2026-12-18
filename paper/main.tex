@@ -124,7 +124,7 @@ Every estimator in this paper, whatever the route, produces a candidate healthy 
 So the altered system excludes only the origin when the forcing may change, and one closed half-line through the origin under A0. No estimator that uses only $\theta'$ has a bounded error over either class.\end{theorem}
 \begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:gauge}.\end{proof}
 
-Theorem~\ref{thm:gauge}(b) is sharper than the half-space $\{m^\top\gtil>0\}$ that a negative definite $A$ would give, because a Hurwitz matrix need not be negative definite. An altered equilibrium, however precisely measured, carries no usable information about the reference until the class is restricted or information is added. We call this family of indistinguishable pre-alteration systems the \emph{gauge}, in the sense of the gauge freedom of bundle adjustment (Triggs et al., 2000).
+Theorem~\ref{thm:gauge}(b) extends a known result on structured mapping problems. If $A$ is required to be negative definite, a matrix with $Am=-\gtil$ exists if and only if $m^\top\gtil>0$, so the consistent references fill an open half-space. This is the vector case of the positive definite targeting theorem (Bierly et al., 2025, Corollary~5.3), and of its dissipative form (Baghel and Sharma, 2022, Theorem~16); for symmetric matrices it is the curvature condition of quasi-Newton methods (Dennis and Mor\'e, 1977). Structured mapping problems in general are treated by Mackey et al.\ (2008). We need the Hurwitz class instead, and there the answer changes: a Hurwitz matrix need not be negative definite, and the consistent set grows from a half-space to everything except the closed ray $\{c\gtil: c\le 0\}$. The difference matters for recovery. The Jacobian of a regulated system at its equilibrium is stable but is rarely negative definite, because feedback couples the states asymmetrically. If we used the negative definite answer, the altered equilibrium would appear to rule out half of the candidate references. Under the class that real systems actually belong to, it rules out only a ray. An altered equilibrium, however precisely measured, therefore carries no usable information about the reference until the class is restricted or information is added. We call this family of indistinguishable pre-alteration systems the \emph{gauge}, in the sense of the gauge freedom of bundle adjustment (Triggs et al., 2000).
 
 \paragraph{Restricting the class: the norm-bounded set.} The first way out restricts the class by size. It is a restriction of the class, not an item of information, so it belongs to no route. It is not new.
 
@@ -672,13 +672,19 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Ando, T. (1979). Concavity of certain maps on positive definite matrices and applications to Hadamard products. \emph{Linear Algebra and its Applications}, 26, 203--241.
 
+\noindent Baghel, M. K. and Sharma, P. (2022). Doubly structured mapping problems of the form $\Delta x=y$ and $\Delta^*z=w$. arXiv:2208.12429.
+
 \noindent Bellman, R. and \AA str\"om, K. J. (1970). On structural identifiability. \emph{Mathematical Biosciences}, 7(3--4), 329--339.
+
+\noindent Bierly, K., Garcia, S. R. and Horn, R. A. (2025). The linear targeting problem. arXiv:2408.10036v4.
 
 \noindent Calafiore, G. and El Ghaoui, L. (2004). Ellipsoidal bounds for uncertain linear equations and dynamical systems. \emph{Automatica}, 40(5), 773--787.
 
 \noindent Casella, G. and Berger, R. L. (2002). \emph{Statistical Inference}, 2nd ed. Duxbury.
 
 \noindent Cochran, W. G. (1954). The combination of estimates from different experiments. \emph{Biometrics}, 10(1), 101--129.
+
+\noindent Dennis, J. E., Jr. and Mor\'e, J. J. (1977). Quasi-Newton methods, motivation and theory. \emph{SIAM Review}, 19(1), 46--89. doi:10.1137/1019005.
 
 \noindent Efron, B. and Morris, C. (1973). Stein's estimation rule and its competitors: an empirical Bayes approach. \emph{Journal of the American Statistical Association}, 68(341), 117--130.
 
@@ -709,6 +715,8 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \noindent Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J. and Wasserman, L. (2018). Distribution-free predictive inference for regression. \emph{Journal of the American Statistical Association}, 113(523), 1094--1111.
 
 \noindent Lovell, M. C. (1963). Seasonal adjustment of economic time series and multiple regression analysis. \emph{Journal of the American Statistical Association}, 58(304), 993--1010.
+
+\noindent Mackey, D. S., Mackey, N. and Tisseur, F. (2008). Structured mapping problems for matrices associated with scalar products. Part I: Lie and Jordan algebras. \emph{SIAM Journal on Matrix Analysis and Applications}, 29(4), 1389--1410. doi:10.1137/060657856.
 
 \noindent Manski, C. F. (2003). \emph{Partial Identification of Probability Distributions}. Springer.
 
@@ -759,7 +767,7 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \paragraph{Proof of Theorem~\ref{thm:gauge}.}\phantomsection\label{pf:thm:gauge} (a) For $m\neq 0$ take $A = A'$, which is Hurwitz, and $g = -A'm\neq 0$. Then $M(A,g)=m$ and $(A'-A,\gtil-g) = (0,\gtil+A'm)\in\Gamma$. The value $m=0$ would need $g=0$, which A1 excludes.
 
-(b) Here $g=\gtil$ and $A$ ranges over Hurwitz matrices with $Am=-\gtil$. Suppose first $m=c\gtil$. Then $c\neq 0$ because $\gtil\ne0$, and $A\gtil = -\gtil/c$, so $-1/c$ is an eigenvalue of $A$. A Hurwitz $A$ needs $-1/c<0$, that is $c>0$. Conversely, for $c>0$ the matrix $A=-(1/c)I$ is Hurwitz and maps $m$ to $-\gtil$. This settles $p=1$ and the ray for $p\ge 2$.
+(b) Here $g=\gtil$ and $A$ ranges over Hurwitz matrices with $Am=-\gtil$. Suppose first $m=c\gtil$. Then $c\neq 0$, since $Am=-\gtil\neq 0$ forces $m\neq 0$, and $A\gtil = -\gtil/c$, so $-1/c$ is an eigenvalue of $A$. A Hurwitz $A$ needs $-1/c<0$, that is $c>0$. Conversely, for $c>0$ the matrix $A=-(1/c)I$ is Hurwitz and maps $m$ to $-\gtil$. This settles $p=1$ and the ray for $p\ge 2$.
 
 Now let $p\ge 2$ and $m$, $\gtil$ be linearly independent. Complete them to a basis $(m,\gtil,w_3,\dots,w_p)$ of $\R^p$ and define $A$ by $Am=-\gtil$, $A\gtil = \alpha m + \beta\gtil$ and $Aw_i = -w_i$, with $\alpha>0$ and $\beta<0$. In this basis $A$ is block diagonal with blocks $\left(\begin{smallmatrix}0&\alpha\\-1&\beta\end{smallmatrix}\right)$ and $-I_{p-2}$. The first block has trace $\beta<0$ and determinant $\alpha>0$, so both its eigenvalues have negative real part, and $A$ is Hurwitz with $M(A,\gtil) = m$. The class allows $\Delta = A'-A$. Unboundedness of every estimator's worst-case error follows because the identified set is unbounded.\hfill$\square$
 
