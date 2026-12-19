@@ -2,7 +2,7 @@
 
 Nelson Dorbo Igbiriki. Preprint, pure theory, no real data.
 
-This folder is the release of Paper 1 as deposited on Zenodo. It was built by `release/build_zenodo_release.sh` from commit `02d9841c02cf30180dd3fbe4de780245cc8bc3e3` (2026-12-19T14:41:02+00:00) of https://github.com/medtechNelson/RSR. The paper source here is byte-identical to `paper/main.tex` and `paper/figs/` at that commit.
+This folder is the release of Paper 1 as deposited on Zenodo. It was built by `release/build_zenodo_release.sh` from commit `0c94b42d30630b38299d3efec953d351c314d8c2` (2026-12-19T17:15:48+00:00) of https://github.com/medtechNelson/RSR. The paper source here is byte-identical to `paper/main.tex` and `paper/figs/` at that commit.
 
 ## Contents
 
