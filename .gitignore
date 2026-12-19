@@ -13,3 +13,5 @@ paper/main.pdf
 __pycache__/
 *.pyc
 .DS_Store
+# Zenodo upload files (built, not tracked)
+release/zenodo_v1_upload/
