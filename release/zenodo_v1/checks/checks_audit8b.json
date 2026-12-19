@@ -1,0 +1,102 @@
+{
+ "1_clock_information": {
+  "ok": true,
+  "mc": 0.3025,
+  "corrected": 0.30224,
+  "draft8": 0.00249,
+  "trace_info_t0_3_10": [
+   200.0,
+   24.87,
+   0.44
+  ]
+ },
+ "2_prior_not_identifying": {
+  "ok": true,
+  "data_info": 0.0,
+  "info_with_prior": 2.0408,
+  "distinct_posteriors": 1
+ },
+ "4_relative_vs_additive": {
+  "ok": true,
+  "relative_sd_t0_10_50": [
+   0.02,
+   0.0199,
+   0.02
+  ],
+  "additive_sd_t0_10_50": [
+   0.004,
+   0.0109,
+   0.5927
+  ]
+ },
+ "5_elements_x1_nonzero": {
+  "ok": true,
+  "ieff_x1_2": 451.33,
+  "ieff_x1_0": 1.82e-12
+ },
+ "6_equal_vs_exchangeable": {
+  "ok": true,
+  "var_equal": 0.3917,
+  "theory_equal": 0.392,
+  "var_exchangeable": 0.654,
+  "theory_exchangeable": 0.6545
+ },
+ "7_phi_cubed": {
+  "ok": true,
+  "injective": true,
+  "Dmu_at_0": 0.0
+ },
+ "8_time_t_invariant": {
+  "ok": true,
+  "holds_at_t": true,
+  "equals_loading_at_0": false
+ },
+ "9_drift_fixed_equilibrium": {
+  "ok": true,
+  "max_diff": 1.1e-16
+ },
+ "10_union_over_eta": {
+  "ok": true,
+  "identified_set": [
+   1.0,
+   2.0
+  ]
+ },
+ "12_bounded_iff_below_sigma": {
+  "ok": true,
+  "sigma_min": 0.5418,
+  "ray_in_S_at_sigma": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "ray_in_S_at_0_9sigma": [
+   true,
+   true,
+   false,
+   false
+  ]
+ },
+ "13_power_not_detection": {
+  "ok": true,
+  "power_lambda_0_1_4_9": [
+   0.05,
+   0.133,
+   0.415,
+   0.771
+  ]
+ },
+ "14_ratio_below_bound": {
+  "ok": true,
+  "median": 1.001,
+  "min": 0.964,
+  "max": 1.064,
+  "share_below_1": 0.5
+ },
+ "text_checks": {
+  "ok": true,
+  "failed": [],
+  "n": 21
+ }
+}
