@@ -7,8 +7,8 @@ Prepared 17 Dec 2026 from the paper with the independent-audit fixes (repo commi
 | File | What it is |
 |---|---|
 | `RSR_arxiv_source.tar.gz` | Upload this. Contains `main.tex` and `figs/` (4 PNGs) only. No .bib is needed: the references are typed in the document. No aux, log or PDF files. 711 KB. |
-| `arxiv_abstract.txt` | Paste into the arXiv Abstract field. Plain ASCII, one paragraph, 1,887 characters (limit 1,920), 311 words. |
-| `RSR_arxiv_pdflatex_test_build.pdf` | What arXiv should produce: the tarball unpacked into an empty folder and compiled with pdflatex (TeX Live 2023), 35 pages, 0 errors, 0 overfull boxes, 0 warnings. |
+| `arxiv_abstract.txt` | Paste into the arXiv Abstract field. Plain ASCII, one paragraph, 1,911 characters (limit 1,920), 312 words. |
+| `RSR_arxiv_pdflatex_test_build.pdf` | What arXiv should produce: the tarball unpacked into an empty folder and compiled with pdflatex, 39 pages, 0 errors, 0 overfull boxes, 0 warnings. |
 
 The source compiles with pdflatex, which is arXiv's default engine. It needs no XeLaTeX features (no fontspec), so nothing had to change. arXiv offers TeX Live 2023 and 2025, with 2025 as the default; either should work.
 
@@ -21,7 +21,7 @@ One cosmetic point: in this container one text-companion glyph is drawn from a b
 - **Abstract:** contents of `arxiv_abstract.txt`
 - **Primary category:** math.ST (Statistics Theory). math.ST and stat.TH are the same category on arXiv, so it lists under both.
 - **Cross-lists:** eess.SY (Systems and Control; same as cs.SY) and stat.ME (Methodology)
-- **Comments:** 35 pages, 4 figures, 2 tables. Long proofs and numerical checks are in the supplementary material at the end of the document.
+- **Comments:** 39 pages, 4 figures, 2 tables. Long proofs and numerical checks are in the supplementary material at the end of the document.
 - **MSC-class (optional, math archives only), suggested:** 93B30 (system identification); 62F10 (point estimation); 62B10 (information-theoretic statistics). Check these against your own reading before using them.
 - **Licence:** you choose this on the form, for example the arXiv non-exclusive licence or CC BY 4.0. It cannot be made more restrictive later.
 
