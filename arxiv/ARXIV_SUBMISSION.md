@@ -6,7 +6,7 @@ Prepared 17 Dec 2026 from the paper with the independent-audit fixes (repo commi
 
 | File | What it is |
 |---|---|
-| `RSR_arxiv_source.tar.gz` | Upload this. Contains `main.tex` and `figs/` (4 PNGs) only. No .bib is needed: the references are typed in the document. No aux, log or PDF files. 712 KB. |
+| `RSR_arxiv_source.tar.gz` | Upload this. Contains `main.tex` and `figs/` (4 PNGs) only. No .bib is needed: the references are typed in the document. No aux, log or PDF files. 711 KB. |
 | `arxiv_abstract.txt` | Paste into the arXiv Abstract field. Plain ASCII, one paragraph, 1,887 characters (limit 1,920), 311 words. |
 | `RSR_arxiv_pdflatex_test_build.pdf` | What arXiv should produce: the tarball unpacked into an empty folder and compiled with pdflatex (TeX Live 2023), 35 pages, 0 errors, 0 overfull boxes, 0 warnings. |
 
