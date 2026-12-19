@@ -1,0 +1,19 @@
+fig1: sigma_min=1.162, r_C=1.077, rho=0.6 r_C=0.646, m_a=(1.000,0.000)
+fig1(c): 4000 admissible systems; max ||A'm+g||/(rho||m||) = 0.9950 (<= 1 required)
+fig1(b): 6000 random Hurwitz A; min angle to excluded half-line = 14.25 deg; points with m.(-g)<0 and |angle|>=0: all directions covered = 34/36 sectors
+fig1(b): m = c g with c=-1.7 needs A g = -g/c = +0.588 g, an eigenvalue +0.588 > 0, so A is not Hurwitz (Theorem 3.1(b))
+fig1(d): rank of J, flat loadings = 1, independent loadings = 2
+fig2: I^eff route1, route2, their sum, pooled = {'route1': 0.0, 'route2': 0.0, 'pooled': 1.0, 'sum': 0.0} ; closed form 1/(s1^2+s2^2) = 1.000000
+fig2: Monte Carlo 1/Var(y1 - y2) = 0.9988 (n=400000); mean = 1.0004
+fig3: angle (deg) | MC rel. variance | bound | ratio
+    25  5.999e-02  5.337e-02  1.124
+    35  2.925e-02  2.765e-02  1.058
+    45  1.769e-02  1.707e-02  1.036
+    60  1.031e-02  1.000e-02  1.031
+    75  6.846e-03  6.746e-03  1.015
+    90  5.063e-03  5.000e-03  1.013
+fig3: at 45 deg, bound(Theorem)=1.7071e-02, 1/I_eff(Jacobian)=1.7071e-02
+fig4: accumulating read-out: max |quadrature - closed form| of the pre-alteration share = 7.77e-16
+fig4: snapshot read-out: max |quadrature - closed form| of the pre-alteration share = 5.00e-05
+fig4: first-order turnover: max |quadrature - closed form| of the pre-alteration share = 1.23e-04
+fig4: information at t = L for accumulating/snapshot/turnover (lambda L = 3): [0.0, 2.499999999988347e-09, 0.0024664790189365526]
