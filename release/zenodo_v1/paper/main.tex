@@ -1,0 +1,891 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array,graphicx}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{jbox}[1]{colback=white,colframe=black,boxrule=0.7pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=black!8,before skip=8pt,after skip=8pt}
+\hfuzz=0.5pt \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.7}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\@secpenalty=0\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{assumption}{Assumption}
+\renewcommand{\theassumption}{A\arabic{assumption}}
+\newtheorem*{assumptionzero}{Assumption A0 (rates only)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\gtil}{\tilde g}
+\newcommand{\ma}{m_{\mathrm a}}
+\newcommand{\smin}{\sigma_{\min}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diam}{diam}
+
+\title{Reference State Recovery}
+\author{Nelson Dorbo IGBIRIKI}
+\date{Version 1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Once a system has been altered, its earlier state is gone from view. We ask when that state can still be recovered from what remains. The system is linear and stable near equilibrium, altered once in its rates, couplings or forcing, and observed only afterwards. That earlier state, its reference state, is the equilibrium it would have kept. There are three outcomes. Alone, the altered system rules out only the origin, or one half-line when the forcing is unchanged: the reference is not identified. Bounding the alteration's size below the smallest singular value of the altered dynamics shrinks this to a bounded set. Added information identifies it locally exactly when the data's Jacobian kernel lies inside that of the reference map, and precision depends on the part of the reference's loading that nuisances cannot imitate. We sort information by its source. The unit's own later data (Route 1) work through drift, memory units or invariants, and under additive noise and damped dynamics only conserved quantities keep their information indefinitely. Other units (Route 2) identify the reference exactly when it is a function of the altered system across the cohort. Records and preserved laws (Route 3) need one independent constraint per dimension. For any set of available routes, one pooled information matrix decides whether they identify the reference together, alone or not at all. Four uses follow. Complementary routes fail alone and succeed together, because each fixes directions the others leave free. In concurrent validation, routes that each succeed are checked against one another, though not for a bias they share. Each pair of routes has its own mechanism: the cohort calibrates the unit's read-out, records fix some directions and later data the rest, or records fix some directions and a cohort gives a prior for the rest. With Route 1 alone, a rule fixed in advance does the work, and its faults inside the model's span go unseen. The paper is theory, with no real data; closed forms are checked by simulation.
+\end{abstract}
+
+\section{The problem and the thesis}
+
+A unit sits at a stable equilibrium. Something alters it once, and it settles somewhere else. The unit can be a person whose regulation a disease changes, a structure whose stiffness damage lowers, or any engineered or biological system linearised near equilibrium. We observe the altered unit and want the state it would occupy now without the alteration. We call that state the \emph{reference} and write it $m_0$. It was never observed after the alteration, and often not before either.
+
+This paper is the domain-free half of a split. It contains no physiology and no simulation of a disease. Its subject is the identification question itself: what the altered system tells about $m_0$, what it does not, and what kind of further information closes the gap. The companion paper applies the results to the recovery of human baselines.
+
+\paragraph{The central thesis.} \emph{The altered equilibrium carries essentially no information about the reference: alone, it excludes only the origin, or one half-line. Every successful recovery breaks this gauge with information from outside the altered state, which we sort by source: the unit's own behaviour after the alteration (Route 1), other units (Route 2), and records and preserved laws of the unit (Route 3); the sorting is a convention (Remark~\ref{rem:partition}). For each route there is an exact identification condition, in one of the senses named in Section~\ref{sec:setting}, an exact description of what is left when it fails, and a precision bound fixed by the part of the reference's loading that the nuisance cannot imitate. One pooled information matrix, built from the routes' data and not from priors, decides when routes that fail alone succeed together, and routes that succeed alone can check one another.} Theorem~\ref{thm:central} states the thesis formally. Short proofs are given in place; the longer ones, and the numerical checks, are in the Supplementary material after the references (Sections~S1 and~S2).
+
+\paragraph{How the routes work together.} The method has three steps. First, each route contributes a block $J_k$ of one stacked Jacobian, one per source of data (the boxes in Sections~\ref{sec:engine} to~\ref{sec:route3}). Second, the blocks are stacked into the master $J$, with a block of the covariance for each route, and the pooled efficient information $I_S^{\mathrm{eff}}$ is computed for the set $S$ of routes whose data exist (Lemma~\ref{lem:pooled}). Third, which routes identify the reference alone, which only together, and whether any set does, places the problem in one of the six regimes of Table~\ref{tab:regimes}; a prior from a cohort adds precision but does not count towards identification. Four use cases recur, and they are not a partition of the regimes: a pair of routes can be complementary or validating, and two regimes have no use case of their own, the one in which exactly one route identifies and the others add precision, and the one in which no set identifies even pooled, where only a prior-assisted estimate or a set can be reported.
+The examples in this list are illustrative: they show where each regime arises, and none is a result on real data. Where a published system of the kind exists, we cite it.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Complementary routes} (Theorem~\ref{thm:complement}). No route identifies the reference alone, but the set does: a direction stays free only if every route leaves it free. When routes share a nuisance, they can succeed together even when each has zero information alone (Figure~\ref{fig:master}). Use case: applied where no single source is enough. \emph{Example.} A strain gauge on a bridge reads the deck's state after damage, but the gauge has drifted by an unknown offset, so its later readings fix only the reference plus that offset (Route 1). Identical gauges of the same batch, which drift by the same offset, on undamaged bridges measure that offset but say nothing about this deck (Route 2). Neither source recovers the reference; their difference does. A real bridge monitored in this way is the Z24 bridge, observed for a year before it was damaged in stages, whose measured frequencies also moved with temperature (Peeters and De Roeck, 2001); it had no batch of comparable bridges, so the Route 2 part of the example is hypothetical.
+\item \emph{Concurrent validation} (Theorem~\ref{thm:validate}). Two or more routes, or disjoint groups of routes, each identify the reference. Their estimates are pooled by precision and compared by a $\chi^2$ agreement statistic, which has power against any failure that moves the routes apart but passes one that moves them all equally. Use case: applied where two or more sources each suffice. \emph{Example.} A lake altered by a dam has a sediment core that dates its earlier level (Route 3). Other lakes closed by dams of the same design were surveyed before and after, and in all of them the earlier level is the same known function of the present level and the dam, so it can also be read off this lake (Route 2, under the condition of Lemma~\ref{thm:r2limit}(a)). Each gives an estimate; the agreement statistic tests whether they differ by more than noise. If both rest on the same wrong model of the lake, they move together and the test passes.
+\item \emph{Two routes} (Theorem~\ref{thm:pairs}). Each pair works in its own way. With Routes 1 and 2, the cohort calibrates the unit's read-out; with Routes 1 and 3, records fix some directions and the unit's later data the rest; with Routes 2 and 3, records fix some directions exactly and the cohort gives a prior for the rest, so the pair is prior-assisted. Use case: applied where exactly two sources exist. \emph{Examples.} Routes 1 and 2: a worn pump in a fleet of identical pumps whose sensors share one gain from a single calibrated batch, so the fleet fixes that gain while the pump's own later readings carry the reference. Routes 1 and 3: a machine whose commissioning log recorded some of its settings, with later operating data fixing the others. Routes 2 and 3: a forest stand whose inventory recorded some quantities before a fire, with comparable unburnt stands supplying a prior for the rest.
+\item \emph{Route 1 alone} (Theorem~\ref{thm:r1alone}). The unit has no record and no comparable units. Recovery is still possible when a rule fixed in advance (a known growth law, kernel or shared tracer gain) closes the gauge, but a fault of that rule inside the model's span cannot be seen in the data and enters the estimate in full. Use case: applied where only the unit's own later data exist. \emph{Example.} A battery cell, damaged once, with no record of its earlier state and no comparable cells, whose voltage after the damage is read through a fade law fixed in advance by its chemistry. The reference is recovered if that law is right; if it is wrong in a way the model can imitate, no test on the cell's own data shows it. Fade laws of this kind are fitted to cycling data such as those of Severson et al.\ (2019).
+\end{enumerate}
+Section~\ref{sec:together} proves these statements and gives, in a box, how the master $J$ is assembled in each case.
+
+\paragraph{How to read this paper.} Theorem~\ref{thm:central} states everything proved, with pointers. To decide whether the results apply to a given system, start from Table~\ref{tab:regimes}: find the row whose data condition matches the sources available, then read the result it names and the checks in Section~\ref{sec:scope}. Sections~\ref{sec:gauge} and~\ref{sec:engine} are needed for every route; Sections~\ref{sec:route1} to~\ref{sec:route3} can be read in any order.
+
+\paragraph{What is borrowed and what is added.} The tools are standard: structural identifiability (Bellman and \AA str\"om, 1970; Walter and Pronzato, 1997; Raue et al., 2009) and partial identification (Manski, 2003; Tamer, 2010); Rothenberg's (1971) local criterion; Cram\'er-Rao and Frisch-Waugh-Lovell algebra, with the singular (Stoica and Marzetta, 2001) and constrained (Gorman and Hero, 1990; Stoica and Ng, 1998) bounds and the van Trees inequality (Van Trees, 1968; Gill and Levit, 1995); backward-error and set-membership sets (Rigal and Gaches, 1967; Oettli and Prager, 1964; Schweppe, 1968; Milanese and Vicino, 1991; El Ghaoui and Lebret, 1997; Calafiore and El Ghaoui, 2004); concavity of the Schur complement (Ando, 1979; Zhang, 2005); Cochran's (1954) $Q$, Hausman's (1978) and Hansen's (1982) tests; empirical Bayes (Robbins, 1956; Efron and Morris, 1973); and the internal standard of analytical chemistry (Harris, 2015). What we add is the problem and the application of these tools to it: the sharp gauge (Theorem~\ref{thm:gauge}(b)), one criterion for every route (Section~\ref{sec:engine}), the drift results (Theorem~\ref{thm:drift}), the angle law, kernel horizon and flat-path impossibility (Theorems~\ref{thm:angle} and~\ref{thm:kernel}), the invariant mechanism (Section~\ref{sec:invariants}), the cohort identity (Theorem~\ref{thm:centred}) and the assembly of the routes (Section~\ref{sec:together}).
+
+\section{Setting}\label{sec:setting}
+
+\begin{assumption}[Reference]\label{as:ref} Before the alteration the unit obeys $\dot m = Am + g$ on $\R^p$, with $A$ Hurwitz and $g\neq 0$. Its reference is $m_0 = -A^{-1}g$.\end{assumption}
+\begin{assumption}[Alteration]\label{as:alt} After the alteration it obeys $\dot m = A'm+\gtil$ with $A' = A+\Delta$ Hurwitz and $\gtil = g + b$. Its adapted state is $\ma = -A'^{-1}\gtil$.\end{assumption}
+\begin{assumption}[Observation]\label{as:obs} The data identify $A'$ and $\gtil$. They do not identify $A$, $g$, $\Delta$ or $b$ separately.\end{assumption}
+
+Write $\theta = (A,g)$ for the pre-alteration system, $\theta'=(A',\gtil)$ for the observed one and $M(\theta) = -A^{-1}g$ for the reference map. Norms are Euclidean on vectors and spectral on matrices, after each coordinate has been scaled to a stated reference unit, since every width below depends on that scaling.
+
+The linear form is the first-order description of any smooth stable system near equilibrium. The forcing offset $b$ is kept general on purpose. Assuming $b=0$ means the alteration changes only rates and couplings, which is false whenever the alteration moves a set point (near a set point $x^*$ the linear forcing is $-J(x^*)x^*$, so moving $x^*$ moves the forcing). The special case has its own label, and we never assume it unless we say so.
+\begin{assumptionzero} The alteration leaves the forcing unchanged: $b=0$, so $\gtil=g$.\end{assumptionzero}
+A3 always means Observation. Every result below says whether it needs A0.
+
+\begin{definition}[Classes, fibres and identified sets]\label{def:fibre} An \emph{alteration class} $\Gamma\subseteq\R^{p\times p}\times\R^p$ is a set of pairs $(\Delta,b)$ the modeller asserts contains the true one. The \emph{fibre} of $\theta'$ is
+\[F_\Gamma(\theta') = \{\theta=(A,g):\ A \text{ Hurwitz},\ g\neq 0,\ (A'-A,\ \gtil-g)\in\Gamma\},\]
+the set of pre-alteration systems the observation cannot tell apart. The \emph{identified set} is $I_\Gamma(\theta') = M(F_\Gamma(\theta'))$. The reference is \emph{identified} when $I_\Gamma$ is a single point.\end{definition}
+The identified set is the object of partial identification (Manski, 2003; Tamer, 2010); here it is computed for the reference map of a linear system.
+
+\paragraph{What ``identified'' means.} The word is used in five senses, and each result says which. \emph{Set-valued}: the identified set is a single point (Definition~\ref{def:fibre}, Theorem~\ref{thm:gauge}). \emph{Local}: the reference is constant on the indistinguishable parameters near a point (Theorem~\ref{thm:local}). \emph{First-order}: the efficient information is positive definite (Lemma~\ref{lem:pooled}); at regular points and in every linear model it coincides with local identification. \emph{At every value}: the data determine the target wherever the true parameter lies (Theorems~\ref{thm:angle}, \ref{thm:kernel}, \ref{thm:invescape} and~\ref{thm:elements}). \emph{Distributional}: the target is almost surely a function of what is observed, under a law of units (Lemma~\ref{thm:r2limit}). A prior identifies in none of these senses. It narrows the error of an estimate but leaves the data map as it was, so results that use one are called prior-assisted, and a prior is never counted in an identification criterion.
+
+\begin{table}[ht]\centering\small
+\caption{Notation.}\label{tab:notation}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{10.8cm}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\theta=(A,g)$, $m_0$ & Pre-alteration system and its equilibrium, the reference (target) \\
+$\theta'=(A',\gtil)$, $\ma$ & Observed altered system and its equilibrium, the adapted state \\
+$\Delta$, $b$ & Alteration of the dynamics and offset of the forcing \\
+$r(m)=A'm+\gtil$ & Residual field; $r(\ma)=0$, $r(m_0)=\Delta m_0+b$ \\
+$\Gamma$, $F_\Gamma$, $I_\Gamma$ & Alteration class, fibre, identified set (Definition~\ref{def:fibre}) \\
+$\sigma=\smin(A')$, $\xi=\frac{\rho}{\sigma}$ & Smallest singular value of $A'$; size ratio of the norm class \\
+$\mu$, $\bar M$, $\varphi$ & Noise-free data map, reference map written on all unknowns, all unknowns of a route \\
+$I^{\mathrm{eff}}_\psi$ & Efficient information for a scalar $\psi$ (Theorem~\ref{thm:info}) \\
+$a$, $a'$, $\vartheta$ & Pre- and post-alteration loadings of memory units, and the angle between them \\
+$\bar K$, $P$ & Pre-alteration share and post-alteration exposure of a kernel memory \\
+$\kappa$ & An unknown gain \\
+$\tau$ & Prior standard deviation of a scalar target (Proposition~\ref{thm:claimB}) \\
+$\chi_t$, $\varpi$ & Law and loading of an invariant (Definition~\ref{def:invariant}) \\
+$c$, $q$, $k$, $\alpha$, $\beta$, $\lambda$, $\delta$, $K$, $L$, $r$, $s$, $C$, $D$, $J$, $S$, $\Phi$ & Reused locally; each is defined where it is used and means nothing outside that result. In particular $s$ is a noise standard deviation, a time since alteration or a singular value; $J$ is a Jacobian, a prior information or a flux; $\Phi$ is a flow or a matrix of increments; $\rho$ is always the size bound of the norm class \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The residual field $r(m)=A'm+\gtil$ vanishes at $\ma$. The next identity is the whole of what the altered system says about the reference.
+
+\begin{proposition}[Master identity]\label{prop:master} Under A1 and A2,
+(a) $r(m_0) = \Delta m_0 + b$ and $m_0 - \ma = A'^{-1}(\Delta m_0 + b)$.
+(b) For any candidate $(\hat A,\hat g)$ with $\hat A$ invertible and $\hat m = -\hat A^{-1}\hat g$, $\hat A(m_0-\hat m) = (\hat A - A)m_0 + (\hat g - g)$, so $\|\hat m - m_0\|\leq \frac{\|\hat A - A\|\,\|m_0\| + \|\hat g - g\|}{\smin(\hat A)}$.\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:master}.\end{proof}
+
+Every estimator in this paper, whatever the route, produces a candidate healthy system $(\hat A,\hat g)$ or a direct constraint on $m_0$, and part (b) converts the error of the system into the error of the reference.
+
+\section{The gauge: what the altered system leaves open}\label{sec:gauge}
+
+\begin{theorem}[Gauge]\label{thm:gauge} Let $\theta'=(A',\gtil)$ satisfy A2 with $\gtil\neq 0$.
+\begin{enumerate}[label=(\alph*)]
+\item If the class leaves the forcing offset free, $\Gamma\supseteq\{0\}\times\R^p$, then $I_\Gamma(\theta') = \R^p\setminus\{0\}$.
+\item Under A0 with the alteration of the dynamics unrestricted, $\Gamma = \R^{p\times p}\times\{0\}$, the identified set is
+\[ I_\Gamma(\theta') = \R^p\setminus\{c\,\gtil:\ c\leq 0\}\quad (p\geq 2),\qquad I_\Gamma(\theta') = \{m:\ m\gtil>0\}\quad (p=1).\]
+\end{enumerate}
+So the altered system excludes only the origin when the forcing may change, and one closed half-line through the origin under A0. No estimator that uses only $\theta'$ has a bounded error over either class.\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:gauge}.\end{proof}
+
+Theorem~\ref{thm:gauge}(b) extends a known result on structured mapping problems. If $A$ is required to be negative definite, a matrix with $Am=-\gtil$ exists if and only if $m^\top\gtil>0$, so the consistent references fill an open half-space. This is the vector case of the positive definite targeting theorem (Bierly et al., 2025, Corollary~5.3). If only $A+A^\top\preceq0$ is required, the half-space becomes closed (Baghel et al., 2021, Corollary~1); for symmetric matrices it is the curvature condition of quasi-Newton methods (Dennis and Mor\'e, 1977). Structured mapping problems in general are treated by Mackey et al.\ (2008). We need the Hurwitz class instead, and there the answer changes: a Hurwitz matrix need not be negative definite, and the consistent set grows from a half-space to everything except the closed ray $\{c\gtil: c\leq 0\}$. The proof is short; what changes is the answer, because the larger class admits non-normal matrices that the definite classes exclude. The difference matters for recovery. The Jacobian of a regulated system at its equilibrium is stable but is rarely negative definite, because feedback couples the states asymmetrically. If we used the negative definite answer, the altered equilibrium would appear to rule out half of the candidate references. Under the class that real systems actually belong to, it rules out only a ray. An altered equilibrium, however precisely measured, therefore carries no usable information about the reference until the class is restricted or information is added. We call this family of indistinguishable pre-alteration systems the \emph{gauge}, in the sense of the gauge freedom of bundle adjustment (Triggs et al., 2000).
+
+\paragraph{Restricting the class: the norm-bounded set.} The first way out restricts the class by size. It is a restriction of the class, not an item of information, so it belongs to no route. It is not new.
+
+\begin{proposition}[Norm class; Rigal and Gaches, 1967]\label{prop:norm} Let $\Gamma_\rho = \{(\Delta,b):\ \|\Delta\|\leq\rho,\ \|b\|\leq\beta\}$, $\sigma = \smin(A')$, $\xi = \frac{\rho}{\sigma}$ and $S=\{m:\ \|A'm+\gtil\|\leq\rho\|m\|+\beta\}$.
+(a) $m_0\in S$.
+(b) If $\xi<1$, every $m\in S$ satisfies $\|m-\ma\|\leq\frac{\rho\|\ma\|+\beta}{\sigma-\rho}$.
+(c) If $\beta=0$ and $\xi\ge1$, $S$ contains a half-line, so for $\beta=0$ the set is bounded if $\xi<1$ and unbounded if $\xi\ge1$.
+(d) Let $r_{\mathbb C}(A')=\min_{\omega\in\R}\smin(A'-i\omega I)$ be the complex stability radius of $A'$, so $r_{\mathbb C}(A')\leq\sigma$. If $\rho<r_{\mathbb C}(A')$, then $I_{\Gamma_\rho}(\theta')=S\setminus\{0\}$: every nonzero point of $S$ is the reference of an admissible system. For $r_{\mathbb C}(A')\leq\rho<\sigma$, $S\setminus\{0\}$ is an outer bound, $I_{\Gamma_\rho}(\theta')\subseteq S\setminus\{0\}$.\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:norm}.\end{proof}
+
+Part (a) is the normwise backward-error theorem of Rigal and Gaches (1967); Oettli and Prager (1964) give the componentwise form. Calafiore and El Ghaoui (2004) bound such sets by ellipsoids for a joint bound on $[\Delta\ b]$; with separate bounds, as here, $S$ is not an ellipsoid when $\beta>0$. Part (d) uses the complex stability radius of Hinrichsen and Pritchard (1986), and says that a size bound below it narrows the gauge to $S$ and no further. For a non-normal $A'$ the stability radius can be far below $\sigma$, and between the two we have only the outer bound.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.84\textwidth]{figs/fig1_identified_sets.png}
+\caption{What the altered system leaves open, drawn for $p=2$ with one stable $A'$ and one forcing $\gtil$; the black dot is the adapted state $\ma$ in (a) to (c) and the true $(x_0,\kappa)$ in (d). (a) If the forcing may change, only the origin is excluded (Theorem~\ref{thm:gauge}(a)). (b) Under A0 with unrestricted dynamics one closed half-line is excluded (Theorem~\ref{thm:gauge}(b)); the references of 6000 simulated random Hurwitz matrices all stay off it, the nearest at about 14 degrees. Panels (a) and (b) illustrate the statements; the shading is drawn from the theorem, not computed. (c) A size bound $\rho=0.6\,r_{\mathbb C}$ with $\beta=0$ gives the bounded set $S$ of Proposition~\ref{prop:norm}; dots are the references of 1500 of 4000 simulated admissible systems, and over all 4000 the largest value of $\frac{\|A'm+\gtil\|}{\rho\|m\|}$ is $0.995$, below the limit of 1. (d) The angle law of Theorem~\ref{thm:angle} with $n=6$, $s=0.3$, $\kappa=1.2$, $x_0=1$, $c=0.5$: proportional loadings leave the whole curve $\kappa(cx_0+1)=\text{const}$ open, independent loadings give the 95\% ellipse. Code: \texttt{checks/figures\_paper1.py}.}\label{fig:sets}
+\end{figure}
+
+
+\section{One criterion for every route}\label{sec:engine}
+
+A route is any further information. We model it as a map from the unknowns to the distribution of the extra data. Let $\varphi = (\theta,\eta)\in\Phi$, an open subset of $\R^d$, collect the pre-alteration system and every nuisance quantity of the route (a gain, an intercept, a growth rate, a cohort parameter). Let $\mu:\Phi\to\R^N$ be the noise-free value of all data, the altered system included, and $\bar M(\varphi) = M(\theta)$ the reference written as a function of all unknowns.
+
+\begin{theorem}[Local identification]\label{thm:local} Let $\mu$ and $\bar M$ be continuously differentiable and let the Jacobian $D\mu$ have constant rank on a neighbourhood $U$ of $\varphi^*$. Shrink $U$ so that, by the constant rank theorem, $Z=\mu^{-1}(\mu(\varphi^*))\cap U$ is a single connected embedded submanifold. Call the reference \emph{locally identified} at $\varphi^*$ if $\varphi\in U$ and $\mu(\varphi)=\mu(\varphi^*)$ imply $\bar M(\varphi)=\bar M(\varphi^*)$, that is, if $\bar M$ is constant on $Z$. This holds if and only if
+\[\ker D\mu(\varphi)\subseteq \ker D\bar M(\varphi)\quad\text{for every }\varphi\in Z.\]
+At $\varphi^*$ the condition says that every row of $D\bar M(\varphi^*)$ lies in the row space of $D\mu(\varphi^*)$; under the constant-rank hypothesis it is necessary for identification by any route. Without that hypothesis it is not: $\mu(\varphi)=\varphi^3$ identifies $\varphi$ although $D\mu(0)=0$.\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:local}.\end{proof}
+
+This is Rothenberg's (1971) criterion written for a target that is a function of the parameters rather than the parameters themselves. Rothenberg states it at a regular point for the parameters; the extension to a function of them, with the condition checked along the level set $Z$, is standard, and it is the form used in the structural identifiability of dynamical models (Bellman and \AA str\"om, 1970; Walter and Pronzato, 1997). Its use here is that it turns Theorem~\ref{thm:gauge} into a test: the gauge directions are $\ker D\mu$, and a route works exactly when it kills every gauge direction along which the reference moves.
+
+\begin{theorem}[Efficient information]\label{thm:info} Let the data be $y\sim N(\mu(\varphi),\Sigma)$, write $\varphi = (\psi,\nu)$ with a scalar $\psi$ and nuisance $\nu$, and let $J_\psi = \frac{\partial\mu}{\partial\psi}$, $J_\nu = \frac{\partial\mu}{\partial\nu}$, $\tilde J = \Sigma^{-\frac{1}{2}}J$. The information for $\psi$ after the nuisance is accounted for is
+\[ I^{\mathrm{eff}}_\psi = \bigl\|(I-P_{\tilde J_\nu})\tilde J_\psi\bigr\|^2 ,\]
+where $P_{\tilde J_\nu}$ is the orthogonal projector onto the column space of $\tilde J_\nu$. Any locally unbiased estimator has $\operatorname{Var}\hat\psi\geq \frac{1}{I^{\mathrm{eff}}_\psi}$. If $\Sigma=s^2 I$ and $\nu$ is scalar, $I^{\mathrm{eff}}_\psi = \frac{\|J_\psi\|^2\sin^2\angle(J_\psi,J_\nu)}{s^2}$. If $I^{\mathrm{eff}}_\psi=0$, that is if $\tilde J_\psi$ lies in the column space of $\tilde J_\nu$, no locally unbiased estimator of $\psi$ with finite variance exists.\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:info}.\end{proof}
+
+Theorem~\ref{thm:info} is the precision side of Theorem~\ref{thm:local}: when the nuisance can imitate the reference's signature exactly, the information is zero however many data there are. That covers the gauge, the memory horizon (Theorem~\ref{thm:kernel}(d)) and the flat path (Theorem~\ref{thm:kernel}(b)).
+
+Every route enters in one form, and the next box fixes the notation that the route sections and Section~\ref{sec:together} fill in.
+
+\begin{jbox}{The block of route $k$}
+\[\varphi=(\psi,\nu),\qquad y_k\sim N\bigl(\mu_k(\varphi),\Sigma_k\bigr),\qquad
+J_k=\frac{\partial\mu_k}{\partial\varphi}=\bigl[\,J_{k\psi}\ \ J_{k\nu}\,\bigr],\]
+\[I_k=J_k^\top\Sigma_k^{-1}J_k,\qquad
+I_k^{\mathrm{eff}}=I_{k,\psi\psi}-I_{k,\psi\nu}\,I_{k,\nu\nu}^{+}\,I_{k,\nu\psi}.\]
+Columns of $J_k$ for parameters that route $k$ does not touch are zero. The route identifies $\psi$ alone when $I_k^{\mathrm{eff}}\succ0$, which says that no direction with $u\neq0$ lies in $\ker J_k$.
+\end{jbox}
+
+
+\begin{proposition}[Misspecified nuisance; omitted-variable bias]\label{prop:omit} Let $y = X\varphi + d\,\eta + \varepsilon$ with $E\varepsilon=0$ and $X$ of full column rank, and let $\hat\varphi$ be least squares on $X$ alone. Then $E\hat\varphi-\varphi = \eta\,(X^\top X)^{-1}X^\top d$. For a target coordinate $\psi=e^\top\varphi$ the bias is $\eta$ times the coefficient on the target column in the regression of $d$ on $X$.\end{proposition}
+\begin{proof} $E\hat\varphi = (X^\top X)^{-1}X^\top(X\varphi + d\eta)$.\end{proof}
+
+This is the standard omitted-variable bias of least squares, stated here for the reference. A nuisance that the model omits biases the reference by the share of it that looks like the reference. A slow drift of a read-out intercept, for example, is nearly collinear with the pre-alteration loading of a memory marker and passes into the estimate almost in full.
+
+\section{Route 1: the unit's own later data}\label{sec:route1}
+
+\paragraph{Symbols reused in this section.} $s$ is time since the alteration in Section~5.1 and a noise standard deviation elsewhere; $c$ is the position on the curve $m(c)$ in Section~5.1 and an unknown intercept in Sections~5.2 and~5.3; $K$ is the number of visits in Section~5.1, and $\bar K$ the pre-alteration share in Section~5.2; $k$ is a memory kernel in Section~5.2 and the dimension of an invariant in Section~5.3; $L$ is a kernel's horizon in Section~5.2 and a matrix of linear invariants in Section~5.3; $r$ is the number of drift directions in Section~5.1 and the value of an invariant in Section~5.3; $\Phi$ is a matrix of increments in Section~5.1 and a flow map in Section~5.3; $\alpha$ is a growth exponent in Section~5.1 and the decay rate of $e^{Bt}$ in Section~5.3; $\lambda$ is a turnover or decay rate; $J$ is a measured flux in Section~5.3; $C$ is a constant or a clock reading in Section~5.3; $D$ is the noise-free data, or a daughter species, in Section~5.3.
+
+Route 1 uses nothing but the unit. We call recovery by Route 1 alone \emph{strict recovery}. It comes in two forms: the altered system observed more than once while the alteration grows, and memory units that still carry exposure from before the alteration.
+
+\paragraph{Use when.} The unit can be observed after the alteration began, and the rule that links those observations to $m_0$ is known in advance. Route 1 is the only route when no pre-alteration value of the unit was recorded and no comparable unit can be assumed exchangeable with it. Each form has its own use case.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Drift with an anchor} (Theorem~\ref{thm:drift}): the alteration is still growing, the unit can be observed at two or more times while it grows, the directions of growth are fixed, and either the growth law and its start are known, or the law is known up to one parameter (its start, say) and there are three or more visits. With one old coordinate instead, it becomes the pair of Routes 1 and 3.
+\item \emph{Memory units} (Theorems~\ref{thm:angle} and~\ref{thm:kernel}): some part of the unit turns over slowly and still carries exposure from before the alteration, with a known turnover kernel, and the post-alteration driver varies. Use it before the memory horizon $L$; after it, the route is closed.
+\item \emph{Shared-gain tracer} (Theorem~\ref{thm:stamp}): a sample of the unit can be read twice in one measurement run, or a marker with a known post-alteration loading can be introduced, so that an unknown gain is common to both readings.
+\item \emph{Invariants} (Section~\ref{sec:invariants}): the unit holds a store that the alteration cannot reach, such as a conserved quantity, a quantity with a measured balance, a clock of known rate or a closed sample, loaded by the reference in a known way. Use it when the alteration happened long ago, past every memory horizon, or when the unit can be observed only once.
+\end{itemize}
+Do not use Route 1 when the rule itself is uncertain and nothing else is available to check it (Theorem~\ref{thm:r1alone}(c)).
+
+\begin{jbox}{Route 1: its block $J_1$}
+The unknowns are the target $\psi$ (the reference, or a driver level $x_0$) and the nuisances $\nu_1$ of the rule that links the unit's later data to it (a gain, an intercept, a growth parameter). With $y_1\sim N(\mu_1(\psi,\nu_1),\,s^2I)$,
+\[J_1=\bigl[\,X_1\ \ Z_1\,\bigr],\quad X_1=\frac{\partial\mu_1}{\partial\psi},\quad Z_1=\frac{\partial\mu_1}{\partial\nu_1},\qquad
+I_1^{\mathrm{eff}}=\frac{1}{s^2}\,X_1^\top\bigl(I-P_{Z_1}\bigr)X_1 .\]
+\emph{Assembled for memory units} (Theorem~\ref{thm:angle}): $\mu_{1,j}=\kappa(a_jx_0+a'_j)$ with $\psi=x_0$ and $\nu_1=\kappa$, so
+\[J_1=\bigl[\ \kappa\,a\ \ \ x_0\,a+a'\ \bigr]\in\R^{n\times2},\qquad
+I_1^{\mathrm{eff}}=\frac{\kappa^2}{s^2}\bigl\|\bigl(I-P_{x_0a+a'}\bigr)a\bigr\|^2,\]
+which is positive if and only if $a$ and $a'$ are linearly independent (for $\kappa\neq0$). The unit alone identifies $\psi$ exactly when $I_1^{\mathrm{eff}}\succ0$.
+\end{jbox}
+
+\subsection{Drift with an anchor}
+
+\begin{assumption}[D, drift along fixed directions]\label{as:D} For time $s\ge0$ since the alteration began, $A'(s) = A+\sum_{j=1}^r\phi_j(s)G_j$ and $\gtil(s) = g+\sum_{j=1}^r\phi_j(s)h_j$, with $\phi_j(0)=0$ and $A'(s)$ Hurwitz. Visits at $0<s_1<\dots<s_K$ identify $A'(s_k)$ and $\gtil(s_k)$.\end{assumption}
+
+\begin{theorem}[Recovery from drift]\label{thm:drift} Under D, let $\Phi_{\mathrm{inc}}$ be the $(K-1)\times r$ matrix of increments $\phi_j(s_k)-\phi_j(s_1)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\rank\Phi_{\mathrm{inc}} = r$, the vectors $\ell$ that annihilate every increment $[A'(s_k)-A'(s_1),\ \gtil(s_k)-\gtil(s_1)]$ are exactly those with $\ell^\top G_j=0$ and $\ell^\top h_j=0$ for all $j$, and each gives an exact equation $\ell^\top(A'(s_k)m_0+\gtil(s_k))=0$. Such $\ell$ exist only if the matrices $[G_j\ h_j]$ share a nonzero left null vector, which fails for a generic full-rank $G_1$; (a) recovers anything only when the alteration is confined to a proper subspace.
+\item Let $r=1$, $[G_1\ h_1]\ne0$ and $\phi(s_2)\neq\phi(s_1)$, and write $G=A'(s_2)-A'(s_1)$, $h=\gtil(s_2)-\gtil(s_1)$ and $m(c) = -(A'(s_1)-cG)^{-1}(\gtil(s_1)-ch)$. The visits determine $A'(s_1)$, $\gtil(s_1)$, $G$, $h$ and the ratios $\varrho_k=\frac{\phi(s_k)-\phi(s_1)}{\phi(s_2)-\phi(s_1)}$, $k\ge3$, and nothing more. The identified set is $\{m(c):\ c\in\mathcal C\}$, where $\mathcal C$ is the set of values $\frac{\phi(s_1)}{\phi(s_2)-\phi(s_1)}$ over the growth laws the model allows that reproduce every $\varrho_k$ and make $A'(s_1)-cG$ Hurwitz and $\gtil(s_1)-ch\ne0$. So $m_0$ is identified if and only if $m(\cdot)$ is constant on $\mathcal C$, in particular if $\mathcal C$ is one point.
+\item What fixes $c$ is knowledge of the growth law.
+\begin{enumerate}[label=(\roman*)]
+\item A known law with a known start fixes it from two visits: for $\phi(s)=s^\alpha$, $c = \frac{s_1^\alpha}{s_2^\alpha-s_1^\alpha}$ and $m_0 = m(c)$.
+\item A law known up to a scale and one parameter $\zeta$, such as an unknown start $d$ with $s_k=t_k+d$ for observed times $t_k$, or an unknown exponent, fixes it from three visits when the ratio $\varrho_3(\zeta)$ is injective in $\zeta$.
+\item A law that is linear in elapsed time, with an unknown start, leaves $c$ free whatever the number of visits, and so does a law known only to be increasing.
+\item One recorded coordinate $v=e_i^\top m_0$, a Route 3 record, restricts $c$ to the roots of a polynomial of degree at most $p$: at most $p$ candidates unless it holds identically, and identification when exactly one root lies in $\mathcal C$.
+\end{enumerate}
+\item With $K\geq r+2$ visits, D predicts that the increments span an $r$-dimensional space, so the residual of the best rank-$r$ fit tests D on the unit's own data.
+\item With times $s_k$ measured from a known start, if each visit departs from the straight line through the pre-alteration pair by at most $\varsigma_A$ in $A'$ and $\varsigma_g$ in $\gtil$, the least-squares intercept $(\hat A,\hat g)$ has $\|\hat A-A\|\leq\|w\|_1\varsigma_A$ and $\|\hat g-g\|\leq\|w\|_1\varsigma_g$, where $w = e_1^\top(X^\top X)^{-1}X^\top$ are the intercept weights of the design with rows $(1,s_k)$; then Proposition~\ref{prop:master}(b) bounds the error in $m_0$.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:drift}.\end{proof}
+
+D cuts the gauge to the curve $m(c)$, and knowledge of the growth law decides whether the last direction is closed. A nonlinear law known up to its start pins the start through the ratio of increments over three visits; a law linear in time, or one known only to be increasing, leaves a nuisance with the signature of $c$, and more visits do not help. For $r>1$ only part (a) is general; the analogue of (b) is open.
+
+\subsection{Memory units}
+
+A memory unit is any measured quantity that integrates the unit's driver over a window extending back before the alteration: a long-lived product, a slowly turned-over pool, a segment of an archive. The quantity of interest is now a scalar driver level $x_0$ before the alteration (one coordinate of $m_0$, or a functional of it).
+
+\begin{theorem}[Rank condition and angle law]\label{thm:angle} Let units $j=1,\dots,n$ give $y_j = \kappa(a_jx_0+a'_j)+\varepsilon_j$, with known pre-alteration loadings $a\in\R^n$, known post-alteration loadings $a'\in\R^n$, an unknown gain $\kappa\neq0$ and $\varepsilon\sim N(0,s^2I)$.
+\begin{enumerate}[label=(\alph*)]
+\item $x_0$ is identified at every value of $(\kappa,x_0)$ if and only if $a$ and $a'$ are linearly independent.
+\item If $a=ca'$, the data depend on $(\kappa,x_0)$ only through $\kappa(cx_0+1)$, and the curve $\{(\kappa,x_0):\kappa(cx_0+1)=\text{const}\}$ fits equally well; $a=0$ is the case $c=0$. Then $x_0$ is not identified unless $cx_0+1=0$, where the noise-free data vanish. If $a'=0$, the data depend only on $\kappa x_0$, and $x_0$ is not identified.
+\item If $a$, $a'$ are independent and $x_0\neq0$, with $\cos\vartheta = \frac{a^\top a'}{\|a\|\,\|a'\|}$ and the signed sizes $S_{\mathrm{pre}} = \kappa x_0\|a\|$ and $S_{\mathrm{post}} = \kappa\|a'\|$, every locally unbiased estimator satisfies
+\[\frac{\operatorname{Var}\hat x_0}{x_0^2}\ \geq\ \frac{s^2}{\sin^2\vartheta}\left(\frac1{S_{\mathrm{pre}}^2}+\frac1{S_{\mathrm{post}}^2}+\frac{2\cos\vartheta}{S_{\mathrm{pre}}S_{\mathrm{post}}}\right).\]
+The ratio of least-squares coefficients attains it to first order in $s$; that ratio has no finite variance, because its denominator is Gaussian, so the bound describes its delta-method variance, which is what a Monte Carlo variance approaches when the denominator is many standard errors from zero.
+\end{enumerate}
+For a vector target, $y = \kappa(A_{\mathrm{pre}}x_0+a')$, the condition in (a) becomes full column rank of $[A_{\mathrm{pre}}\ a']$.\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:angle}.\end{proof}
+
+The ratio estimator in (c) is the classical ratio of two normal coefficients, whose exact confidence sets are Fieller's (1954); the angle law is its delta-method variance written in the geometry of the loadings. The loadings are part of the rule. If they are estimated instead, their errors enter as nuisances, and the bound in (c) is replaced by the efficient information of Theorem~\ref{thm:info} with those nuisances included.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.66\textwidth]{figs/fig3_angle_law.png}
+\caption{Relative variance of the ratio estimator $\hat x_0$ against the angle between the pre- and post-alteration loadings, for $\kappa=x_0=1$, unit-length loadings and noise standard deviation $0.05$. Line: the bound of Theorem~\ref{thm:angle}(c). Circles: the variance over 400000 simulated data sets at each angle, between 1.3 and 12 per cent above the bound; the excess is largest at the smallest angle, where the denominator of the ratio is nearest to zero. At 45 degrees the bound equals $\frac{1}{I_1^{\mathrm{eff}}}$ computed from the Jacobian of the Route 1 box ($1.7071\times10^{-2}$ in both).}\label{fig:angle}
+\end{figure}
+
+
+\begin{corollary}[Orthogonal loadings are optimal]\label{cor:orth} If the loadings are non-negative, as exposures are, and $S_{\mathrm{pre}}S_{\mathrm{post}}>0$ (baseline and gain of the same sign), then $\cos\vartheta\in[0,1)$ and for fixed $S_{\mathrm{pre}}$ and $S_{\mathrm{post}}$ the bound of Theorem~\ref{thm:angle}(c) is strictly increasing in $\cos\vartheta$. It is smallest when the loadings are orthogonal: some units carry only pre-alteration exposure and the others only post-alteration exposure.\end{corollary}
+\begin{proof} The numerator increases and the positive denominator $1-\cos^2\vartheta$ decreases as $\cos\vartheta$ increases on $[0,1)$.\end{proof}
+
+The next result specialises to a memory that is a convolution of the driver, which is the general form of any turned-over pool.
+
+\begin{theorem}[Kernel memory and its horizon]\label{thm:kernel} Let $y(t) = c+\kappa\int_0^\infty k(u)\,x(t-u)\,du+\varepsilon(t)$, with $k\ge0$, $\int k=1$, an unknown intercept $c$ and gain $\kappa\ne0$, and a driver with $x(u)=x_0$ for $u<0$ and $x(u)$ measured for $u\ge0$. Draws at times $t_1,\dots,t_n\ge0$ after the alteration have i.i.d. $N(0,s^2)$ errors. Define the pre-alteration share $\bar K(t)=\int_t^\infty k$ and the post-alteration exposure $P(t)=\int_0^t k(u)x(t-u)\,du$, and stack them over the draws.
+\begin{enumerate}[label=(\alph*)]
+\item $y(t_j) = c+\kappa x_0\bar K(t_j)+\kappa P(t_j)$, and $x_0$ is identified at every value if and only if $\mathbf 1$, $\bar K$ and $P$ are linearly independent. If they are dependent, $x_0$ is identified at one value at most. With $c$ known, the condition is that $\bar K$ and $P$ are independent (Theorem~\ref{thm:angle}).
+\item \emph{Flat path.} If $x(u)=x_1$ for all $u\ge0$, then $P = x_1(\mathbf 1-\bar K)$, and with $c$ free $x_0$ is not identified, whatever $n$ and $s$, unless $x_0=x_1$. In that one case the post-alteration driver already shows the reference, and the memory adds nothing.
+\item \emph{Precision falls with the share.} Every unbiased estimator has $\operatorname{Var}\hat x_0\geq \frac{s^2}{\kappa^2\|\bar K\|^2}\geq \frac{s^2}{\kappa^2 n\,\bar K(t_{\min})^2}$.
+\item \emph{Horizon.} If $k$ vanishes beyond $L$, then $\bar K(t)=0$ for $t\geq L$, and draws taken only after $L$ carry no information about $x_0$.
+\end{enumerate}
+Two kernels recur. For a pool of uniformly aged elements with fixed lifespan $L$ whose read-out \emph{accumulates} the driver over each element's life, $k(u)=\frac{2}{L}(1-\frac{u}{L})$ on $[0,L]$ and $\bar K(t)=(1-\frac{t}{L})^2$; for a \emph{snapshot} read-out, in which each element records the driver at its birth, $k=\frac{1}{L}$ on $[0,L]$ and $\bar K(t)=1-\frac{t}{L}$. For first-order turnover at rate $\lambda$, $\bar K(t)=e^{-\lambda t}$, so the variance bound in (c) grows like $e^{2\lambda t}$ and the standard error like $e^{\lambda t}$.\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:kernel}.\end{proof}
+
+The kernel, and with it the horizon $L$, is part of the rule. An estimated kernel adds its parameters to the nuisance, and Theorem~\ref{thm:info} then gives the precision.
+
+The model is a distributed-lag model (Almon, 1965), and (b) is collinearity of a constant input with the intercept: the driver must move after the alteration, and the information comes from where it moves relative to $x_0$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.72\textwidth]{figs/fig4_memory_horizon.png}
+\caption{Information that one draw carries about $x_0$ when the gain and intercept are known (less when they are not), relative to its value at the alteration, which is $\bar K(t)^2$ (Theorem~\ref{thm:kernel}(c)). The accumulating and snapshot read-outs fall to zero at the horizon $L$. First-order turnover with $\lambda L=3$ has no horizon and is $0.0025$ at $t=L$. A conserved store, whose loading does not decay, stays at 1 (Section~\ref{sec:invariants}). The shares $\bar K$ were computed by quadrature and agree with the closed forms to $1.2\times10^{-4}$ at most.}\label{fig:horizon}
+\end{figure}
+
+
+The angle law suggests making the loadings orthogonal on purpose. The simplest construction uses two units that share every unknown factor.
+
+\begin{theorem}[Shared gain cancels]\label{thm:stamp} Let $y_1=\kappa(a_1x_0+a'_1)(1+e_1)$ and $y_2=\kappa a'_2(1+e_2)$, with known $a_1\ne0$, $a'_1$, $a'_2\neq0$, an unknown common factor $\kappa\ne0$ (any product of a unit gain and a measurement gain shared by both units) and relative errors $e_1$, $e_2$. Then
+\[\hat x_0 = \frac{\frac{a'_2\,y_1}{y_2} - a'_1}{a_1}\]
+equals $x_0$ for every $\kappa$ when $e_1=e_2=0$. To first order in independent errors of standard deviations $v_1$, $v_2$, $\frac{\operatorname{Var}(\hat x_0)}{x_0^2} = (1+\frac{a'_1}{a_1x_0})^2(v_1^2+v_2^2)$.\end{theorem}
+\begin{proof} $\frac{y_1}{y_2} = \frac{(a_1x_0+a'_1)(1+e_1)}{a'_2(1+e_2)}$, so $\hat x_0 = x_0+(x_0+\frac{a'_1}{a_1})\{\frac{1+e_1}{1+e_2}-1\}$, and $\frac{1+e_1}{1+e_2}-1 = e_1-e_2+O(e^2)$.\end{proof}
+
+Theorem~\ref{thm:stamp} is the internal standard of analytical chemistry (Harris, 2015) carried out in time on the unit's own material. When $a'_1=0$ the loadings are orthogonal, the $\vartheta=90^\circ$ optimum of Corollary~\ref{cor:orth}; otherwise the relative error grows with the leaked share $\frac{a'_1}{a_1x_0}$. If the first unit is a sample closed before the alteration, the construction is the pair of Routes 1 and 3 (Remark~\ref{rem:partition}).
+
+\subsection{Invariants: why some Route 1 items do not fade}\label{sec:invariants}
+
+The memory units of Theorems~\ref{thm:angle} and~\ref{thm:kernel} are the first instances of what this subsection treats in general; their loadings return below as the calibration and closed-sample forms of an invariant.
+
+A memory loses its information at a horizon, and the altered equilibrium has almost none to begin with. This subsection asks what a quantity of the unit must satisfy to carry the reference past both barriers. We call it an \emph{invariant}. Read today it is a Route 1 item (Remark~\ref{rem:partition}); what it adds is a mechanism, which explains why some Route 1 items keep their information and shows that every strict recovery from present data works through one.
+
+\paragraph{Extended state.} We keep A1, A2 and A3 for the regulated state $m\in\R^p$ and add \emph{stores}: quantities the regulated dynamics ignore or change slowly, such as a pool of long-lived elements, a reservoir, a closed sample or the amount of a tracer. The full state is $z=(m,w)\in\R^{p+p_w}$. Before the alteration it is $z_0=(m_0,w_0)$, with the stores loaded by the reference through a known map, $w_0=W(m_0,\eta)$, and a nuisance $\eta$ (a gain, an offset, a partition coefficient). For $t\ge0$ the full state obeys $\dot z=B_\gamma z+f_\gamma$ for an unknown $\gamma$ in an alteration class $\Gamma$; its $m$-block is $A'$ with forcing $\gtil$. Write $\Phi^\gamma_t$ for the time-$t$ map, $Z_0$ for the set of admissible pre-alteration states and $M(z_0)=m_0$ for the reference map. Data are $y_i=h_i(z(t_i))+\varepsilon_i$ at times $t_i\ge0$, with any known exogenous series such as measured inflows.
+
+\begin{definition}[Invariant and loading]\label{def:invariant} A map $R:\R^{p+p_w}\to\R^k$ is an \emph{invariant on $[0,T]$} for $\Gamma$ if there are known invertible maps $\chi_t:\R^k\to\R^k$, not depending on $\gamma$, with
+\[R(\Phi^\gamma_t z)=\chi_t(R(z))\qquad\text{for all }\gamma\in\Gamma,\ z\in Z_0,\ t\in[0,T].\]
+Its \emph{loading} is the map $\varpi$ with $R(z_0)=\varpi(m_0,\eta)$. Three cases recur: a \emph{conservation law}, $\chi_t=\mathrm{id}$; a \emph{balance law}, $\chi_t(r)=r+J(t)$ with $J$ computed from measured fluxes; and a \emph{clock}, $\chi_t(r)=e^{\Lambda t}r$ for a known matrix $\Lambda$. A map $R$ is an \emph{invariant at time $t$} with loading $\varpi$ if there is one known invertible map $\chi_t$ with $R(\Phi^\gamma_tz_0)=\chi_t(\varpi(m_0,\eta))$ for all $\gamma\in\Gamma$ and $z_0\in Z_0$; nothing is asked at other times, nor that $R(z_0)=\varpi(m_0,\eta)$.\end{definition}
+
+The definition asks for two things. The law $\chi_t$ must be the same for every admissible alteration, so the alteration cannot reach the invariant. And the loading must be known up to $\eta$, so the reference wrote the invariant in a known way.
+
+\begin{theorem}[Recovery from an invariant]\label{thm:invsuff} Let $R$ be an invariant on $[0,T]$ and let $r=R(z(t))$ be observed at some $t\in[0,T]$. Parts (a) and (b) hold equally for an invariant at time $t$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\eta$ is known and $\varpi(\cdot,\eta)$ is injective, then $m_0=\varpi(\cdot,\eta)^{-1}(\chi_t^{-1}(r))$ for every $\gamma\in\Gamma$.
+\item If $\eta$ is unknown, $m_0$ is identified at every value if and only if $\varpi(m_0,\eta)=\varpi(m_0',\eta')$ implies $m_0=m_0'$. Locally this is Theorem~\ref{thm:local} with data map $\varpi$.
+\item If $\chi_t(r)=e^{\Lambda t}r+c_t$, $r$ is measured with error of covariance $\Sigma$, and $\eta$ is known, the Fisher information for $m_0$ is $D_m\varpi^\top e^{\Lambda^\top t}\Sigma^{-1}e^{\Lambda t}D_m\varpi$. For a conservation or balance law it does not depend on $t$; for a clock with $\Lambda$ Hurwitz it decays with $t$.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:invsuff}.\end{proof}
+
+\begin{theorem}[Every strict recovery reads an invariant]\label{thm:invnec} Let the noise-free data be $D=H(z_0,\gamma)$. Suppose $m_0$ is identified at every $(z_0,\gamma)\in Z_0\times\Gamma$, that is, $H(z_0,\gamma)=H(z_0',\gamma')$ implies $M(z_0)=M(z_0')$. Then there is a map $\mathcal T$ on the range of $H$ with $\mathcal T(H(z_0,\gamma))=M(z_0)$ for all $z_0$ and $\gamma$. For data at one time, $D=h(z(t))$, the map $R=\mathcal T\circ h$ is an invariant at time $t$ with $\chi_t=\mathrm{id}$ on its range and loading $M$. Equivalently, strict recovery fails if and only if two admissible histories with different references produce the same data.\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:invnec}.\end{proof}
+
+Theorem~\ref{thm:invnec} is close to a tautology, and that is its use. It moves the burden of recovery from the mathematics to the unit: any design succeeds exactly when it finds something in the data that every admissible alteration leaves readable.
+
+\begin{example}[A class with no invariant]\label{ex:noinv} Take $z=m$ with no stores, observe the altered equilibrium, and let the forcing offset be free, as in Theorem~\ref{thm:gauge}(a). Its proof exhibits, for every $m\ne0$, an admissible pre-alteration system with reference $m$ and the same altered system. The data coincide, so by Theorem~\ref{thm:invnec} no invariant exists. The same happens with stores whenever the class may add an unmeasured flux to them (Example~\ref{ex:mass}).\end{example}
+
+\begin{theorem}[Linear invariants]\label{thm:invlinear} Let $L\in\R^{k\times(p+p_w)}$ have full row rank, let $\chi_t$ be affine, and let the affine hull of $Z_0$ be $\R^{p+p_w}$. Then $R(z)=Lz$ is an invariant on $[0,T]$ with $T>0$ if and only if there are $\Lambda\in\R^{k\times k}$ and $j\in\R^k$, both independent of $\gamma$, with
+\[LB_\gamma=\Lambda L\quad\text{and}\quad Lf_\gamma=j\qquad\text{for every }\gamma\in\Gamma.\]
+Then $\chi_t(r)=e^{\Lambda t}r+\int_0^te^{\Lambda(t-s)}j\,ds$.\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:invlinear}.\end{proof}
+
+When $Z_0$ is thinner, for instance $w_0=Km_0$, the two identities remain sufficient, and the necessary form holds for $L$ restricted to the affine hull of $Z_0$.
+
+\begin{corollary}[Conservation and balance laws]\label{cor:conserve} A row $\ell^\top z$ is conserved under every admissible alteration if and only if $\ell^\top B_\gamma=0$ and $\ell^\top f_\gamma=0$ for every $\gamma$. It obeys a balance law with known flux $j$ if instead $\ell^\top f_\gamma=j$.\end{corollary}
+
+Conserved quantities as left null vectors of the rate matrix are classical; in reaction networks they are the conserved moieties (Famili and Palsson, 2003). Theorem~\ref{thm:invlinear} and Corollary~\ref{cor:conserve} restate them for a class of alterations: the law must hold for every admissible $\gamma$, not for one system.
+
+\begin{corollary}[The regulated state has no lasting invariant]\label{cor:invhurwitz} With $z=m$ and $B_\gamma=A'$ Hurwitz: (a) no nonzero conservation law exists; (b) for any linear invariant the eigenvalues of $\Lambda$ are eigenvalues of $A'$, so $\chi_t$ contracts and the invariant fades at a rate set by $A'$. A lasting invariant needs directions outside the regulated dynamics, with zero or known rates, that the alteration does not reach.\end{corollary}
+\begin{proof} (a) $A'$ is invertible. (b) If $\Lambda^\top u=\mu u$ with $u\ne0$, then $A'^\top(L^\top u)=L^\top\Lambda^\top u=\mu L^\top u$, and $L^\top u\neq0$ by full row rank.\end{proof}
+
+\begin{proposition}[Leaky invariant]\label{prop:leak} Let $\ell^\top f_\gamma=0$ and $\ell^\top B_\gamma=\epsilon_\gamma^\top$ with $\|\epsilon_\gamma\|\leq\epsilon$. Then $|\ell^\top z(t)-\ell^\top z_0|\leq\epsilon\int_0^t\|z(s)\|\,ds\leq\epsilon\,t\sup_{s\leq t}\|z(s)\|$, so the band in which the conserved value is known grows with elapsed time.\end{proposition}
+\begin{proof} $\frac{d}{dt}\ell^\top z=\epsilon_\gamma^\top z$; integrate and apply Cauchy-Schwarz.\end{proof}
+
+\begin{theorem}[Horizon dichotomy]\label{thm:invhorizon} Fix the alteration, so that $B$ and $f$ are known; this can only help. Let $z_0$ depend differentiably on $m_0$ with Jacobian $G=\frac{\partial z_0}{\partial m_0}$, observe $y=Hz(t)+\varepsilon$ with $\varepsilon\sim N(0,s^2I)$, and let $I_t=\frac{G^\top e^{B^\top t}H^\top He^{Bt}G}{s^2}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $B$ is Hurwitz with spectral abscissa $-\alpha<0$, then for every $\delta\in(0,\alpha)$ there is $C$ with $\|I_t\|\leq \frac{C\|H\|^2e^{-2(\alpha-\delta)t}}{s^2}$.
+\item If the spectrum of $B$ lies in $\{0\}\cup\{\operatorname{Re}\,\lambda<0\}$ with $0$ semisimple, let the rows of $L_0$ span the left null space of $B$. Then $I_t\to I_\infty=\frac{G^\top\Pi^\top H^\top H\Pi G}{s^2}$, with $\Pi=\lim e^{Bt}=S_0L_0$ for some $S_0$ of full column rank. If $H$ is injective, $I_\infty\ne0$ if and only if $L_0G\neq0$: some conservation law of the altered dynamics is loaded by the reference.
+\end{enumerate}
+With the alteration unknown the information can only be smaller, and the conservation law must be common to the class (Corollary~\ref{cor:conserve}). Spectra with eigenvalues on the imaginary axis other than a semisimple zero are not covered by (a) or (b).\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:invhorizon}.\end{proof}
+
+So, under additive noise and for dynamics whose spectrum is Hurwitz apart from a semisimple zero, the information a unit keeps about its reference indefinitely is the information in its conserved quantities. Outside these hypotheses there are other exceptions: a clock read with relative error keeps its information at every $t$ (Theorem~\ref{thm:invescape}(b)), and undamped or non-semisimple modes, which Theorem~\ref{thm:invhorizon} does not cover, can keep it or gain it. A slow store is an invariant that fades at its own rate; a conserved store does not fade.
+
+\begin{theorem}[What an invariant escapes]\label{thm:invescape} Suppose an invariant $R$ with loading $\varpi$ is observed together with the altered system.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Gauge.} For known $\eta$ the identified set becomes $\{m\in I_\Gamma(\theta'):\ \varpi(m,\eta)=\chi_t^{-1}(r)\}$, which is $\{m_0\}$ when $\varpi(\cdot,\eta)$ is injective. For unknown $\eta$ it is the union of these sets over the admissible $\eta$.
+\item \emph{Horizon.} For a conservation or balance law the information about $m_0$ is the same at every $t$. For a scalar clock $r(t)=e^{-\lambda t}r_0$ measured with relative error $v$, the relative error of $e^{\lambda t}\hat r$ is $v$ at every $t$; only an additive noise floor brings back a horizon.
+\item \emph{Calibration.} Let scalar invariants be loaded as $R_j(z_0)=c+\kappa(a_jx_0+a'_j)$, $j=1,\dots,n$, with known $a,a'$ and unknown $c$ and $\kappa\neq0$. Then $x_0$ is identified at every value if and only if $\mathbf 1$, $a$ and $a'$ are linearly independent, and with $c$ known if and only if $a$ and $a'$ are. One invariant, or a pooled one whose loadings are proportional over its read-outs, identifies nothing.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:invescape}.\end{proof}
+
+Part (c) is the limit: an invariant cures forgetting, not calibration. Three structures break calibration by changing the data model: a \emph{universal loading} ($\eta$ known, Theorem~\ref{thm:invsuff}(a)); a \emph{shared gain} with an invariant loaded only after the alteration (Theorem~\ref{thm:stamp}); and \emph{element resolution}, which follows.
+
+\begin{theorem}[Element resolution breaks the flat path]\label{thm:elements} Let elements $e=1,\dots,n$ of ages $u_e$ at the present time be closed, each carrying an accumulator and a clock,
+\[A_e=c+\kappa\int_{t-u_e}^{t}x(s)\,ds,\qquad C_e=\omega u_e,\]
+with unknown offset $c$, gain $\kappa\neq0$ and clock rate $\omega>0$. Let the driver be $x_0$ before the alteration and $x_1\neq0$ after it, with $x_1$ measured, and let the alteration lie a time $T$ before the present. Then, with $C_T=\omega T$,
+\[A_e=c+\beta_1\min(C_e,C_T)+\beta_0(C_e-C_T)_+,\qquad\beta_1=\frac{\kappa x_1}{\omega},\ \beta_0=\frac{\kappa x_0}{\omega},\]
+and $x_0=\frac{x_1\beta_0}{\beta_1}$, free of $c$, $\kappa$ and $\omega$. If $x_1=0$, then $\beta_1=0$, only $\beta_0=\frac{\kappa x_0}{\omega}$ is identified, and $x_0$ is not.
+\begin{enumerate}[label=(\alph*)]
+\item With $C_T$ known, $x_0$ is identified at every value if and only if $\mathbf 1$, $\min(C,C_T)$ and $(C-C_T)_+$ are linearly independent; two distinct clock values on one side of $C_T$ and one strictly on the other suffice.
+\item With $C_T$ unknown, $x_0$ is identified at every value if at least two distinct clock values lie strictly on each side of $C_T$. When $x_0=x_1$ the kink is not identified, but $\frac{\beta_0}{\beta_1}=1$ still is.
+\item The pooled read-out $\sum_e\pi_eA_e$ with known weights, followed over time, is the kernel memory of Theorem~\ref{thm:kernel} with a flat path, and does not identify $x_0$ with $c$ free.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:elements}.\end{proof}
+
+Clocked elements turn the one pre/post mixture of a pooled memory into many with different proportions, so the loadings stop being proportional and the gain divides out of a ratio of slopes. The horizon remains, since pre-alteration elements still turn over. The oldest instance is the isochron of geochronology (Nicolaysen, 1961; Faure and Mensing, 2005).
+
+\begin{proposition}[Common initial composition; the isochron of Nicolaysen, 1961]\label{prop:isochron} Let closed elements $e=1,\dots,n$ each hold a stable species $S_e$ and a parent $P_e$ that decays at a known rate $\lambda$ into a daughter $D_e$, with a shared initial ratio $r_0=\frac{D_e(0)}{S_e}$. Then $\frac{D_e(t)}{S_e}=r_0+\frac{(e^{\lambda t}-1)P_e(t)}{S_e}$, and $(r_0,t)$ is identified, whatever the amounts $S_e$ and $P_e(0)$, if and only if at least two elements have distinct $\frac{P_e(t)}{S_e}$.\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:isochron}.\end{proof}
+
+\begin{corollary}[Closure plus shared gain]\label{cor:closure} Let the kernel memory of Theorem~\ref{thm:kernel} be sampled at a time $t_c$ after the alteration and the sample closed, so that $\dot w=0$. Its read-out is a conservation law with loading $y_1=\kappa(\bar K(t_c)x_0+P(t_c))$, which no longer fades. A second invariant formed only after the alteration and read with the same gain gives $y_2=\kappa a'_2$. Then $\hat x_0=\frac{\frac{a'_2y_1}{y_2}-P(t_c)}{\bar K(t_c)}$ is exact for every $\kappa$, with relative variance factor $(1+\frac{P(t_c)}{\bar K(t_c)x_0})^2$. The loading depends on $t_c$, so an unknown $t_c$ makes $x_0$ and $t_c$ trade off along a curve (Theorem~\ref{thm:invsuff}(b)).\end{corollary}
+\begin{proof} Corollary~\ref{cor:conserve} with the loading the sample had at $t_c$, then Theorem~\ref{thm:stamp} with $a_1=\bar K(t_c)$ and $a'_1=P(t_c)$.\end{proof}
+
+Closure escapes the horizon and the shared gain escapes calibration. With the triangular kernel and $L=120$ time units, $t_c=2$, $x_0=6$ and $x_1=9$, the variance factor is 1.11 for a sample closed at $t_c$, and 4.69 or 331 if the same sample is drawn 28 or 84 units later without closure (Section~S2).
+
+\begin{example}[Mass balance, and how it fails]\label{ex:mass} A regulated pool $m$ exchanges with a store $w$ that sat at partition $w_0=Km_0$ before the alteration. After it the exchange rates $k_1$, $k_2$ are unknown and arbitrary, and the only external flux enters $m$ and is measured: $\dot m=-k_1m+k_2w+j(t)$, $\dot w=k_1m-k_2w$. The row $\ell=(1,1)$ has $\ell^\top B=0$ and $\ell^\top f=j$, a balance law, so $m_0=\frac{m(t)+w(t)-\int_0^tj}{1+K}$ for every pair of rates. With $K$ misspecified as $\hat K$ the relative error is $\frac{1+K}{1+\hat K}-1$, which is calibration again. If the class also allows an unmeasured flux $b$ into either pool, the estimate is shifted by $\frac{bt}{1+K}$, and with $b$ free the class steers every reference to the same present totals, as in Example~\ref{ex:noinv}.\end{example}
+
+\begin{proposition}[Invariance across contexts]\label{prop:contexts} Let the unit be observed in contexts $k=1,\dots,K$, each identifying $(A'_k,\gtil_k)$, with a common reference and alterations $M_k=[\Delta_k,\ b_k]$. Let $U$ be spanned column-wise by all $M_k$ and $V$ by the increments $M_k-M_1$, which the data identify. Call a row $\ell$ \emph{invariant across contexts} if $\ell^\top V=0$ and \emph{preserved} if $\ell^\top U=0$. Preserved rows give the exact equations $\ell^\top(A'_km_0+\gtil_k)=0$ of Route 3. Every preserved row is invariant across contexts, and the two sets coincide if and only if $M_1\in V$. Otherwise an invariant row can carry a component of the alteration common to all contexts, and its equation is biased by $\ell^\top(\Delta_1m_0+b_1)$.\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:contexts}.\end{proof}
+
+Under Assumption D the alteration grows from zero along fixed directions, so $M_1\in V$ holds exactly when the anchor of Theorem~\ref{thm:drift} is available. Invariance across contexts cannot by itself tell a law of the reference from a constant part of the alteration. The search for relations that stay fixed across contexts is the move of invariant causal prediction (Peters, B\"uhlmann and Meinshausen, 2016); what the proposition adds is when such a relation is a law of the reference.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.2cm}>{\centering\arraybackslash}p{2.6cm}>{\centering\arraybackslash}p{2.6cm}}
+\toprule
+Mechanism & Escapes the horizon & Escapes calibration \\
+\midrule
+Conserved store, known loading & yes & yes \\
+Conserved store, unit-specific gain & yes & no \\
+Closure of a sample & yes & no \\
+Shared gain with a post-alteration invariant & no & yes \\
+Element resolution with a clock & no & yes \\
+Closure plus shared gain (Corollary~\ref{cor:closure}) & yes & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The gauge falls only where both columns read yes (Theorem~\ref{thm:invescape}(c)). Out of reach: a class that steers two references to the same data (Theorem~\ref{thm:invnec}); calibration without one of the three structures; imperfect closure, at a cost growing like $\epsilon t$ (Proposition~\ref{prop:leak}); an unknown closure time; and elements that have turned over.
+
+\section{Route 2: other units}\label{sec:route2}
+
+\paragraph{Symbols reused in this section.} $\delta_i$ is a member's shift $m_{0,i}-m_{\mathrm a,i}$; $D$ is the cohort centre of the alterations; $c$ is a nuisance shared by the units; $\lambda$ is a shrinkage parameter; $\alpha$ is a miscoverage level and $\hat q$ a calibration quantile.
+
+Route 2 takes from a cohort of other units, each observed on both sides of its own alteration, what later visits would have supplied: how the alteration acts. Member $i$ gives $(A_i,g_i)$ and $(A'_i,\gtil_i)$, hence $\Delta_i$, $b_i$, the residual $u_i = A'_i(m_{0,i}-m_{\mathrm a,i}) = \Delta_im_{0,i}+b_i$ and the shift $\delta_i = m_{0,i}-m_{\mathrm a,i}$. \paragraph{Use when.} Other units of the same class have been observed on both sides of their own alteration, and the target unit can be treated as exchangeable with them. Route 2 is the route for a unit with no pre-alteration record and no usable later trajectory of its own. Its forms differ in what they need:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Cohort-centred estimate and shrinkage} (Theorems~\ref{thm:centred} and~\ref{thm:shrink}): only the altered system of the target is available, and an estimate of the cohort's typical alteration is wanted. The cohort-centred estimate is exact when the alteration is common to all units; the general condition for any Route 2 method to be exact is that $m_0$ be a function of $\theta'$ across the cohort (Lemma~\ref{thm:r2limit}(a)).
+\item \emph{Prior plus own data} (Proposition~\ref{thm:claimB}): the cohort supplies a prior and the target unit also has some data of its own that bear on $m_0$, too few for strict recovery. This is prior-assisted recovery. In the Gaussian case its gain can be computed before any data are collected; in general only its bound can.
+\item \emph{Cohort-centred channel} (Proposition~\ref{prop:conformal}): a set with stated coverage is wanted rather than a point.
+\end{itemize}
+Do not use Route 2 when the target unit differs systematically from the cohort, because exchangeability is the premise of every form; the calibrator form needs more, a calibrated nuisance with the same value in the target and the members.
+
+The premise is exchangeability: the target unit and the members are draws from one law, so the target's change is drawn from the same law as the members'. The calibrator form in the box below needs a stronger premise: the nuisance $c$ is equal across units, as for sensors of one batch or samples of one assay run. If $c$ only follows a common law, the cohort gives a prior on the target's $c$, and the result is prior-assisted.
+
+\begin{jbox}{Route 2: its block $J_2$}
+The cohort enters in two ways, and each has its own $J_2$.
+\[\text{calibrator of a shared nuisance }c:\quad y_2=Z_2c+\varepsilon_2,\qquad J_2=\bigl[\,0\ \ Z_2\,\bigr],\qquad I_2^{\mathrm{eff}}=0 ;\]
+\[\text{prior on the target }m_0\sim N(\mu,\Omega):\quad J_2=\bigl[\,I_p\ \ 0\,\bigr],\ \Sigma_2=\Omega,\qquad \text{prior precision }\Omega^{-1}.\]
+As a calibrator the cohort carries no information about $\psi$ alone ($J_2$ has a zero $\psi$ block), and it helps only through a nuisance that Route 1 shares. As a prior it gives prior-assisted recovery (Proposition~\ref{thm:claimB}), not strict recovery: its precision $\Omega^{-1}$ is added to the information of the other routes but is left out of the identification criterion of Section~\ref{sec:together}. The cohort identifies $m_0$ only when its law makes $m_0$ a function of $\theta'$ (Lemma~\ref{thm:r2limit}(a)). As a calibrator it needs $c$ to take the same value in the target and the members; a common law is not enough.
+\end{jbox}
+
+
+\begin{theorem}[Cohort-centred estimate]\label{thm:centred} Let $D$ and $\bar b$ be centres of the cohort's $\Delta_i$ and $b_i$, $A_c=A'-D$ invertible, $\sigma_c=\smin(A_c)$, and $m_c=-A_c^{-1}(\gtil-\bar b)$.
+\begin{enumerate}[label=(\alph*)]
+\item Exactly, $A_c(m_0-m_c) = (\Delta-D)m_0+(b-\bar b)$. If $\|\Delta-D\|\leq\varepsilon$ and $\|b-\bar b\|\leq\beta_c$, then $\|m_0-m_c\|\leq\frac{\varepsilon\|m_0\|+\beta_c}{\sigma_c}$, and $m_0\in S_c=\{m:\|A_cm+\gtil-\bar b\|\leq\varepsilon\|m\|+\beta_c\}$, a set of radius at most $\frac{\varepsilon\|m_c\|+\beta_c}{\sigma_c-\varepsilon}$ about $m_c$ when $\varepsilon<\sigma_c$.
+\item \emph{A sufficient condition.} If the change is common, $\Delta=D$ and $b=\bar b$, then $m_c=m_0$ exactly. It is not necessary for Route 2 to identify $m_0$: Lemma~\ref{thm:r2limit}(a) gives the condition, and if, say, every unit has $A=-I$, $b=0$ and $\Delta_i=-d_iI$ with $d_i$ varying, then $m_0=\gtil$ is read off $\theta'$ exactly while $m_c\neq m_0$.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:centred}.\end{proof}
+
+The error of the cohort-centred estimate is exactly the unit's own departure from the cohort's typical change. Route 2 removes the shared part of the alteration and nothing else.
+
+\begin{theorem}[Shrinkage and its limit; generalised ridge, Hoerl and Kennard, 1970]\label{thm:shrink} Let $\bar u$, $\bar s$ be cohort centres of $u_i$ and $\delta_i$, and for $\lambda\ge0$ let $m_\lambda = \ma+(A'^\top A'+\lambda I)^{-1}(A'^\top\bar u+\lambda\bar s)$, with $s_k$ the singular values of $A'$ and $\sigma$ the smallest.
+\begin{enumerate}[label=(\alph*)]
+\item Exactly, $(A'^\top A'+\lambda I)(m_\lambda-m_0) = A'^\top(\bar u-u)+\lambda(\bar s-\delta)$, so $\|m_\lambda-m_0\|\leq\max_k\frac{s_k}{s_k^2+\lambda}\|\bar u-u\|+\frac{\lambda}{\sigma^2+\lambda}\|\bar s-\delta\|$. This holds with or without A0.
+\item As $\lambda\to\infty$, $m_\lambda\to\ma+\bar s$. If $\bar s$ is the cohort mean of $\delta_i$, this limit is $\bar m_0+(\ma-\bar m_{\mathrm a})$, the population mean-shift estimate.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:shrink}.\end{proof}
+
+\begin{lemma}[What Route 2 can and cannot give]\label{thm:r2limit} Let units be exchangeable draws of $(m_0,\theta')$ from a law $\mathcal L$ with $E\|m_0\|^2<\infty$, and let the target unit's $\theta'$ be observed.
+\begin{enumerate}[label=(\alph*)]
+\item $m_0$ is point-identified from $\theta'$ and $\mathcal L$ if and only if $m_0$ is almost surely a function of $\theta'$, that is, if the conditional law of $m_0$ given $\theta'$ is degenerate.
+\item Among all functions of $\theta'$, the mean-square error is minimised by $E[m_0\mid\theta']$, and its advantage over the population mean $E m_0$ is exactly
+\[E\|m_0-Em_0\|^2-E\|m_0-E[m_0\mid\theta']\|^2 = \operatorname{tr}\operatorname{Cov}\bigl(E[m_0\mid\theta']\bigr).\]
+\end{enumerate}\end{lemma}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:r2limit}.\end{proof}
+
+Both parts are textbook and fix the scale for Route 2: a cohort method beats the population average by the variance of the reference that the altered system explains, which is small when units differ little relative to how far the alteration moves them.
+
+The next result joins Routes 1 or 3 to Route 2 without pretending the combination is strict recovery. We call it \emph{prior-assisted recovery}.
+
+\begin{proposition}[Prior plus own data]\label{thm:claimB} Let $\psi$ be a scalar functional of $m_0$ with a cohort prior $\pi$ that is absolutely continuous, vanishes at the ends of its support and has finite Fisher information $J(\pi)$, and let the law of the unit's own data depend on $m_0$ only through $\psi$, with Fisher information $I(\psi)$.
+\begin{enumerate}[label=(\alph*)]
+\item Every estimator satisfies $E_\pi E(\hat\psi-\psi)^2\geq \frac{1}{E_\pi I(\psi)+J(\pi)}$, where the outer expectation is over $\psi\sim\pi$. This bounds the Bayes risk averaged over units drawn from $\pi$, not the error for one unit.
+\item If $\pi=N(\mu,\tau^2)$ and the own data reduce to $z\mid\psi\sim N(\psi,\frac{1}{I})$, the posterior mean attains the bound, and its root-mean-square error relative to the prior mean is $(1+\tau^2I)^{-\frac{1}{2}}$.
+\end{enumerate}\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:claimB}.\end{proof}
+
+Part (b) is the conjugate normal model; it makes the gain computable before any data are taken. Outside the Gaussian case only (a) is available. With a nuisance in the own data, $I(\psi)$ becomes the efficient information of Theorem~\ref{thm:info}, and the scalar form needs the nuisance known or given a prior; we do not state a multivariate version. The gain is averaged over units drawn from $\pi$; for a unit that is not, the posterior mean can do worse than the prior mean.
+
+\begin{proposition}[Cohort-centred channel; split conformal]\label{prop:conformal} Let the members be observed on both sides of their alteration, so that each member's $(\Delta_i,b_i)$ is known, and let the target unit and the members be exchangeable. Split the members into a fitting part, on which centres $\hat D$ and $\hat b$ are computed, and a disjoint calibration part of size $n_c\geq\frac{1}{\alpha}-1$. Fix scales $\varepsilon_0,\beta_0>0$ and score every unit by
+\[\varsigma_i=\max\bigl(\frac{\|\Delta_i-\hat D\|}{\varepsilon_0},\ \frac{\|b_i-\hat b\|}{\beta_0}\bigr),\]
+and let $\hat q$ be the $\lceil(1-\alpha)(n_c+1)\rceil$-th smallest calibration score. Then the set $S_c$ of Theorem~\ref{thm:centred} with centres $(\hat D,\hat b)$ and radii $\varepsilon=\hat q\varepsilon_0$, $\beta_c=\hat q\beta_0$ contains the target's $m_0$ with probability at least $1-\alpha$, although the target's own score is never computed.\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:conformal}.\end{proof}
+
+The construction is split conformal prediction (Vovk, Gammerman and Shafer, 2005; Lei et al., 2018) applied to the members' alterations. If the members' alterations are themselves estimated with error, the calibration scores are no longer exchangeable with the target's true score, and the coverage holds only approximately; a valid version would need a second conformal bound on the members' estimation error.
+
+\section{Route 3: records and preserved laws}\label{sec:route3}
+
+\paragraph{Symbols reused in this section.} $C$ is the matrix whose rows are records or preserved laws, and $\delta$ their error; $k$ is the number of directions the rows fix, a channel index in Proposition~\ref{prop:calc} and the dimension of the preserved space in Proposition~\ref{prop:wedin}; $K$ is the number of channels and $\alpha_k$ a miscoverage level; $L$ is a basis of the preserved space.
+
+Route 3 uses information about the unit that comes neither from its later data nor from other units: a record of an earlier value, a stored sample, or a relation the alteration leaves intact. These enter as linear constraints on $m_0$.
+
+\paragraph{Use when.} Some pre-alteration value of the unit was recorded or stored, or some combination of its state is known to be untouched by the alteration. Its forms:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Records} (Proposition~\ref{thm:count}): an old measurement or a stored sample exists; it fixes one direction per independent recorded coordinate, after an allowance $\epsilon$ for its noise and age.
+\item \emph{Preserved laws} (Proposition~\ref{thm:count}): a combination $\ell$ with $\ell^\top\Delta=0$ and $\ell^\top b=0$ is known from the physics of the class, such as a conservation law.
+\item \emph{Learned laws} (Proposition~\ref{prop:wedin}): no preserved combination is known, but a cohort can reveal one; this is Route 3 fed by Route 2.
+\end{itemize}
+Route 3 alone recovers $m_0$ only with $p$ independent constraints. With fewer, use it with another route (Theorem~\ref{thm:pairs}).
+
+A combination $\ell$ is \emph{preserved} if $\ell^\top\Delta=0$ and $\ell^\top b=0$. By Proposition~\ref{prop:master}(a) it gives the exact row $\ell^\top A'm_0 = -\ell^\top\gtil$. A record of coordinate $i$ gives the row $e_i^\top m_0=v_i$. With record noise or ageing allowance, stack all rows as $Cm_0=v+\delta$ with $\|\delta\|\leq\epsilon$.
+
+\begin{jbox}{Route 3: its block $J_3$}
+Each record or preserved law is one row of $C$; there is no nuisance, so $\psi=m_0$ and
+\[y_3=v=Cm_0+\delta,\qquad J_3=\bigl[\,C\ \ 0\,\bigr],\qquad C=\begin{pmatrix}e_i^\top\\ \vdots\\ \ell^\top A'\\ \vdots\end{pmatrix}\ \begin{matrix}\text{records}\\ \\ \text{preserved laws}\end{matrix},\]
+\[I_3=C^\top\Sigma_3^{-1}C\ \text{ for noisy rows},\qquad \rank J_3=\rank C=k .\]
+Exact rows are not a data block: they enter as the constraint $Cm_0=v$. Either way the block fixes $k$ directions of $m_0$ and says nothing about the other $p-k$, the kernel of $C$.
+\end{jbox}
+
+
+\begin{proposition}[Counting rule]\label{thm:count}
+\begin{enumerate}[label=(\alph*)]
+\item If $\rank C=p$ and $\epsilon=0$, $m_0$ is the unique solution.
+\item If $\rank C=p$, the set $\{m:\|Cm-v\|\leq\epsilon\}$ contains $m_0$ and has diameter at most $\frac{2\epsilon}{\smin(C)}$.
+\item If $\rank C=k<p$, through each point of the set passes an affine subspace of dimension $p-k$ that lies in it. The set is unbounded in the $p-k$ directions of $\ker C$, so no estimator has a bounded worst-case error over it without further information.
+\end{enumerate}\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:count}.\end{proof}
+
+Each independent record or preserved combination removes exactly one direction of the gauge, and $p$ of them close it. In the language of Theorem~\ref{thm:local}, the rows of $C$ are rows that a route adds to $D\mu$; identification needs the row space to contain the rows of $D\bar M$, and with linear constraints on $m_0$ itself that means rank $p$.
+
+\begin{proposition}[Combining constraints]\label{prop:calc} Let channels $k=1,\dots,K$ from any routes give sets $C_k$, each containing $m_0$ with probability at least $1-\alpha_k$ when its premise holds, and let $\mathcal C=\bigcap_kC_k$.
+\begin{enumerate}[label=(\alph*)]
+\item Adding a channel never enlarges $\mathcal C$.
+\item $\Pr(m_0\in\mathcal C)\ge1-\sum_k\alpha_k$, with no independence between channels needed.
+\item An empty $\mathcal C$ shows that a premise is false or a stated error event occurred. A non-empty $\mathcal C$ certifies nothing.
+\item If $\mathcal C$ is closed and convex and $m_0\in\mathcal C$, the projection $\Pi_{\mathcal C}\hat x$ of any estimate $\hat x$ satisfies $\|\Pi_{\mathcal C}\hat x-m_0\|^2\leq\|\hat x-m_0\|^2-\|\hat x-\Pi_{\mathcal C}\hat x\|^2$.
+\item For independent data, the efficient information of the combined routes is the sum of the routes' efficient informations when they share no nuisance, and at least that sum when they do.
+\end{enumerate}\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:calc}.\end{proof}
+
+Combining sets by intersection is set-membership estimation (Schweppe, 1968; Milanese and Vicino, 1991).
+
+A preserved combination can be learned from other units.
+
+\begin{proposition}[Learned preserved law]\label{prop:wedin} Assume A0 for the members and the target. Stack the members' alterations as $M=[\Delta_1,\dots,\Delta_n]\in\R^{p\times pn}$ with $\rank M=p-k$, $k\ge1$, and let $L\in\R^{p\times k}$ be an orthonormal basis of its left null space. Suppose the target \emph{shares the preserved space}: the column space of its $\Delta$ lies in that of $M$. Let $\hat M=M+E$ be the estimated stack, $\hat\sigma_{p-k}$ its $(p-k)$-th singular value, $\hat L$ the left singular vectors for its $k$ smallest singular values, and $\Theta$ the largest principal angle between the column spaces of $\hat L$ and $L$. If $\hat\sigma_{p-k}>0$,
+\begin{enumerate}[label=(\alph*)]
+\item $L^\top\Delta=0$, so the rows of $L^\top$ are preserved for the target and give the exact equations $L^\top(A'm_0+\gtil)=0$;
+\item $\sin\Theta\leq\frac{\|E\|}{\hat\sigma_{p-k}}$;
+\item $\|\hat L^\top(A'm_0+\gtil)\|\leq\sin\Theta\,\|\Delta\|\,\|m_0\|\leq\frac{\|E\|}{\hat\sigma_{p-k}}\,\rho\,\|m_0\|$ when $\|\Delta\|\leq\rho$.
+\end{enumerate}\end{proposition}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:wedin}.\end{proof}
+
+This is the point at which Routes 2 and 3 meet: the cohort supplies the law and the unit supplies the equation. Without the shared-space hypothesis the target's $\Delta$ may have a component that $L^\top$ does not annihilate, and the equations are biased by $L^\top\Delta m_0$, exactly as in Proposition~\ref{prop:contexts}.
+
+\section{How the routes work together}\label{sec:together}
+
+\paragraph{Symbols reused in this section.} $k$ indexes routes and $K$ counts routes or groups; $q$ is the dimension of the target; $S$ is a set of routes and $J$ their stacked Jacobian; $C$ is the matrix of records, of rank $r$; $c$ is a shared nuisance, or a bias common to all routes; $\beta_k$ is a route's bias and $\lambda$ a noncentrality; $\delta$ is a misspecification of the rule.
+
+The routes are not alternatives. On one unit, some may be available and some not, some may identify the reference alone and some only in company. This section treats them as blocks of one data set and asks four questions: when routes that each fail can succeed together, when routes that each succeed can check one another, what each pair of routes can do, and what is left when Route 1 is the only route there is.
+
+\paragraph{Setting for this section.} Let $\psi\in\R^q$ be the target ($q=p$ for the whole reference, $q=1$ for a functional of it) and $\nu$ every nuisance of every route, so $\varphi=(\psi,\nu)$. Route $k$ contributes a data block $y_k\sim N(\mu_k(\varphi),\Sigma_k)$ with $\Sigma_k$ positive definite, the blocks are independent, and $J_k=\frac{\partial\mu_k}{\partial\varphi}$ has zero columns for parameters that do not enter route $k$. Its Fisher information is $I_k=J_k^\top\Sigma_k^{-1}J_k$. For a set $S$ of routes, $I_S=\sum_{k\in S}I_k$. Partition any information matrix $I$ by $(\psi,\nu)$ and define its \emph{efficient information} for $\psi$ as the generalised Schur complement
+\[I^{\mathrm{eff}} = I_{\psi\psi}-I_{\psi\nu}I_{\nu\nu}^{+}I_{\nu\psi}.\]
+We write $I_k^{\mathrm{eff}}$ and $I_S^{\mathrm{eff}}$ for the efficient information of $I_k$ and $I_S$, and call $I_S^{\mathrm{eff}}$ the \emph{pooled information}. The Gaussian form is exact for linear models and holds asymptotically for regular models by local asymptotic normality; we state it once here and use it throughout. Route 3 records that hold exactly enter as constraints rather than as data, and are treated in Theorem~\ref{thm:pairs}(b) and~(c). A cohort used as a prior on $\psi$ is not a data block either: it is left out of every identification statement in this section and enters only the precision, as in Proposition~\ref{thm:claimB}.
+
+\begin{jbox}{The master $J$: all routes of $S$ stacked}
+\[J=\begin{pmatrix}J_1\\ J_2\\ J_3\end{pmatrix}=\begin{pmatrix}J_{1\psi}&J_{1\nu}\\ J_{2\psi}&J_{2\nu}\\ J_{3\psi}&J_{3\nu}\end{pmatrix},\qquad
+\Sigma=\operatorname{blockdiag}(\Sigma_1,\Sigma_2,\Sigma_3)\ \text{(data blocks only)},\]
+\[I_S=J^\top\Sigma^{-1}J=\sum_{k\in S}J_k^\top\Sigma_k^{-1}J_k=\sum_{k\in S}I_k,\]
+\[I_S^{\mathrm{eff}}=\sum_kI_{k,\psi\psi}-\left(\sum_kI_{k,\psi\nu}\right)\left(\sum_kI_{k,\nu\nu}\right)^{+}\left(\sum_kI_{k,\nu\psi}\right),\]
+\[\ker J=\bigcap_{k\in S}\ker J_k .\]
+The set $S$ identifies $\psi$ exactly when $I_S^{\mathrm{eff}}\succ0$ computed from its data blocks, which says that every direction with $u\neq0$ is seen by at least one route. A prior block is left out of this test and enters only the precision (Proposition~\ref{thm:claimB}); exact records enter as constraints. Because the nuisance blocks are added \emph{before} the Schur complement is taken, a nuisance that two routes share can be cancelled between them, and $I_S^{\mathrm{eff}}\succeq\sum_kI_k^{\mathrm{eff}}$.
+\end{jbox}
+
+\begin{jbox}{How the master $J$ is assembled in each case}
+\footnotesize
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.5cm}}
+\textbf{Case} & \textbf{Stacked $J$ and $\Sigma$} & \textbf{Pooled information for $\psi$} \\
+\hline
+No shared nuisance (Thm~\ref{thm:complement}(c)) & $J=\begin{pmatrix}J_{1\psi}&J_{1\nu_1}&0\\ J_{2\psi}&0&J_{2\nu_2}\end{pmatrix}$ & $I_S^{\mathrm{eff}}=I_1^{\mathrm{eff}}+I_2^{\mathrm{eff}}$ \\
+Shared nuisance (Thm~\ref{thm:complement}(d)) & $J=\begin{pmatrix}J_{1\psi}&J_{1\nu}\\ J_{2\psi}&J_{2\nu}\end{pmatrix}$, one $\nu$ for both. Example: $J=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $\Sigma=\operatorname{diag}(s_1^2,s_2^2)$ & $I_S^{\mathrm{eff}}\succeq I_1^{\mathrm{eff}}+I_2^{\mathrm{eff}}$. In the example $I_1^{\mathrm{eff}}=I_2^{\mathrm{eff}}=0$ and $I_S^{\mathrm{eff}}=\frac{1}{s_1^2+s_2^2}$ \\
+Validation (Thm~\ref{thm:validate}) & estimates stacked: $J=H=\mathbf1_K\otimes I_q$, $\Sigma=V$ & $H^\top V^{-1}H=\sum_kV_k^{-1}$; agreement $Q\sim\chi^2_{(K-1)q}$ \\
+Routes 1 and 2 (Thm~\ref{thm:pairs}(a)) & $J=\begin{pmatrix}X_1&Z_1\\0&Z_2\end{pmatrix}$, $\Sigma=\operatorname{blockdiag}(A_1^{-1},A_2^{-1})$ & $X_1^\top A_1X_1-X_1^\top A_1Z_1\bigl(Z_1^\top A_1Z_1+Z_2^\top A_2Z_2\bigr)^{-1}Z_1^\top A_1X_1$ \\
+Routes 1 and 3 (Thm~\ref{thm:pairs}(b)) & $J=J_1=[J_{1\psi}\ \ J_{1\nu}]$, with the constraint $C\psi=v$ & covariance at least $N\bigl(N^\top I_1^{\mathrm{eff}}N\bigr)^{-1}N^\top$, $N$ a basis of $\ker C$ \\
+Routes 2 and 3 (Thm~\ref{thm:pairs}(c)) & no data block: a prior $m_0\sim N(\mu,\Omega)$ with the constraint $Cm_0=v$ & error covariance $\Omega-\Omega C^\top(C\Omega C^\top)^{-1}C\Omega$, prior-assisted in $\ker C$ \\
+Route 1 alone (Thm~\ref{thm:r1alone}) & $J=J_1=[X\ \ Z]$, $\Sigma=s^2I$ & $\frac{X^\top(I-P_Z)X}{s^2}$; specification test on $n-d$ degrees of freedom \\
+\end{tabular}
+\end{jbox}
+
+\begin{lemma}[Pooled identification]\label{lem:pooled} Let $J=[J_\psi\ J_\nu]$ be the stacked Jacobian of the routes in $S$ and $I=J^\top\Sigma^{-1}J$ with $\Sigma$ block diagonal and positive definite. Then:
+\begin{enumerate}[label=(\alph*)]
+\item for every $u\in\R^q$, $u^\top I^{\mathrm{eff}}u=\min_{w}\,(u,w)^\top I\,(u,w)$;
+\item $I^{\mathrm{eff}}$ is positive definite if and only if every vector $(u,w)\in\ker J$ has $u=0$;
+\item $\ker J=\bigcap_{k\in S}\ker J_k$.
+\end{enumerate}
+\begin{enumerate}[label=(\alph*),resume]
+\item If $J$ and $J_\nu$ both have constant rank on a neighbourhood of $\varphi^*$, then $\psi$ is locally identified at $\varphi^*$ if and only if $I^{\mathrm{eff}}(\varphi^*)\succ0$.
+\end{enumerate}
+Without the rank condition on $J_\nu$, $I^{\mathrm{eff}}\succ0$ is first-order identification only. For $\mu(\psi,\nu)=\psi+\nu^3$, $J=[1,\ 3\nu^2]$ has constant rank 1 and $I^{\mathrm{eff}}=1$ at $\nu=0$, yet $\psi=-\nu^3$ changes along the level set through the origin. We say that $S$ \emph{identifies} $\psi$ when $I_S^{\mathrm{eff}}\succ0$, which means first-order identification, and local identification at points where (d) applies. In every linear model of this section $J$ is constant and the two coincide.\end{lemma}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:lem:pooled}.\end{proof}
+
+Lemma~\ref{lem:pooled}(c) is the whole mechanism of cooperation. A route leaves free the directions in its kernel. A set of routes leaves free only the directions that every route in it leaves free.
+
+\begin{theorem}[Complementary routes]\label{thm:complement} Let $S$ be a set of routes with independent data.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Pooling.} $S$ identifies $\psi$ if and only if no direction $(u,w)$ with $u\neq0$ lies in the kernel of every $J_k$, $k\in S$.
+\item \emph{Superadditivity.} $I_S^{\mathrm{eff}}\succeq\sum_{k\in S}I_k^{\mathrm{eff}}$, with equality when no nuisance coordinate enters two routes. This is the concavity of the Schur complement (Ando, 1979; Zhang, 2005). Consequently, if some route $k\in S$ identifies $\psi$ alone, then $(I_S^{\mathrm{eff}})^{-1}\preceq(I_k^{\mathrm{eff}})^{-1}$: adding routes never worsens the bound.
+\item \emph{No shared nuisance.} If no nuisance coordinate enters two routes, $S$ identifies $\psi$ if and only if $\bigcap_{k\in S}\ker I_k^{\mathrm{eff}}=\{0\}$. This needs $\sum_{k\in S}\rank I_k^{\mathrm{eff}}\geq q$, and it can hold when no single $I_k^{\mathrm{eff}}$ is positive definite.
+\item \emph{Shared nuisance.} If a nuisance enters two routes, $S$ can identify $\psi$ even when $I_k^{\mathrm{eff}}=0$ for every $k\in S$. Example: route 1 gives $y_1=\psi+c+e_1$ and route 2 gives $y_2=c+e_2$, with a common nuisance $c$ and independent $e_k\sim N(0,s_k^2)$. Then $I_1^{\mathrm{eff}}=I_2^{\mathrm{eff}}=0$ and $I_S^{\mathrm{eff}}=\frac{1}{s_1^2+s_2^2}$, attained by $y_1-y_2$.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:complement}.\end{proof}
+
+Theorem~\ref{thm:complement}(d) is the case where routes compensate each other: Route 1 cannot separate the reference from a drift $c$ in its read-out, Route 2 measures $c$ on other units, and together they identify $\psi$ exactly.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.98\textwidth]{figs/fig2_master_j.png}
+\caption{Two routes that each fail alone and succeed together, with a shared nuisance $c$ (Theorem~\ref{thm:complement}(d)); $s_1=0.6$, $s_2=0.8$. (a) Route 1 fixes only $\psi+c$ and route 2 only $c$, so each leaves a direction free; each strip extends one standard deviation either side of its line and the ellipse is the 68\% region of the pooled likelihood. (b) Efficient information computed from the stacked $J$: 0 for route 1, 0 for route 2, 0 for their sum, and $1.00=\frac{1}{s_1^2+s_2^2}$ pooled. The diamond is $\frac{1}{\operatorname{Var}(y_1-y_2)}$ over 400000 simulated draws, $0.9988$.}\label{fig:master}
+\end{figure}
+
+
+\begin{theorem}[Concurrent validation]\label{thm:validate} Let $S$ contain $K\ge2$ routes, or disjoint groups of routes, that each identify $\psi$ alone, with estimates $\hat\psi_k$. Stack $z=(\hat\psi_1,\dots,\hat\psi_K)$, let $H=\mathbf1_K\otimes I_q$, and suppose that under $H_0$ (every route's premise holds) $z\sim N(H\psi,V)$ with $V$ known and positive definite. When the routes share no nuisance and their data are independent, $V$ is block diagonal with blocks $V_k$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Pooled estimate.} $\hat\psi=(H^\top V^{-1}H)^{-1}H^\top V^{-1}z$ is unbiased with covariance $(H^\top V^{-1}H)^{-1}$. For block diagonal $V$ it is the precision-weighted mean $\hat\psi=(\sum_kV_k^{-1})^{-1}\sum_kV_k^{-1}\hat\psi_k$, with covariance $(\sum_kV_k^{-1})^{-1}\preceq V_k$ for every $k$.
+\item \emph{Agreement statistic.} $Q=(z-H\hat\psi)^\top V^{-1}(z-H\hat\psi)$ has the $\chi^2_{(K-1)q}$ law under $H_0$ and is independent of $\hat\psi$. For block diagonal $V$, $Q=\sum_k(\hat\psi_k-\hat\psi)^\top V_k^{-1}(\hat\psi_k-\hat\psi)$, and for $K=2$, $Q=(\hat\psi_1-\hat\psi_2)^\top(V_1+V_2)^{-1}(\hat\psi_1-\hat\psi_2)$.
+\item \emph{Against what it has power.} If premises fail so that $E\hat\psi_k=\psi+\beta_k$, then $Q$ is noncentral $\chi^2_{(K-1)q}$ with noncentrality $\lambda=\min_c(\beta-Hc)^\top V^{-1}(\beta-Hc)$, where $\beta=(\beta_1,\dots,\beta_K)$. For block diagonal $V$, $\lambda=\sum_k(\beta_k-\bar\beta)^\top V_k^{-1}(\beta_k-\bar\beta)$ with $\bar\beta$ the precision-weighted mean of the $\beta_k$. The test's power exceeds its level exactly when $\lambda>0$ and grows with $\lambda$. In particular $\lambda=0$ if and only if all $\beta_k$ are equal, and then the pooled estimate carries that common bias in full.
+\item \emph{Agreement test and specification test.} The statistic $Q$ compares routes, so it needs two disjoint groups that each identify $\psi$. A different check needs no such groups: if the pooled model $y=X\varphi+\varepsilon$, $\varepsilon\sim N(0,s^2I)$, is overidentified, with $n$ data and $d<n$ free parameters, its scaled residual sum of squares is $\chi^2_{n-d}$ under the model and is a specification test of the pooled model as a whole (Theorem~\ref{thm:r1alone}(c)). The agreement test is blind to a bias common to the groups, by (c); the specification test is blind to a fault in the column space of $X$.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:validate}.\end{proof}
+
+Parts (a) and (b) are the classical precision-weighted mean and Cochran's (1954) $Q$, which for $K=2$ is a Wald test of equality, the same idea as Hausman's (1978) contrast, and in general a case of Hansen's (1982) test. What part (c) adds here is which failures pass: those that move every route's estimate by the same amount, such as a wrong model class in A1 and A2.
+
+\begin{theorem}[Two routes]\label{thm:pairs} Each pair of routes has its own mechanism.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Routes 1 and 2: the cohort calibrates the unit's read-out.} Let route 1 give $y_1=X_1\psi+Z_1c+\varepsilon_1$ and route 2 give $y_2=Z_2c+\varepsilon_2$, where $c$ is a nuisance that takes the same value in the target and in the members (a calibration from one batch or run, a kernel parameter, a growth-law parameter), $\varepsilon_k\sim N(0,\Sigma_k)$ are independent, and $A_k=\Sigma_k^{-1}$. If $Z_1^\top A_1Z_1+Z_2^\top A_2Z_2$ is invertible,
+\[I_{12}^{\mathrm{eff}}=X_1^\top A_1X_1-X_1^\top A_1Z_1\bigl(Z_1^\top A_1Z_1+Z_2^\top A_2Z_2\bigr)^{-1}Z_1^\top A_1X_1 .\]
+The pair identifies $\psi$ if and only if $X_1u\notin Z_1(\ker Z_2)$ for every $u\neq0$; when $Z_2$ has full column rank this reduces to $X_1$ having full column rank. As the smallest eigenvalue of $Z_2^\top A_2Z_2$ grows without bound, $I_{12}^{\mathrm{eff}}\to X_1^\top A_1X_1$, the information with $c$ known. If $c$ differs between units and only follows a common law, the members give a prior on the target's $c$; the efficient information from data is then route 1's alone, and the pair is prior-assisted.
+\item \emph{Routes 1 and 3: records fix some directions, later data the rest.} Let exact records give $C\psi=v$ with $C\in\R^{r\times q}$ of rank $r<q$, let route 1 give efficient information $I_1^{\mathrm{eff}}$ for $\psi$, and let $N$ be an orthonormal basis of $\ker C$. The pair identifies $\psi$ if and only if $\ker C\cap\ker I_1^{\mathrm{eff}}=\{0\}$, and then any locally unbiased estimator that obeys the records has covariance at least $N(N^\top I_1^{\mathrm{eff}}N)^{-1}N^\top$, the constrained Cram\'er-Rao bound (Gorman and Hero, 1990; Stoica and Ng, 1998).
+\item \emph{Routes 2 and 3: records fix some directions, the cohort gives a prior for the rest.} Let $m_0\sim N(\mu,\Omega)$ over exchangeable units with $\Omega\succ0$, and let exact records give $Cm_0=v$ with $\rank C=r<p$. Then
+\[\hat m=E[m_0\mid v]=\mu+\Omega C^\top(C\Omega C^\top)^{-1}(v-C\mu),\quad \operatorname{Cov}(m_0-\hat m)=\Omega-\Omega C^\top(C\Omega C^\top)^{-1}C\Omega .\]
+The error $m_0-\hat m$ lies in $\ker C$, so the recorded directions are exact, and its covariance has rank $p-r$ and trace at most $\operatorname{tr}\Omega$. Without normality, $\hat m$ is the best linear predictor with the same error covariance. This is textbook Gaussian conditioning and is prior-assisted recovery: the unrecorded directions are not identified, and their error is the prior's, unless the cohort meets Lemma~\ref{thm:r2limit}(a). It uses the cohort law only as a prior on $m_0$; when the target's altered system $\theta'$ also bears on $m_0$, the Route 2 and 3 estimate is $E[m_0\mid\theta',v]$, whose mean-square error is never larger. In practice $\mu$ and $\Omega$ are cohort estimates, and the formulas hold for their true values.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:pairs}.\end{proof}
+
+Earlier instances: Theorem~\ref{thm:drift}(c)(iv) and Theorem~\ref{thm:stamp} with a closed sample are the pair 1 and 3; Proposition~\ref{prop:wedin} is the pair 2 and 3; Proposition~\ref{thm:claimB} is the other mechanism of the pair 1 and 2, a prior rather than a calibration.
+
+\begin{theorem}[Route 1 alone]\label{thm:r1alone} Suppose the target unit has no record and no comparable units, so that every item of data is a Route 1 item (Remark~\ref{rem:partition}). The rule, meaning the class $\Gamma$ and the data maps with every known function in them, is part of the model and not an item of data.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{When it works.} $\psi$ is identified if and only if Route 1's own Jacobian, with every nuisance of its rule included, meets the condition of Theorem~\ref{thm:local}. Sufficient conditions are those of Theorems~\ref{thm:drift} (a growth law known well enough, part (c)(i) or (ii)), \ref{thm:angle} and~\ref{thm:kernel} (independent pre- and post-alteration loadings with a known kernel) and~\ref{thm:stamp} (a designed tracer whose gain is shared). In each, the rule that closes the gauge is fixed in advance, not estimated from the unit.
+\item \emph{Internal checks.} An agreement test from inside needs Route 1's items to split into two disjoint groups that each identify $\psi$, for example two memory read-outs with different kernels; Theorem~\ref{thm:validate} then applies to the two groups, and a fault in the rule they share passes undetected. Without such a split, an overidentified rule still has a specification test, such as the rank test of Theorem~\ref{thm:drift}(d) or the residual test in (c).
+\item \emph{What the data cannot see.} Let the working model be $y=X\varphi+\varepsilon$ with $X\in\R^{n\times d}$ of full column rank and $\varepsilon\sim N(0,s^2I)$, while the truth is $y=X\varphi+\eta\,\delta+\varepsilon$ for a misspecification $\delta$ of the rule. Then the least-squares estimate is biased by $\eta(X^\top X)^{-1}X^\top\delta$, and the scaled residual sum of squares is noncentral $\chi^2_{n-d}$ with noncentrality $\frac{\eta^2\|(I-P_X)\delta\|^2}{s^2}$. If $\delta$ lies in the column space of $X$, the true law of the data equals the working law at another parameter value, so no test on Route 1 data can detect the fault, and the bias it causes enters the estimate in full.
+\end{enumerate}\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:r1alone}.\end{proof}
+
+\begin{jbox}{What Route 1 alone cannot see}
+\begin{corollary}[Bias and detection separate]\label{cor:r1blind} In the setting of Theorem~\ref{thm:r1alone}(c), split the fault as $\delta=P_X\delta+(I-P_X)\delta$. The bias of the least-squares estimate depends only on $P_X\delta$. The family of laws of the data, as $\varphi$ ranges over $\R^d$, depends only on $(I-P_X)\delta$, and so does the power of the residual test of Theorem~\ref{thm:r1alone}(c). No test on Route 1 data can therefore tell apart faults with the same $(I-P_X)\delta$: a fault the model can imitate is invisible, and the size of a detected fault says nothing about the size of the bias. A fault in the span of the nuisance columns alone is invisible and leaves $\psi$ unbiased.\end{corollary}
+\emph{In words:} checking a rule against the unit's own data can show that the rule is wrong in a way the model cannot imitate, but never how wrong the estimate is.
+\end{jbox}
+\begin{proof}$X^\top\delta=X^\top P_X\delta$, so the bias $\eta(X^\top X)^{-1}X^\top\delta$ of Theorem~\ref{thm:r1alone}(c) depends on $P_X\delta$ alone. Write $P_X\delta=Xa$. Then the data have law $N(X(\varphi+\eta a)+\eta(I-P_X)\delta,\,s^2I)$, and as $\varphi$ ranges over $\R^d$ so does $\varphi+\eta a$; the family of laws is therefore the same for every value of $P_X\delta$. The residual $(I-P_X)y=(I-P_X)(\eta\delta+\varepsilon)$ does not involve $P_X\delta$. If $a$ has zero $\psi$ part, the bias of $\hat\psi$, which is $\eta$ times that part, is zero.\end{proof}
+
+In the rare case, recovery is possible only because a rule known in advance does the work of a record or a cohort, and its errors in the span of the model pass unseen into the reference. Any second route changes this, because a fault in the span of one route's design is generally outside the span of the stacked design.
+
+\paragraph{Use when, for each regime.} The regime is decided by which data exist; Table~\ref{tab:regimes} gives the data condition for each. When the available sources leave a direction free in all of them, report a prior-assisted estimate or a set, and say which further source would close the gap.
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Regimes, sorted by which routes identify the target alone. ``Alone'' means $I_k^{\mathrm{eff}}\succ0$; ``pooled'' means $I_S^{\mathrm{eff}}\succ0$ for the available set $S$, both computed from data blocks only. A cohort counts as identifying only under Lemma~\ref{thm:r2limit}(a); otherwise it is a prior, which adds precision in any row but never moves a problem into a row. ``Agreement df'' are the degrees of freedom of the cross-route statistic $Q$ of Theorem~\ref{thm:validate} for a target of dimension $q$; a group of routes that identifies the target only jointly counts as one identifying unit. In every row, an overidentified pooled model also has a specification test with $n-d$ degrees of freedom (Theorem~\ref{thm:validate}(d)).}\label{tab:regimes}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Routes that identify alone & Use when (what data exist) & Pooled & What is obtained & Agreement df & Result \\
+\midrule
+none & every source is partial, but together they leave no direction free & identifies & strict recovery from the pool; routes compensate & 0 & Thm~\ref{thm:complement}(c), (d) \\
+exactly one & one source suffices, others are weak & identifies & strict recovery; the others add precision & 0 & Thm~\ref{thm:complement}(b) \\
+two & two independent sources each suffice & identifies & pooled estimate and one cross-check & $q$ & Thm~\ref{thm:validate} \\
+all three & later data, a cohort and records each suffice & identifies & pooled estimate and two independent cross-checks & $2q$ & Thm~\ref{thm:validate} \\
+Route 1 only available & no pre-alteration record and no comparable units; later observations under a rule fixed in advance & identifies under its rule & strict recovery resting on the rule & 0 unless Route 1 splits & Thm~\ref{thm:r1alone} \\
+none & some direction is free in every available source & singular & no strict recovery; prior-assisted or set-valued & none & Prop~\ref{thm:claimB}, Prop~\ref{prop:calc} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The central thesis, assembled}\label{sec:central}
+
+\begin{theorem}[Reference State Recovery]\label{thm:central} Under A1, A2 and A3, each item restating the cited result:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Gauge.} With the forcing offset free, the altered system identifies $m_0$ only up to $\R^p\setminus\{0\}$ (Theorem~\ref{thm:gauge}(a)); under A0 with the dynamics unrestricted, only up to $\R^p$ minus one closed half-line (Theorem~\ref{thm:gauge}(b)). A size bound $\|\Delta\|\leq\rho$, $\|b\|\leq\beta$ with $\rho<\smin(A')$ confines $m_0$ to a bounded set $S$; when $\rho$ is below the stability radius of $A'$, every nonzero point of $S$ is the reference of an admissible system (Proposition~\ref{prop:norm}).
+\item \emph{One criterion.} Under constant rank, added information identifies $m_0$ locally if and only if its Jacobian kernel lies inside that of the reference map along the set of indistinguishable systems (Theorem~\ref{thm:local}). The attainable precision for a scalar functional is the inverse squared length of its loading after projection off the nuisance span, and is zero when the nuisance can imitate it (Theorem~\ref{thm:info}).
+\item \emph{Route 1.} Under D with one direction, the visits identify $m_0$ if and only if the equilibrium $m(c)$ is constant over the growth-law parameters $c$ still compatible with them (Theorem~\ref{thm:drift}(b)); unless the alteration leaves the equilibrium fixed, this means that what is known about the growth law must fix the last free parameter: a known law and start suffice, as does a law known up to scale and one parameter with three visits and an injective increment ratio; a law linear in time with unknown start, or known only to be increasing, never suffices (Theorem~\ref{thm:drift}). A memory identifies its scalar driver $x_0$ at every value if and only if the pre- and post-alteration loadings and any free intercept are linearly independent; precision follows the angle law, is bounded by the pre-alteration share and vanishes at the horizon; a flat driver with a free intercept fails unless $x_0$ equals the new level; a shared gain cancels (Theorems~\ref{thm:angle}--\ref{thm:stamp}). Every strict recovery from present data reads an invariant; with a known alteration, additive noise and a spectrum Hurwitz apart from a semisimple zero, only conservation laws keep information indefinitely (a clock read with relative error keeps it too); an invariant escapes the horizon but not an unknown gain (Theorems~\ref{thm:invnec}, \ref{thm:invhorizon}, \ref{thm:invescape}).
+\item \emph{Route 2.} Other units identify $m_0$ pointwise if and only if $m_0$ is almost surely a function of $\theta'$ under the cohort law (Lemma~\ref{thm:r2limit}(a)). A change common to all units is a sufficient condition, and the condition under which the cohort-centred estimate is exact; in general that estimate's error is exactly the unit's own departure from the cohort's typical change (Theorem~\ref{thm:centred}). The gain of the best Route 2 estimate over the population average is the variance of $m_0$ explained by $\theta'$ (Lemma~\ref{thm:r2limit}(b)), and in the Gaussian case adding the unit's own information $I$ reduces the Bayes root-mean-square error relative to the cohort prior by the factor $(1+\tau^2I)^{-\frac{1}{2}}$ (Proposition~\ref{thm:claimB}).
+\item \emph{Route 3.} Records and preserved laws identify $m_0$ if and only if the stacked constraints have rank $p$; with rank $k<p$, the set is unbounded in $p-k$ directions (Proposition~\ref{thm:count}).
+\item \emph{Combination.} Constraint sets from all routes intersect, never widen the reported set, and hold jointly with probability at least $1-\sum_k\alpha_k$; for independent data their efficient informations add, or more than add with a shared nuisance (Proposition~\ref{prop:calc}).
+\item \emph{Working together.} One pooled information matrix, built from data blocks only, decides first-order identification for every combination, and local identification at regular points (Lemma~\ref{lem:pooled}); a prior adds precision but never identification. Routes that each fail identify $m_0$ together exactly when no direction is free in all of them, and a shared nuisance can make two uninformative routes jointly exact (Theorem~\ref{thm:complement}). Routes that each identify $m_0$ give a pooled estimate at least as precise as each and an agreement statistic with $\chi^2_{(K-1)q}$ null law, blind only to a common bias; an overidentified model also has a specification test, blind to faults in its span (Theorem~\ref{thm:validate}). Each pair has its own mechanism (Theorem~\ref{thm:pairs}). With Route 1 data alone, recovery rests on a rule fixed in advance whose in-span faults can be neither detected nor removed (Theorem~\ref{thm:r1alone}).
+\end{enumerate}\end{theorem}
+\begin{proof} Each item restates the cited results under their own hypotheses, which the item repeats where they matter.\end{proof}
+
+
+
+\paragraph{Why three routes.} The routes sort data, not models, and the sorting is a convention. We state it precisely so that every result has one place in it.
+
+\begin{remark}[How information is sorted]\label{rem:partition} Separate two things. The \emph{model} is the alteration class $\Gamma$ and the data maps with every known function in them: a norm bound, the drift model D and its growth law, a memory kernel, the loadings of a memory unit, a preserved combination. An \emph{item of data} is a measured value. Sort the items by the unit they come from and by the last time at which the unit's dynamics could act on them.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Route 1}: an item from the target unit that depended on its state at some time $t\ge0$. This includes every read-out taken today of material still inside the unit: the altered system, a memory read-out (a functional of the whole path of the driver, including $u<0$), and a conserved store. The alteration could act on such an item, whether or not it did.
+\item \emph{Route 2}: an item from another unit.
+\item \emph{Route 3}: an item from the target unit that stopped depending on its state before time $0$, such as an old record or a sample closed before the alteration. The alteration cannot reach it by construction.
+\end{itemize}
+The three cases are exclusive and exhaustive by construction, so this is a definition, not a theorem. Preserved laws are part of the model; they sit with Route 3 because they enter as the same linear constraints (Proposition~\ref{thm:count}). A memory read-out is Route 1. One old coordinate used to anchor drift is a Route 3 record, so Theorem~\ref{thm:drift}(c)(iv) is the pair of Routes 1 and 3. Theorem~\ref{thm:stamp} is Route 1 when both units are read from present material and the pair 1 and 3 when the first is a sample closed before the alteration. The norm bound of Proposition~\ref{prop:norm} and the rule of Theorem~\ref{thm:r1alone} belong to the model and so to no route. A part of the model that was itself estimated from data takes the route of the data that estimated it: a prior trained on a cohort, a simulator calibrated on other units, or a preserved law learned by a machine from other units carries Route 2 information, which is why Proposition~\ref{prop:wedin} is the pair of Routes 2 and 3; a simulator calibrated on the unit's own pre-alteration log is Route 3. Such a part adds identification only if its source does (Lemma~\ref{lem:pooled}). We have found no item that the convention cannot place, but that is a statement about the convention, not a proof that information has only three sources.\end{remark}
+
+\section{Scope}\label{sec:scope}
+
+The results are exact for the linear model and local for a smooth nonlinear one, through linearisation at each equilibrium. One nonlinear statement is easy. Let the altered drift $f'$ satisfy $\langle f'(x)-f'(y),x-y\rangle\leq-\tilde\sigma\|x-y\|^2$, let $\ma$ be its zero, and let the class allow any pre-alteration drift $f$ with $\|f'(m)-f(m)\|\leq\rho\|m\|+\beta$ for all $m$, with $\rho<\tilde\sigma$. Since $f(m_0)=0$, $\|f'(m_0)\|\leq\rho\|m_0\|+\beta$, and by monotonicity and Cauchy-Schwarz $\tilde\sigma\|m_0-\ma\|^2\leq\|f'(m_0)\|\,\|m_0-\ma\|$; so $\|m_0-\ma\|\leq\frac{\rho\|\ma\|+\beta}{\tilde\sigma-\rho}$, the analogue of Proposition~\ref{prop:norm}(b). Without a bound on the alteration, nonlinearity appears to widen the gauge rather than narrow it. Take the analogue of A0 in which the alteration keeps the drift at the origin, $f(0)=f'(0)=\gtil$. For $p\ge2$, conjugating the flow $\dot y=-(y-m)$ by a diffeomorphism that fixes $m$ and has a suitable derivative at the origin should give, for every $m\neq0$, a smooth $f$ with $f(0)=\gtil$ whose unique, globally attracting equilibrium is $m$; the half-line excluded by Theorem~\ref{thm:gauge}(b) would then be a property of the linear class. This is a sketch, checked numerically in one case with $p=2$ and $m=-\gtil$, and not a proof. A general nonlinear gauge theorem, and the gauge for restricted nonlinear classes beyond the bound above, are open. The precision results assume Gaussian errors and locally unbiased estimators. Biased estimators can do better in mean-square error, which is exactly what Proposition~\ref{thm:claimB} exploits by adding a prior.
+
+\paragraph{What can be checked on data, and what cannot.} Each route rests on a premise that the data can test only in part. Testable: the rank condition of Theorem~\ref{thm:drift}(d); the residual test of an overidentified model (Theorem~\ref{thm:r1alone}(c)); the agreement statistic $Q$ between routes that each identify the reference (Theorem~\ref{thm:validate}). Not testable from the same data: a fault in the column space of the working model (Corollary~\ref{cor:r1blind}), a bias common to all routes (Theorem~\ref{thm:validate}(c)), and, for Route 2, whether the reference is a function of the altered system under the cohort's law (Lemma~\ref{thm:r2limit}(a)); a cohort that fails this is a prior, however large. Whether a given system satisfies a route's premise is therefore partly empirical and partly an assumption to be argued from outside the data. For human baselines this is the subject of the companion paper.
+
+\section*{Declarations}
+\textbf{Competing interests.} The author declares no conflict of interest and no competing interest in relation to this work.
+
+\textbf{Funding.} This work received no external funding. It was carried out independently by the author.
+
+\textbf{Use of AI.} A large language model (Claude, Anthropic) was used to check derivations, to write the numerical checks and to locate references. The author specified the research question, directed the work and takes responsibility for the content. No AI system is listed as an author.
+
+\textbf{Code availability.} The code for the numerical checks and the figures is available at \url{https://github.com/medtechNelson/RSR}.
+
+\section*{References}
+\small
+
+\noindent Almon, S. (1965). The distributed lag between capital appropriations and expenditures. \emph{Econometrica}, 33(1), 178--196.
+
+\noindent Ando, T. (1979). Concavity of certain maps on positive definite matrices and applications to Hadamard products. \emph{Linear Algebra and its Applications}, 26, 203--241.
+
+\noindent Baghel, M. K., Gillis, N. and Sharma, P. (2021). Characterization of the dissipative mappings and their application to perturbations of dissipative-Hamiltonian systems. \emph{Numerical Linear Algebra with Applications}, 28(6), e2402.
+
+\noindent Bellman, R. and \AA str\"om, K. J. (1970). On structural identifiability. \emph{Mathematical Biosciences}, 7(3--4), 329--339.
+
+\noindent Bierly, K., Garcia, S. R. and Horn, R. A. (2025). The linear targeting problem. \emph{Linear Algebra and its Applications}, 720, 91--108.
+
+\noindent Calafiore, G. and El Ghaoui, L. (2004). Ellipsoidal bounds for uncertain linear equations and dynamical systems. \emph{Automatica}, 40(5), 773--787.
+
+\noindent Casella, G. and Berger, R. L. (2002). \emph{Statistical Inference}, 2nd ed. Duxbury.
+
+\noindent Cochran, W. G. (1954). The combination of estimates from different experiments. \emph{Biometrics}, 10(1), 101--129.
+
+\noindent Dennis, J. E., Jr. and Mor\'e, J. J. (1977). Quasi-Newton methods, motivation and theory. \emph{SIAM Review}, 19(1), 46--89. doi:10.1137/1019005.
+
+\noindent Efron, B. and Morris, C. (1973). Stein's estimation rule and its competitors: an empirical Bayes approach. \emph{Journal of the American Statistical Association}, 68(341), 117--130.
+
+\noindent El Ghaoui, L. and Lebret, H. (1997). Robust solutions to least-squares problems with uncertain data. \emph{SIAM Journal on Matrix Analysis and Applications}, 18(4), 1035--1064.
+
+\noindent Famili, I. and Palsson, B. {\O}. (2003). The convex basis of the left null space of the stoichiometric matrix leads to the definition of metabolically meaningful pools. \emph{Biophysical Journal}, 85(1), 16--26.
+
+\noindent Faure, G. and Mensing, T. M. (2005). \emph{Isotopes: Principles and Applications}, 3rd ed. Wiley.
+
+\noindent Fieller, E. C. (1954). Some problems in interval estimation. \emph{Journal of the Royal Statistical Society, Series B}, 16(2), 175--185.
+
+\noindent Frisch, R. and Waugh, F. V. (1933). Partial time regressions as compared with individual trends. \emph{Econometrica}, 1(4), 387--401.
+
+\noindent Gill, R. D. and Levit, B. Y. (1995). Applications of the van Trees inequality: a Bayesian Cram\'er-Rao bound. \emph{Bernoulli}, 1(1--2), 59--79.
+
+\noindent Gorman, J. D. and Hero, A. O. (1990). Lower bounds for parametric estimation with constraints. \emph{IEEE Transactions on Information Theory}, 36(6), 1285--1301.
+
+\noindent Hansen, L. P. (1982). Large sample properties of generalized method of moments estimators. \emph{Econometrica}, 50(4), 1029--1054.
+
+\noindent Harris, D. C. (2015). \emph{Quantitative Chemical Analysis}, 9th ed. W. H. Freeman.
+
+\noindent Hausman, J. A. (1978). Specification tests in econometrics. \emph{Econometrica}, 46(6), 1251--1271.
+
+\noindent Hinrichsen, D. and Pritchard, A. J. (1986). Stability radii of linear systems. \emph{Systems \& Control Letters}, 7(1), 1--10.
+
+\noindent Hoerl, A. E. and Kennard, R. W. (1970). Ridge regression: biased estimation for nonorthogonal problems. \emph{Technometrics}, 12(1), 55--67.
+
+\noindent Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J. and Wasserman, L. (2018). Distribution-free predictive inference for regression. \emph{Journal of the American Statistical Association}, 113(523), 1094--1111.
+
+\noindent Lovell, M. C. (1963). Seasonal adjustment of economic time series and multiple regression analysis. \emph{Journal of the American Statistical Association}, 58(304), 993--1010.
+
+\noindent Mackey, D. S., Mackey, N. and Tisseur, F. (2008). Structured mapping problems for matrices associated with scalar products. Part I: Lie and Jordan algebras. \emph{SIAM Journal on Matrix Analysis and Applications}, 29(4), 1389--1410. doi:10.1137/060657856.
+
+\noindent Manski, C. F. (2003). \emph{Partial Identification of Probability Distributions}. Springer.
+
+\noindent Milanese, M. and Vicino, A. (1991). Optimal estimation theory for dynamic systems with set membership uncertainty: an overview. \emph{Automatica}, 27(6), 997--1009.
+
+\noindent Nicolaysen, L. O. (1961). Graphic interpretation of discordant age measurements on metamorphic rocks. \emph{Annals of the New York Academy of Sciences}, 91, 198--206.
+
+\noindent Oettli, W. and Prager, W. (1964). Compatibility of approximate solution of linear equations with given error bounds for coefficients and right-hand sides. \emph{Numerische Mathematik}, 6, 405--409.
+
+\noindent Peeters, B. and De Roeck, G. (2001). One-year monitoring of the Z24-Bridge: environmental effects versus damage events. \emph{Earthquake Engineering and Structural Dynamics}, 30(2), 149--171.
+
+\noindent Peters, J., B\"uhlmann, P. and Meinshausen, N. (2016). Causal inference by using invariant prediction: identification and confidence intervals. \emph{Journal of the Royal Statistical Society: Series B}, 78(5), 947--1012.
+
+\noindent Raue, A., Kreutz, C., Maiwald, T., Bachmann, J., Schilling, M., Klingm\"uller, U. and Timmer, J. (2009). Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics}, 25(15), 1923--1929.
+
+\noindent Rigal, J. L. and Gaches, J. (1967). On the compatibility of a given solution with the data of a linear system. \emph{Journal of the ACM}, 14(3), 543--548.
+
+\noindent Robbins, H. (1956). An empirical Bayes approach to statistics. In \emph{Proceedings of the Third Berkeley Symposium on Mathematical Statistics and Probability}, Vol.~1, 157--163. University of California Press.
+
+\noindent Rothenberg, T. J. (1971). Identification in parametric models. \emph{Econometrica}, 39(3), 577--591.
+
+\noindent Schweppe, F. C. (1968). Recursive state estimation: unknown but bounded errors and system inputs. \emph{IEEE Transactions on Automatic Control}, 13(1), 22--28.
+
+\noindent Severson, K. A., Attia, P. M., Jin, N., Perkins, N., Jiang, B., Yang, Z., Chen, M. H., Aykol, M., Herring, P. K., Fraggedakis, D., Bazant, M. Z., Harris, S. J., Chueh, W. C. and Braatz, R. D. (2019). Data-driven prediction of battery cycle life before capacity degradation. \emph{Nature Energy}, 4(5), 383--391.
+
+\noindent Stoica, P. and Marzetta, T. L. (2001). Parameter estimation problems with singular information matrices. \emph{IEEE Transactions on Signal Processing}, 49(1), 87--90.
+
+\noindent Stoica, P. and Ng, B. C. (1998). On the Cram\'er-Rao bound under parametric constraints. \emph{IEEE Signal Processing Letters}, 5(7), 177--179.
+
+\noindent Tamer, E. (2010). Partial identification in econometrics. \emph{Annual Review of Economics}, 2, 167--195.
+
+\noindent Triggs, B., McLauchlan, P. F., Hartley, R. I. and Fitzgibbon, A. W. (2000). Bundle adjustment: a modern synthesis. In \emph{Vision Algorithms: Theory and Practice}, Lecture Notes in Computer Science 1883, 298--372. Springer.
+
+\noindent Van Trees, H. L. (1968). \emph{Detection, Estimation, and Modulation Theory, Part I}. Wiley.
+
+\noindent Vovk, V., Gammerman, A. and Shafer, G. (2005). \emph{Algorithmic Learning in a Random World}. Springer.
+
+\noindent Walter, E. and Pronzato, L. (1997). \emph{Identification of Parametric Models from Experimental Data}. Springer.
+
+\noindent Wedin, P.-\AA. (1972). Perturbation bounds in connection with singular value decomposition. \emph{BIT Numerical Mathematics}, 12, 99--111.
+
+\noindent Zhang, F. (ed.) (2005). \emph{The Schur Complement and Its Applications}. Springer.
+
+\clearpage
+\section*{Supplementary material}\phantomsection\label{sec:supp}\addcontentsline{toc}{section}{Supplementary material}
+\sloppy
+\noindent The long proofs and the numerical checks. Numbers of results, equations, tables and sections refer to the main text above.
+
+
+\subsection*{S1. Proofs}\phantomsection\label{sec:S1}
+\paragraph{Proof of Proposition~\ref{prop:master}.}\phantomsection\label{pf:prop:master} (a) $A'm_0+\gtil = (A+\Delta)m_0 + g + b = \Delta m_0 + b$ because $Am_0+g=0$; subtract $A'\ma+\gtil=0$. (b) $\hat A m_0 + \hat g = (\hat A - A)m_0 + (\hat g - g)$ and $\hat A\hat m + \hat g = 0$; subtract and use $\|\hat A x\|\geq\smin(\hat A)\|x\|$.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:gauge}.}\phantomsection\label{pf:thm:gauge} (a) For $m\neq 0$ take $A = A'$, which is Hurwitz, and $g = -A'm\neq 0$. Then $M(A,g)=m$ and $(A'-A,\gtil-g) = (0,\gtil+A'm)\in\Gamma$. The value $m=0$ would need $g=0$, which A1 excludes.
+
+(b) Here $g=\gtil$ and $A$ ranges over Hurwitz matrices with $Am=-\gtil$. Suppose first $m=c\gtil$. Then $c\neq 0$, since $Am=-\gtil\neq 0$ forces $m\neq 0$, and $A\gtil = -\frac{\gtil}{c}$, so $-\frac{1}{c}$ is an eigenvalue of $A$. A Hurwitz $A$ needs $-\frac{1}{c}<0$, that is $c>0$. Conversely, for $c>0$ the matrix $A=-\frac{1}{c}I$ is Hurwitz and maps $m$ to $-\gtil$. This settles $p=1$ and the ray for $p\geq 2$.
+
+Now let $p\geq 2$ and $m$, $\gtil$ be linearly independent. Complete them to a basis $(m,\gtil,w_3,\dots,w_p)$ of $\R^p$ and define $A$ by $Am=-\gtil$, $A\gtil = \alpha m + \beta\gtil$ and $Aw_i = -w_i$, with $\alpha>0$ and $\beta<0$. In this basis $A$ is block diagonal with blocks $\left(\begin{smallmatrix}0&\alpha\\-1&\beta\end{smallmatrix}\right)$ and $-I_{p-2}$. The first block has trace $\beta<0$ and determinant $\alpha>0$, so both its eigenvalues have negative real part, and $A$ is Hurwitz with $M(A,\gtil) = m$. The class allows $\Delta = A'-A$. Unboundedness of every estimator's worst-case error follows because the identified set is unbounded.\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:norm}.}\phantomsection\label{pf:prop:norm} (a) is Proposition~\ref{prop:master}(a). (b) For $m\in S$, $\sigma\|m-\ma\|\leq\|A'(m-\ma)\| = \|A'm+\gtil\|\leq\rho\|m\|+\beta\leq\rho\|\ma\|+\rho\|m-\ma\|+\beta$; rearrange. (c) Let $v$ be a unit right singular vector for $\sigma$, signed so that $v^\top\ma\ge0$, and $m_t = \ma+tv$. Then $\|A'm_t+\gtil\| = t\sigma$ and $\|m_t\|\geq t$, so $\|A'm_t+\gtil\|\leq\rho\|m_t\|$ for all $t\ge0$ once $\rho\geq\sigma$. (d) The reference is nonzero because $g\ne0$, so $I_{\Gamma_\rho}\subseteq S\setminus\{0\}$ by (a). Conversely let $m\in S$, $m\ne0$, and $r=A'm+\gtil$, so $\|r\|\leq\rho\|m\|+\beta$. Split $r=r_1+r_2$ with $r_1=wr$, $r_2=(1-w)r$ and $w=\frac{\rho\|m\|}{\rho\|m\|+\beta}$. Put $\Delta=\frac{r_1m^\top}{\|m\|^2}$ and $b=r_2$. Then $\|\Delta\|=\frac{\|r_1\|}{\|m\|}\leq\rho$, $\|b\|\leq\beta$, and $(A'-\Delta)m+\gtil-b=r-r_1-r_2=0$. For $A=A'-\Delta$, the eigenvalues of $A'-t\Delta$, $t\in[0,1]$, move continuously and none can reach the imaginary axis, since $\|t\Delta\|<r_{\mathbb C}(A')$ means $A'-t\Delta-i\omega I$ is invertible for every real $\omega$ (Hinrichsen and Pritchard, 1986). So $A$ is Hurwitz, $g=\gtil-b=-Am\ne0$, and $M(A,g)=m$.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:local}.}\phantomsection\label{pf:thm:local} In constant-rank coordinates $Z$ is a coordinate slice, so it is connected and its tangent space at $\varphi$ is $\ker D\mu(\varphi)$. A continuously differentiable function is constant on a connected manifold if and only if its derivative vanishes on every tangent space. Necessity at $\varphi^*$: if some $v\in\ker D\mu(\varphi^*)$ had $D\bar M(\varphi^*)v\neq0$, then $\bar M$ would change along a curve in $Z$ with initial velocity $v$. The row-space statement is the dual of the kernel inclusion.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:info}.}\phantomsection\label{pf:thm:info} The Fisher information is $\tilde J^\top\tilde J$. The bound for $\psi$ is the inverse of the Schur complement $\tilde J_\psi^\top\tilde J_\psi - \tilde J_\psi^\top\tilde J_\nu(\tilde J_\nu^\top\tilde J_\nu)^{+}\tilde J_\nu^\top\tilde J_\psi = \tilde J_\psi^\top(I-P_{\tilde J_\nu})\tilde J_\psi$, which is the Frisch-Waugh-Lovell form (Frisch and Waugh, 1933; Lovell, 1963). The two-column case is the identity $\|x\|^2-\frac{(x^\top u)^2}{\|u\|^2} = \|x\|^2\sin^2\angle(x,u)$. When the Schur complement is zero, $\tilde J_\psi$ lies in the column space of $\tilde J_\nu$; then no $w$ satisfies $\tilde J^\top w=e_\psi$, so the gradient $e_\psi$ of $\psi$ is outside the range of the information matrix and no locally unbiased estimator with finite variance exists (Stoica and Marzetta, 2001).\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:drift}.}\phantomsection\label{pf:thm:drift} (a) Each increment equals $\sum_j(\Phi_{\mathrm{inc}})_{kj}[G_j,h_j]$, so a preserved $\ell$ annihilates it. Conversely, with $x_j=\ell^\top[G_j,h_j]$ the condition is $X\Phi_{\mathrm{inc}}^\top=0$ for $X=[x_1,\dots,x_r]$, and $\Phi_{\mathrm{inc}}^\top$ has full row rank, so $X=0$. Then $\ell^\top(A'(s)m_0+\gtil(s)) = \ell^\top(Am_0+g)+\sum_j\phi_j(s)\ell^\top(G_jm_0+h_j)=0$. (b) Write $\phi_k=\phi(s_k)$. The data are $A'(s_k)=A+\phi_kG_1$ and $\gtil(s_k)=g+\phi_kh_1$. They determine $A'(s_1)$, $\gtil(s_1)$ and the increments $(\phi_k-\phi_1)[G_1,h_1]$; since $[G_1,h_1]\ne0$ every increment is a known multiple $\varrho_k$ of the first, $[G,h]=(\phi_2-\phi_1)[G_1,h_1]$. Conversely, any $(A,g,G_1,h_1,\phi)$ with $A+\phi_1G_1=A'(s_1)$, $g+\phi_1h_1=\gtil(s_1)$, $(\phi_2-\phi_1)[G_1,h_1]=[G,h]$ and the same ratios reproduces every visit, and for it $(A,g)=(A'(s_1)-cG,\ \gtil(s_1)-ch)$ with $c=\frac{\phi_1}{\phi_2-\phi_1}$. An admissible $\theta$ needs $A$ Hurwitz and $g\ne0$, so the fibre is indexed by $\mathcal C$ and the identified set is its image under $m(\cdot)$. (c)(i) is substitution. (ii) $\varrho_3(\zeta)$ is observed; injectivity fixes $\zeta$, hence $\phi$ up to the scale that $c$ does not depend on. (iii) For $\phi(s)=\gamma s$ with $s_k=t_k+d$, $\varrho_k=\frac{t_k-t_1}{t_2-t_1}$ for every $d$, while $c=\frac{t_1+d}{t_2-t_1}$ moves with $d$. For a law known only to be increasing, put $\phi(s_1)=a$ and $\phi(s_k)=a+\varrho_k$ (with $\varrho_2=1$): every $a>0$ gives an increasing law with the observed ratios, and $c=a$. (iv) Cramer's rule writes $m(c) = -\frac{\operatorname{adj}(A'(s_1)-cG)(\gtil(s_1)-ch)}{\det(A'(s_1)-cG)}$; the adjugate has entries of degree at most $p-1$ in $c$ and the forcing is affine, so $e_i^\top m(c) = v$ clears to degree at most $p$. (d) Under D the increments are $\Phi_{\mathrm{inc}}$ times fixed directions. (e) The intercept weights reproduce any straight line, so deviations enter with total weight at most $\|w\|_1$.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:angle}.}\phantomsection\label{pf:thm:angle} Write $\alpha=\kappa x_0$, $\beta=\kappa$, so $y = \alpha a+\beta a'+\varepsilon$ is linear in $(\alpha,\beta)$, identified exactly when $X=[a\ a']$ has rank 2, and then $x_0=\frac{\alpha}{\beta}$. If $a=ca'$, only $\alpha c+\beta$ enters; if $a'=0$, only $\alpha$. For (c), the information for $(\alpha,\beta)$ is $\frac{X^\top X}{s^2}$, whose inverse is $s^2(\|a\|^2\|a'\|^2\sin^2\vartheta)^{-1}\left(\begin{smallmatrix}\|a'\|^2&-a^\top a'\\-a^\top a'&\|a\|^2\end{smallmatrix}\right)$. With gradient $(\frac{1}{\beta},-\frac{\alpha}{\beta^2})$ of $\frac{\alpha}{\beta}$, the bound is $s^2(\|a\|^2\|a'\|^2\sin^2\vartheta)^{-1}(\frac{\|a'\|^2}{\beta^2}+\frac{2\alpha a^\top a'}{\beta^3}+\frac{\alpha^2\|a\|^2}{\beta^4})$; dividing by $x_0^2=\frac{\alpha^2}{\beta^2}$, which needs $x_0\ne0$, gives the display.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:kernel}.}\phantomsection\label{pf:thm:kernel} (a) Split the integral at $u=t$: the part $u>t$ sees $x_0$ and has weight $\bar K(t)$. In the parameters $(c,\kappa x_0,\kappa)$ the model is linear with columns $\mathbf 1$, $\bar K$, $P$, and $x_0$ is a ratio of two coefficients, so it is identified at every value exactly when the three columns are independent. If $\lambda_1\mathbf 1+\lambda_2\bar K+\lambda_3P=0$ with $\lambda\ne0$, then $(\lambda_2,\lambda_3)\neq0$ because $\mathbf 1\neq 0$; the data are unchanged along $(c,\kappa x_0,\kappa)+t\lambda$, and $x_0(t) = \frac{\kappa x_0+t\lambda_2}{\kappa+t\lambda_3}$ is constant only if $(\kappa x_0,\kappa)$ is parallel to $(\lambda_2,\lambda_3)$, which fixes $x_0=\frac{\lambda_2}{\lambda_3}$. (b) $P(t) = x_1\int_0^t k = x_1(1-\bar K(t))$, so $x_1\mathbf 1-x_1\bar K-P=0$, and by (a) the only value at which $x_0$ is identified is $\frac{\lambda_2}{\lambda_3} = x_1$. (c) In the parameters $(c,x_0,\kappa)$ the derivative of the mean in $x_0$ is $\kappa\bar K$, and by Theorem~\ref{thm:info} the efficient information is at most its squared length over $s^2$. $\bar K$ is non-increasing, so $\|\bar K\|^2\leq n\bar K(t_{\min})^2$. (d) is immediate. For the kernels: an element of age $v$, uniform on $[0,L]$, that accumulates has seen the driver at lag $u$ for every $u<v$, so $k(u)\propto P(v>u)=1-\frac{u}{L}$; a snapshot element saw only lag $v$, so $k$ is the density of $v$. The shares are direct integrals.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:invsuff}.}\phantomsection\label{pf:thm:invsuff} (a) $\chi_t^{-1}(r)=R(z_0)=\varpi(m_0,\eta)$, and $\varpi(\cdot,\eta)$ is invertible on its image. (b) The observation determines $\varpi(m_0,\eta)$ and nothing else about $(m_0,\eta)$, whatever $\gamma$, so the fibre of the data is $\{(m,\eta'):\varpi(m,\eta')=\varpi(m_0,\eta)\}$. (c) The estimate $e^{-\Lambda t}(r-c_t)$ of $R(z_0)$ is an affine image of the observation with covariance $e^{-\Lambda t}\Sigma e^{-\Lambda^\top t}$, whose inverse $e^{\Lambda^\top t}\Sigma^{-1}e^{\Lambda t}$ is the information for $R(z_0)$; the chain rule through $\varpi$ gives the display.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:invnec}.}\phantomsection\label{pf:thm:invnec} Define $\mathcal T(D)=M(z_0)$ for any $(z_0,\gamma)$ with $H(z_0,\gamma)=D$; identification says the value does not depend on the pair chosen. Then $R(\Phi^\gamma_tz_0)=\mathcal T(h(\Phi^\gamma_tz_0))=M(z_0)$ for every $\gamma$, which is the defining property of an invariant at time $t$ (Definition~\ref{def:invariant}) with $\chi_t=\mathrm{id}$ and loading $M$. The last sentence restates identification.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:invlinear}.}\phantomsection\label{pf:thm:invlinear} If the identities hold, $\frac{d}{dt}Lz=\Lambda(Lz)+j$, a linear equation for $Lz$ alone with the stated solution. Conversely, write $\chi_t(r)=\Psi_tr+c_t$. Since $Lz(t)=Le^{B_\gamma t}z_0+L\int_0^te^{B_\gamma s}ds\,f_\gamma$, the invariant property says that two affine functions of $z_0$ agree on $Z_0$, hence everywhere, so $Le^{B_\gamma t}=\Psi_tL$ and $L\int_0^te^{B_\gamma s}ds\,f_\gamma=c_t$. Full row rank gives $\Psi_t=Le^{B_\gamma t}L^+$, differentiable in $t$. Differentiating at $t=0$ gives $LB_\gamma=\Psi'_0L$ and $Lf_\gamma=c'_0$, and both are fixed by the known $\chi_t$, so they do not depend on $\gamma$.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:invhorizon}.}\phantomsection\label{pf:thm:invhorizon} (a) $\|e^{Bt}\|\leq Ce^{(-\alpha+\delta)t}$ and submultiplicativity. (b) Write $B=S\,\operatorname{diag}(0_k,J_-)\,S^{-1}$ in a Jordan basis, with $J_-$ Hurwitz. Then $e^{Bt}\to S\,\operatorname{diag}(I_k,0)S^{-1}$, which equals $S_0L_0$ with $S_0$ the first $k$ columns of $S$ and $L_0$ the first $k$ rows of $S^{-1}$. Then $L_0B=0$, and as $0$ is semisimple the rows of $L_0$ span the left null space. With $H$ injective, $I_\infty=0$ iff $\Pi G=0$ iff $L_0G=0$. Unknown nuisance can only lower efficient information.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:invescape}.}\phantomsection\label{pf:thm:invescape} (a) Intersect the identified set with the fibre of Theorem~\ref{thm:invsuff}(a) for each admissible $\eta$; with $\eta$ unknown, take the union. (b) Theorem~\ref{thm:invsuff}(c) with $\Lambda=0$; and $e^{\lambda t}r(t)(1+e)=r_0(1+e)$. (c) The argument of Theorem~\ref{thm:kernel}(a) with columns $\mathbf 1$, $a$, $a'$.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:elements}.}\phantomsection\label{pf:thm:elements} An element sees $x_1$ for $\min(u_e,T)$ and $x_0$ for $(u_e-T)_+$; substitute $u_e=\frac{C_e}{\omega}$. (a) The model is linear in $(c,\beta_1,\beta_0)$ with the three columns. Rows $(1,C_1,0)$, $(1,C_2,0)$ with $C_1<C_2\leq C_T$ and $(1,C_T,C_3-C_T)$ with $C_3>C_T$ are independent; the mirror case is the same. (b) If $x_0\neq x_1$ the noise-free points lie on a continuous broken line with one kink at $C_T$ and different slopes, and the two points on each side fix each line. A different one-kink fit would have to place on one of its pieces three points that are not collinear, two from one true segment and one from the other, because a point beyond the kink lies off the extension of the other segment when the slopes differ; or it keeps the same two lines and hence the same kink at their intersection. If $x_0=x_1$ all points lie on one line and $\beta_0=\beta_1$. (c) Averaging with known weights gives $c+\kappa x_0\bar K(t)+\kappa P(t)$ with $P=x_1(1-\bar K)$ for the flat path, which is Theorem~\ref{thm:kernel}(b).\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:isochron}.}\phantomsection\label{pf:prop:isochron} $P_e+D_e$ and $S_e$ are conserved in each closed element (Corollary~\ref{cor:conserve}) and $P_e(t)=e^{-\lambda t}P_e(0)$ is a clock, so $D_e(t)=D_e(0)+P_e(t)(e^{\lambda t}-1)$. Dividing by $S_e$ gives a line in $\frac{P_e}{S_e}$ with intercept $r_0$ and slope $e^{\lambda t}-1$, fixed by two distinct abscissae.\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:contexts}.}\phantomsection\label{pf:prop:contexts} $U=V+\spn\{M_1\}$, so $V^\perp\supseteq U^\perp$ with equality iff $M_1\in V$. For a preserved $\ell$, $\ell^\top(A'_km_0+\gtil_k)=\ell^\top(\Delta_km_0+b_k)=0$ by Proposition~\ref{prop:master}(a); for an invariant one the left side equals $\ell^\top(\Delta_1m_0+b_1)$ for every $k$.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:centred}.}\phantomsection\label{pf:thm:centred} $A_cm_0+\gtil-\bar b = (A+\Delta-D)m_0+g+b-\bar b = (\Delta-D)m_0+(b-\bar b)$ since $Am_0+g=0$; subtract $A_cm_c+\gtil-\bar b=0$. The bounds follow as in Proposition~\ref{prop:norm}(b), and (b) is the case of zero right-hand side.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:shrink}.}\phantomsection\label{pf:thm:shrink} (a) $u = A'\delta$, so $(A'^\top A'+\lambda I)\delta = A'^\top u+\lambda\delta$; subtract the defining equation of $m_\lambda$ and bound each term in the singular basis of $A'$. (b) $\lambda(A'^\top A'+\lambda I)^{-1}\to I$ and $(A'^\top A'+\lambda I)^{-1}A'^\top\to0$; $\bar s=\bar m_0-\bar m_{\mathrm a}$.\hfill$\square$
+
+\paragraph{Proof of Lemma~\ref{thm:r2limit}.}\phantomsection\label{pf:thm:r2limit} (a) If $m_0=f(\theta')$ a.s., $f$ identifies it. If the conditional law is not degenerate on a set of positive probability, two values of $m_0$ are compatible with the same $\theta'$ and the same $\mathcal L$. (b) The conditional mean is the $L^2$ projection onto functions of $\theta'$, and the law of total variance (Casella and Berger, 2002) gives $\operatorname{Cov}(m_0) = E\operatorname{Cov}(m_0\mid\theta')+\operatorname{Cov}(E[m_0\mid\theta'])$; take traces.\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{thm:claimB}.}\phantomsection\label{pf:thm:claimB} (a) is the van Trees inequality (Van Trees, 1968; Gill and Levit, 1995). (b) The posterior variance is $(\frac{1}{\tau^2}+I)^{-1}$, and $J(\pi)=\frac{1}{\tau^2}$, so equality holds; divide by $\tau^2$.\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:conformal}.}\phantomsection\label{pf:prop:conformal} Conditional on the fitting part, the target's score $\varsigma^*$ and the calibration scores are exchangeable, so $\Pr(\varsigma^*\leq\hat q)\ge1-\alpha$ by split conformal prediction (Vovk et al., 2005; Lei et al., 2018). The guarantee concerns $\varsigma^*$ as a random variable and does not require it to be observed. On the event $\varsigma^*\leq\hat q$, $\|\Delta-\hat D\|\leq\varepsilon$ and $\|b-\hat b\|\leq\beta_c$, and the identity of Theorem~\ref{thm:centred}(a) gives $\|A_cm_0+\gtil-\hat b\|\leq\varepsilon\|m_0\|+\beta_c$, that is $m_0\in S_c$.\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{thm:count}.}\phantomsection\label{pf:thm:count} (a) is linear algebra, and the preserved rows hold by Proposition~\ref{prop:master}(a). (b) For two members, $2\epsilon\geq\|C(m-m')\|\geq\smin(C)\|m-m'\|$. (c) Adding a null vector of $C$ leaves $Cm$ unchanged.\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:calc}.}\phantomsection\label{pf:prop:calc} (a) Intersection. (b) Union bound on the miss events. (c) Contrapositive of (b)'s event. (d) The projection onto a closed convex set is firmly non-expansive, and $\Pi_{\mathcal C}m_0=m_0$. (e) Fisher information of independent data is additive. With no shared nuisance the Schur complements add. With a shared nuisance, the Schur complement equals $\min_w(1,-w)^\top I(1,-w)$, a minimum of linear functions of $I$, and is therefore superadditive; this is the concavity of the Schur complement (Ando, 1979; Zhang, 2005).\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:wedin}.}\phantomsection\label{pf:prop:wedin} (a) Every column of $\Delta$ is a combination of columns of $M$, which $L^\top$ annihilates; then Proposition~\ref{prop:master}(a) with $b=0$. (b) The left singular subspace of $M$ for its zero singular values is the column space of $L$, and the corresponding singular values of $\hat M$ are its $k$ smallest. Apply Wedin's (1972) $\sin\Theta$ theorem to the $p-k$ retained singular triplets of $\hat M$, with left and right singular vectors $\hat L_1$ and $\hat R_1$; the column space of $\hat L_1$ is the orthogonal complement of that of $\hat L$, so the angle between $\hat L_1$ and the column space of $M$ equals the angle $\Theta$ between $\hat L$ and $L$. The theorem bounds $\sin\Theta$ by $\frac{\max(\|E^\top\hat L_1\|,\|E\hat R_1\|)}{\delta}$, with $\delta$ the gap between the retained singular values of $\hat M$ and the discarded singular values of $M$, here $\hat\sigma_{p-k}-0$; both norms are at most $\|E\|$. (c) By (a) and A0, $A'm_0+\gtil=\Delta m_0$ and $\Delta=(I-LL^\top)\Delta$. So $\hat L^\top\Delta m_0=\bigl((I-LL^\top)\hat L\bigr)^\top\Delta m_0$, and $\|(I-LL^\top)\hat L\|=\sin\Theta$.\hfill$\square$
+
+\paragraph{Proof of Lemma~\ref{lem:pooled}.}\phantomsection\label{pf:lem:pooled} Write $\tilde J=\Sigma^{-\frac{1}{2}}J$ and $P_\nu$ for the orthogonal projector onto the column space of $\tilde J_\nu$, which is $\tilde J_\nu(\tilde J_\nu^\top\tilde J_\nu)^{+}\tilde J_\nu^\top$. Then $I^{\mathrm{eff}}=\tilde J_\psi^\top(\mathrm{Id}-P_\nu)\tilde J_\psi$. (a) $(u,w)^\top I(u,w)=\|\tilde J_\psi u+\tilde J_\nu w\|^2$, and its minimum over $w$ is the squared distance from $\tilde J_\psi u$ to the column space of $\tilde J_\nu$, which is $\|(\mathrm{Id}-P_\nu)\tilde J_\psi u\|^2=u^\top I^{\mathrm{eff}}u$. (b) $u^\top I^{\mathrm{eff}}u=0$ if and only if $\tilde J_\psi u$ lies in the column space of $\tilde J_\nu$, that is, if and only if $\tilde J_\psi u+\tilde J_\nu w=0$ for some $w$. Since $\Sigma^{-\frac{1}{2}}$ is invertible, this says $(u,w)\in\ker J$. So a nonzero $u$ with $u^\top I^{\mathrm{eff}}u=0$ exists exactly when $\ker J$ contains a vector with nonzero $\psi$ part. (c) $J$ is the stack of the $J_k$, and a vector is annihilated by a stack exactly when every block annihilates it. (d) If $J_\nu$ has constant rank, $P_\nu$ is continuous near $\varphi^*$ (the pseudo-inverse is continuous on matrices of fixed rank), so $I^{\mathrm{eff}}$ is continuous and $I^{\mathrm{eff}}(\varphi^*)\succ0$ persists on a neighbourhood. There, by (b), no vector of $\ker J$ has a nonzero $\psi$ part, which is the kernel condition of Theorem~\ref{thm:local} for the target $\psi$ at every point of the level set near $\varphi^*$; constant rank of $J$ then gives local identification. Conversely, if $I^{\mathrm{eff}}(\varphi^*)$ is singular, (b) gives $(u,w)\in\ker J(\varphi^*)$ with $u\ne0$, the condition of Theorem~\ref{thm:local} fails at $\varphi^*$, and $\psi$ is not locally identified.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:complement}.}\phantomsection\label{pf:thm:complement} (a) is Lemma~\ref{lem:pooled}(b) and (c). (b) By Lemma~\ref{lem:pooled}(a), $u^\top I_S^{\mathrm{eff}}u=\min_w\sum_k(u,w)^\top I_k(u,w)\geq\sum_k\min_w(u,w)^\top I_k(u,w)=\sum_ku^\top I_k^{\mathrm{eff}}u$, because the minimum of a sum is at least the sum of the minima. If $w$ splits into blocks $w_k$ with $I_k$ depending on $w_k$ alone, the sum separates and the two sides are equal. For the consequence, every $I_j^{\mathrm{eff}}$ is positive semidefinite, so $I_S^{\mathrm{eff}}\succeq I_k^{\mathrm{eff}}\succ0$, and matrix inversion reverses the Loewner order on positive definite matrices. (c) With equality in (b), $u^\top I_S^{\mathrm{eff}}u=\sum_ku^\top I_k^{\mathrm{eff}}u$, a sum of nonnegative terms, which vanishes exactly when $u\in\ker I_k^{\mathrm{eff}}$ for every $k$. Each kernel has dimension $q-\rank I_k^{\mathrm{eff}}$, and subspaces of $\R^q$ whose codimensions sum to less than $q$ meet in a nonzero vector. For the last claim take $q=2$ and two routes, one informative only about $\psi_1$ and the other only about $\psi_2$. (d) In the order $(\psi,c)$, $I_1=s_1^{-2}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, whose Schur complement is $s_1^{-2}-\frac{s_1^{-4}}{s_1^{-2}}=0$. $I_2$ has a zero $\psi$ row, so $I_2^{\mathrm{eff}}=0$. The pooled matrix has $c$ entry $s_1^{-2}+s_2^{-2}$ and Schur complement $s_1^{-2}-\frac{s_1^{-4}}{s_1^{-2}+s_2^{-2}}=\frac{1}{s_1^2+s_2^2}$. The estimator $y_1-y_2=\psi+e_1-e_2$ is unbiased with that variance.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:validate}.}\phantomsection\label{pf:thm:validate} Whiten: $\tilde z=V^{-\frac{1}{2}}z=X\psi+\varepsilon$ with $X=V^{-\frac{1}{2}}H$ of full column rank $q$ and $\varepsilon\sim N(0,I_{Kq})$. (a) $\hat\psi$ is least squares on the whitened model, unbiased with covariance $(X^\top X)^{-1}=(H^\top V^{-1}H)^{-1}$. With block diagonal $V$, $H^\top V^{-1}H=\sum_kV_k^{-1}$ and $H^\top V^{-1}z=\sum_kV_k^{-1}\hat\psi_k$, and $\sum_jV_j^{-1}\succeq V_k^{-1}$ gives the order. (b) $Q=\|(I-P_X)\tilde z\|^2=\|(I-P_X)\varepsilon\|^2$, because $(I-P_X)X=0$. $I-P_X$ is an orthogonal projector of rank $Kq-q$, so $Q\sim\chi^2_{(K-1)q}$. The vectors $P_X\varepsilon$ and $(I-P_X)\varepsilon$ are jointly Gaussian and uncorrelated, hence independent, and $\hat\psi$ is a function of the first. The block diagonal form is the expansion of the quadratic form. For $K=2$ write $d=\hat\psi_2-\hat\psi_1$. Then $\hat\psi-\hat\psi_1=(V_1^{-1}+V_2^{-1})^{-1}V_2^{-1}d=V_1(V_1+V_2)^{-1}d$ and $\hat\psi-\hat\psi_2=-V_2(V_1+V_2)^{-1}d$, so
+\begin{align*}Q&=d^\top(V_1+V_2)^{-1}\bigl(V_1V_1^{-1}V_1+V_2V_2^{-1}V_2\bigr)(V_1+V_2)^{-1}d\\&=d^\top(V_1+V_2)^{-1}d.\end{align*}
+(c) Now $\tilde z=X\psi+V^{-\frac{1}{2}}\beta+\varepsilon$ and $Q=\|(I-P_X)(V^{-\frac{1}{2}}\beta+\varepsilon)\|^2$, which is noncentral $\chi^2$ with $\lambda=\|(I-P_X)V^{-\frac{1}{2}}\beta\|^2=\min_c\|V^{-\frac{1}{2}}\beta-Xc\|^2$. This is zero exactly when $V^{-\frac{1}{2}}\beta=Xc$ for some $c$, that is $\beta=Hc$, all $\beta_k$ equal to $c$. Then $E\hat\psi=\psi+(H^\top V^{-1}H)^{-1}H^\top V^{-1}Hc=\psi+c$. The block diagonal form of $\lambda$ follows from (a) applied to $\beta$ in place of $z$. (d) $Q$ compares at least two estimates of $\psi$, each of which needs a group of routes that identifies $\psi$. The residual statement is Theorem~\ref{thm:r1alone}(c) with no fault, and its blindness is the last sentence of that result.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:pairs}.}\phantomsection\label{pf:thm:pairs} (a) The joint information in the order $(\psi,c)$ is \[\begin{pmatrix}X_1^\top A_1X_1 & X_1^\top A_1Z_1\\ Z_1^\top A_1X_1 & Z_1^\top A_1Z_1+Z_2^\top A_2Z_2\end{pmatrix},\] and the formula is its Schur complement. The stacked Jacobian is $\begin{pmatrix}X_1&Z_1\\0&Z_2\end{pmatrix}$, whose kernel is $\{(u,w):X_1u+Z_1w=0,\ Z_2w=0\}$. By Lemma~\ref{lem:pooled}(b) the pair identifies $\psi$ exactly when this set contains no vector with $u\ne0$, that is, when $X_1u=-Z_1w$ has no solution with $u\ne0$ and $w\in\ker Z_2$. If $Z_2$ has full column rank then $w=0$ and the condition is $\ker X_1=\{0\}$. For the limit write $M=Z_1^\top A_1Z_1\succeq0$ and $T=Z_2^\top A_2Z_2$: then $\|(M+T)^{-1}\|\leq\frac{1}{\lambda_{\min}(T)}\to0$. (b) Every $\psi$ that obeys the records is $\psi_0+Nz$ for a fixed solution $\psi_0$ and a free $z\in\R^{q-r}$. Information transforms by the Jacobian of the reparametrisation, so the information for $z$ is $N^\top I_1^{\mathrm{eff}}N$. It is positive definite exactly when $Nz\notin\ker I_1^{\mathrm{eff}}$ for every $z\ne0$, and since the range of $N$ is $\ker C$ this is the stated condition. The Cram\'er-Rao bound for $z$ is $(N^\top I_1^{\mathrm{eff}}N)^{-1}$, and $\psi$ is the linear image $\psi_0+Nz$. (c) The formula is Gaussian conditioning on the linear function $v=Cm_0$, whose covariance $C\Omega C^\top$ is invertible because $\rank C=r$ and $\Omega\succ0$. Multiplying the estimate by $C$ gives $C\hat m=v=Cm_0$, so $C(m_0-\hat m)=0$. Writing the error covariance as $\Omega^{\frac{1}{2}}(I-\Pi)\Omega^{\frac{1}{2}}$, with $\Pi$ the orthogonal projector onto the column space of $\Omega^{\frac{1}{2}}C^\top$, which has rank $r$, gives rank $p-r$ and the trace bound. The best linear predictor depends only on first and second moments, which are the same.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:r1alone}.}\phantomsection\label{pf:thm:r1alone} (a) With no other items, the data are Route 1 items and Theorem~\ref{thm:local} applies to them alone; the cited theorems verify its condition under their premises. (b) Theorem~\ref{thm:validate}(c) and (d) with the groups in place of routes; the specification test of Theorem~\ref{thm:validate}(d) needs no split but is blind to faults in the span, by (c). (c) The bias is Proposition~\ref{prop:omit}. The residual is $(I-P_X)y=(I-P_X)(\eta\delta+\varepsilon)$, whose squared norm over $s^2$ is noncentral $\chi^2$ with $n-d$ degrees of freedom and the stated noncentrality. If $\delta=Xa$, then $X\varphi+\eta\delta=X(\varphi+\eta a)$, so the data have exactly the working law at $\varphi+\eta a$.\hfill$\square$
+
+\subsection*{S2. Numerical checks}\phantomsection\label{sec:S2}
+
+
+
+Each result was checked in Python (seeds 20261217 to 20261220; script and full output in \texttt{checks/} of the repository). A check counts only if it computes the quantity a second way: by simulation, quadrature, a construction tested against its defining property, or a search. Necessity in Theorem~\ref{thm:gauge}(b) is proved, not checked.
+
+{\footnotesize\renewcommand{\arraystretch}{0.82}\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{12.7cm}}
+\toprule
+Result & Check and outcome \\
+\midrule
+\endhead
+Thm~\ref{thm:gauge} & (a) Construction valid in 1,000 of 1,000 random draws; (b) explicit Hurwitz construction off the half-line, 2,000 of 2,000. \\
+Prop~\ref{prop:norm} & (a)--(c) 400 of 400 each; (d) at $\rho=0.9\,r_{\mathbb C}$, 284 of 284 sampled points of $S$ attained by a Hurwitz admissible system; audit example $r_{\mathbb C}=0.050$, $\sigma_{\min}=1.001$. \\
+Thm~\ref{thm:local}, Prop~\ref{prop:omit} & Rank criterion against direct variation along $\ker J$, 2,000 of 2,000. Bias $(0.4196,-0.0157,-0.0651)$ simulated, $(0.4194,-0.0155,-0.0649)$ by formula. \\
+Thm~\ref{thm:drift} & (b) 1,462 of 1,462 starts reproduce both visits. (c)(i) error $6.8\times10^{-16}$; (ii) one root, error $1.6\times10^{-12}$; (iii) increment ratio 2.5 for every start; (iv) degree-$p$ fit to $6.2\times10^{-15}$, at most 3 candidates, truth found 300 of 300. (d) rank 1; (e) 500 of 500. \\
+Thm~\ref{thm:angle} & Variance over bound: median 1.007 (0.971 to 1.032) over 40 designs; 1.007 with $x_0<0$; at $30^\circ$ to $90^\circ$, 1.282, 0.492, 0.280, 0.201 against 1.273, 0.492, 0.281, 0.203 ($\times10^{-3}$). Ratios below 1 are possible because the ratio estimator is not unbiased (part (c)); they lie within Monte Carlo error. \\
+Thm~\ref{thm:kernel} & Share $(1-\frac{t}{L})^2$ to $2.2\times10^{-16}$; ranks 3 (varying) and 2 (flat); flat-path spread 0.12 vs $9\times10^{-16}$ at $x_0=x_1$; bound ratio 54.60 vs $e^{2\lambda t}=54.60$; simulated variance above the bound. \\
+Thm~\ref{thm:stamp} & Relative variance $6.04\times10^{-4}$ simulated, $5.98\times10^{-4}$ first order. \\
+Sec.~\ref{sec:invariants} & Thm~\ref{thm:invlinear} to $2.3\times10^{-13}$ (broken: 0.11); Cor~\ref{cor:invhurwitz} 500 of 500; Thm~\ref{thm:invhorizon} gap $3.9\times10^{-10}$, $\operatorname{tr}I_te^{0.6t}\to7.06$; Prop~\ref{prop:leak} max ratio 0.970; Thm~\ref{thm:elements} $1.4\times10^{-13}$, median errors 0.016 to 0.163 for $T=20$ to 100; Cor~\ref{cor:closure} $2.7\times10^{-15}$, variance factor 1.11 to 331; Ex~\ref{ex:mass} $6.2\times10^{-14}$; Prop~\ref{prop:contexts} 500 of 500 and 0 of 500; Prop~\ref{prop:isochron} $1.1\times10^{-14}$. \\
+Thm~\ref{thm:centred}, \ref{thm:shrink} & Identities to $1.1\times10^{-15}$ and $2.1\times10^{-15}$; common change exact 500 of 500; counterexample errors $2\times10^{-5}$ to 9.2; shrinkage bound 500 of 500. \\
+Lem~\ref{thm:r2limit}, Prop~\ref{thm:claimB}, \ref{prop:conformal} & Gain 0.948 by nearest neighbours vs 0.952; RMSE ratio 0.632 vs 0.632; conformal coverage 0.992 (target 0.90). \\
+Props~\ref{thm:count}--\ref{prop:wedin} & Diameter bound 0 violations in 2,000; joint coverage 0.891 vs 0.85; projection 2,000 of 2,000; Wedin and tolerance bounds 500 of 500 each. \\
+Lem~\ref{lem:pooled}, Thm~\ref{thm:complement} & Kernel and Schur tests agree 2,999 of 2,999; $\mu=\psi+\nu^3$: $I^{\mathrm{eff}}=1$ at 0 with $\psi=\mp0.001$ on the level set; superadditivity 5,000 of 5,000; shared nuisance: route minima 0, pooled 24.0, GLS trace 0.0718 vs 0.0716; example 0, 0, 4.0 vs 4.0. \\
+Thm~\ref{thm:validate} & Mean $Q$ 3.993 vs 4; size 0.0494; pooled trace 0.4487 vs 0.4491; one biased route 4.273 vs 4.283; common bias passes (0.0494), pooled off by $(0.804,0.501)$. \\
+Thm~\ref{thm:pairs}, \ref{thm:r1alone} & (a) $2.8\times10^{-14}$, condition 2,000 of 2,000; (b) $5.9\times10^{-5}$; (c) MSE 0.6322 vs 0.6325, rank 2. Route 1 alone: bias $(0.3724,0.0679)$ vs $(0.3724,0.0676)$; residual 35.32 vs 35.32; in-span fault rejected at 0.0505. \\
+Audit fixes & \texttt{checks/checks\_audit8b.py}, seed 20261222. Thm~\ref{thm:invsuff}(c): trace of the inverse information 0.3022 by the corrected formula, 0.3025 by Monte Carlo, 0.0025 by the draft-8 formula; information trace 200, 24.9 and 0.44 at $t=0$, 3 and 10. Clock under relative error: SD 0.020 at $t=0$, 10 and 50; under additive error 0.004, 0.011 and 0.593. Thm~\ref{thm:elements}: efficient information for $x_0$ 451 at $x_1=2$ and $1.8\times10^{-12}$ at $x_1=0$. Calibrator: variance 0.392 with equal gains and 0.654 with exchangeable gains (theory 0.392 and 0.655). With $Gm_0+h=0$, $\|m(c)-m_0\|\le1.1\times10^{-16}$. Agreement test: power 0.133, 0.415 and 0.771 at $\lambda=1$, 4 and 9 (level 0.05). Ratio estimator: variance over bound 0.964 to 1.064, half of 40 designs below 1. Text checks 21 of 21. \\
+\bottomrule
+\end{longtable}
+}
+
+
+
+\end{document}

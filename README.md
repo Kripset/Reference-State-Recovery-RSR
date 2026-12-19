@@ -31,6 +31,7 @@ The application to human baselines is a separate paper.
 | `paper/changes/` | Tracked-changes PDFs for the current version: draft 7 to 8, the readiness fixes and the audit fixes (latexdiff) |
 | `paper/archive/` | Tracked-changes PDFs and numbering notes for drafts 1 to 7 |
 | `audit/` | Audit reports on the paper (referee audit of draft 3.1, originality and readiness checks of draft 8, independent audit of draft 8) and the scripts they used |
+| `release/` | Zenodo release, Version 1: `zenodo_v1/` (source, figures, checks and outputs, README, CITATION.cff, .zenodo.json, release notes with the source commit), the build script `build_zenodo_release.sh` that rebuilds it and the upload files from any commit, and `ZENODO_UPLOAD_CHECKLIST.md` |
 | `arxiv/` | arXiv package: source tarball (main.tex and figures, compiles with pdflatex), plain-text metadata abstract, and the fields to enter (`ARXIV_SUBMISSION.md`) |
 
 ## Build
