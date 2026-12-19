@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-Once a system has been altered, its earlier state is gone from view. We ask when that state can still be recovered from what remains. The system is linear and stable near equilibrium, altered once in its rates, couplings or forcing, and observed only afterwards. That earlier state, its reference state, is the equilibrium it would have kept. There are three outcomes. Alone, the altered system rules out only the origin, or one half-line when the forcing is unchanged: the reference is not identified. Bounding the alteration's size below the smallest singular value of the altered dynamics shrinks this to a bounded set. Added information identifies it locally exactly when the data's Jacobian kernel lies inside that of the reference map, and precision depends on the part of the reference's loading that nuisances cannot imitate. We sort information by its source. The unit's own later data (Route 1) work through drift, memory units or invariants, and under additive noise and damped dynamics only conserved quantities keep their information indefinitely. Other units (Route 2) identify the reference exactly when it is a function of the altered system across the cohort. Records and preserved laws (Route 3) need one independent constraint per dimension. For any set of available routes, one pooled information matrix decides whether they identify the reference together, alone or not at all. Four uses follow. Complementary routes fail alone and succeed together, because each fixes directions the others leave free. In concurrent validation, routes that each succeed are checked against one another, though not for a bias they share. Each pair of routes has its own mechanism: the cohort calibrates the unit's read-out, records fix some directions and later data the rest, or records fix some directions and a cohort gives a prior for the rest. With Route 1 alone, a rule fixed in advance does the work, and its faults inside the model's span go unseen. The paper is theory, with no real data; closed forms are checked by simulation.
+Once a system has been altered, its earlier state is gone from view. We ask when that state can still be recovered from what remains. The system is linear and stable near equilibrium, altered once in its rates, couplings or forcing, and observed only afterwards. That earlier state, its reference state, is the equilibrium it would have kept. There are three outcomes. Alone, the altered system rules out only the origin, or one half-line when the forcing is unchanged: the reference is not identified. Bounding the alteration's size below the smallest singular value of the altered dynamics shrinks this to a bounded set. Added information identifies it locally exactly when the data's Jacobian kernel lies inside that of the reference map, and precision depends on the part of the reference's loading that nuisances cannot imitate. We sort information by its source. The unit's own later data (Route 1) work through drift, memory units or invariants, and under additive noise and damped dynamics only conserved quantities keep their information indefinitely. Other units (Route 2) identify the reference exactly when it is a function of the altered system across the cohort. Records and preserved laws (Route 3) need one independent constraint per dimension. For any set of available routes, one pooled information matrix decides whether they identify the reference together, alone or not at all. Four uses follow. Complementary routes fail alone and succeed together, because each fixes directions the others leave free. In concurrent validation, routes that each succeed are checked against one another, though not for a bias they share. Each pair of routes has its own mechanism. With Route 1 alone, a rule fixed in advance does the work, and its faults inside the model's span go unseen. The tools are standard, from identification theory and Fisher information. What we add is the formulation, the sorting of information into three routes, the pooled information matrix that decides when routes work together, and a sharp description of what the altered system alone leaves open. The paper is theory, with no real data; closed forms are checked by simulation.
 \end{abstract}
 
 \section{The problem and the thesis}
@@ -63,7 +63,9 @@ Section~\ref{sec:together} proves these statements and gives, in a box, how the 
 
 \paragraph{How to read this paper.} Theorem~\ref{thm:central} states everything proved, with pointers. To decide whether the results apply to a given system, start from Table~\ref{tab:regimes}: find the row whose data condition matches the sources available, then read the result it names and the checks in Section~\ref{sec:scope}. Sections~\ref{sec:gauge} and~\ref{sec:engine} are needed for every route; Sections~\ref{sec:route1} to~\ref{sec:route3} can be read in any order.
 
-\paragraph{What is borrowed and what is added.} The tools are standard: structural identifiability (Bellman and \AA str\"om, 1970; Walter and Pronzato, 1997; Raue et al., 2009) and partial identification (Manski, 2003; Tamer, 2010); Rothenberg's (1971) local criterion; Cram\'er-Rao and Frisch-Waugh-Lovell algebra, with the singular (Stoica and Marzetta, 2001) and constrained (Gorman and Hero, 1990; Stoica and Ng, 1998) bounds and the van Trees inequality (Van Trees, 1968; Gill and Levit, 1995); backward-error and set-membership sets (Rigal and Gaches, 1967; Oettli and Prager, 1964; Schweppe, 1968; Milanese and Vicino, 1991; El Ghaoui and Lebret, 1997; Calafiore and El Ghaoui, 2004); concavity of the Schur complement (Ando, 1979; Zhang, 2005); Cochran's (1954) $Q$, Hausman's (1978) and Hansen's (1982) tests; empirical Bayes (Robbins, 1956; Efron and Morris, 1973); and the internal standard of analytical chemistry (Harris, 2015). What we add is the problem and the application of these tools to it: the sharp gauge (Theorem~\ref{thm:gauge}(b)), one criterion for every route (Section~\ref{sec:engine}), the drift results (Theorem~\ref{thm:drift}), the angle law, kernel horizon and flat-path impossibility (Theorems~\ref{thm:angle} and~\ref{thm:kernel}), the invariant mechanism (Section~\ref{sec:invariants}), the cohort identity (Theorem~\ref{thm:centred}) and the assembly of the routes (Section~\ref{sec:together}).
+\paragraph{What exists, and what we add.} Nearly every ingredient of this paper is known, and we say so result by result. What we add beyond the ingredients is, first, the formulation: recovery of an unobserved pre-alteration equilibrium as a set-valued identification problem, with the data sorted into three routes by the source and the time of the information. Second, one stacked Jacobian and one pooled efficient information that decide, for any set of routes, whether the reference is identified together, alone or not at all. Third, a sharp description of what the altered system alone leaves open (Theorem~\ref{thm:gauge}). The table at the end of Section~\ref{sec:setting} sets each known result against what we add beyond it. Where nothing is added, the table says so. We searched structural identifiability, partial identification, matrix mapping problems, systems biology, econometrics and clinical and engineering practice; we found no prior statement of the formulation, the pooled criterion or the Hurwitz-class gauge, but that is the outcome of a search and not a proof that none exists.
+
+\paragraph{What is new.} Taken one by one, nine results are new in form, each with a precedent named in the table. The first is the gauge (Theorem~\ref{thm:gauge}(b)), which settles what the altered system alone leaves open for stable dynamics. The second is the exact identified set below the stability radius (Proposition~\ref{prop:norm}(d)). The third is the curve of references consistent with drift and the growth laws that fix a point on it (Theorem~\ref{thm:drift}). Then come the invariant over an alteration class and the limit of its information (Definition~\ref{def:invariant}, Theorem~\ref{thm:invhorizon}(b)); the element-resolved accumulator (Theorem~\ref{thm:elements}); the link between invariance across contexts and preservation (Proposition~\ref{prop:contexts}); the cohort-centred identity (Theorem~\ref{thm:centred}); and the route framework with its pooled criterion (Remark~\ref{rem:partition}, Section~\ref{sec:together}). The remaining results, the bounds, the angle law, the kernel horizon and the tests, are known and are stated here so that the paper stands alone.
 
 \section{Setting}\label{sec:setting}
 
@@ -116,6 +118,53 @@ The residual field $r(m)=A'm+\gtil$ vanishes at $\ma$. The next identity is the 
 \begin{proof}See Supplementary Section S1, page~\pageref{pf:prop:master}.\end{proof}
 
 Every estimator in this paper, whatever the route, produces a candidate healthy system $(\hat A,\hat g)$ or a direct constraint on $m_0$, and part (b) converts the error of the system into the error of the reference.
+
+
+\phantomsection
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.0cm}}
+\multicolumn{3}{@{}l}{\textbf{What exists, and what we add beyond it.} Results are cited by their number in this paper.}\\[3pt]
+\toprule
+Known & Here & What we add beyond it\\
+\midrule
+\endfirsthead
+\toprule
+Known & Here & What we add beyond it\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Local identification of a function of the parameters (Rothenberg, 1971; Bellman and \AA str\"om, 1970; Walter and Pronzato, 1997) & Thm~\ref{thm:local} & Nothing in the mathematics. We use it as the one criterion for every route.\\
+\addlinespace
+Identified sets under partial identification (Manski, 2003; Tamer, 2010) & Def~\ref{def:fibre} & The object: the set of references consistent with the data over an alteration class.\\
+\addlinespace
+Structured mapping problems for positive-definite and dissipative targets (Bierly et al., 2025; Baghel et al., 2021; Dennis and Mor\'e, 1977) & Thm~\ref{thm:gauge} & The answer for stable (Hurwitz) matrices: only the origin is excluded, or one closed half-line when the forcing is unchanged.\\
+\addlinespace
+Backward error and stability radius (Rigal and Gaches, 1967; Oettli and Prager, 1964; Calafiore and El Ghaoui, 2004; Hinrichsen and Pritchard, 1986) & Props~\ref{prop:master}, \ref{prop:norm} & Part (d) of Proposition~\ref{prop:norm}: the exact identified set below the complex stability radius. Parts (a) to (c) are known.\\
+\addlinespace
+Cram\'er-Rao and Frisch-Waugh-Lovell algebra, variance inflation (Marquardt, 1970), ratios of coefficients (Fieller, 1954), singular and constrained bounds (Stoica and Marzetta, 2001; Gorman and Hero, 1990) & Thms~\ref{thm:info}, \ref{thm:angle}, Cor~\ref{cor:orth} & Nothing in the bounds. The angle form writes the delta-method variance in the geometry of the loadings.\\
+\addlinespace
+Distributed lags (Almon, 1965); glycated haemoglobin as a weighted average of past glucose (Mortensen and V{\o}lund, 1988; Malka et al., 2016) & Thm~\ref{thm:kernel} & The flat-path impossibility for the reference, and the horizon, stated for any kernel. The model is known; the collinearity with the intercept is the reason.\\
+\addlinespace
+Density-fractionated red cells (Nakashima et al., 1989); isochrons (Nicolaysen, 1961); segmented regression (Feder, 1975; Launay et al., 2012) & Thm~\ref{thm:elements}, Prop~\ref{prop:isochron} & Reading clocked accumulators as a continuous two-phase regression, in which the ratio of slopes cancels the gain and the clock rate.\\
+\addlinespace
+Onset-time and latent disease-age models (Ortholand et al., 2024) & Thm~\ref{thm:drift} & The curve of references consistent with drift, and which growth laws fix a point on it.\\
+\addlinespace
+Exact lumping and aggregation (Aoki, 1968; Li and Rabitz, 1989); conserved moieties (Famili and Palsson, 2003) & Def~\ref{def:invariant}, Thms~\ref{thm:invnec}, \ref{thm:invlinear} & An invariant defined uniformly over an alteration class, with a loading on the reference, and the result that every strict recovery reads one.\\
+\addlinespace
+Fisher information of the initial state equals the observability Gramian (Boyac{\i}o\u{g}lu and van Breugel, 2024) & Thm~\ref{thm:invhorizon} & Part (b): the limit of the information when the zero eigenvalue is semisimple, and when that limit is nonzero.\\
+\addlinespace
+Invariant causal prediction (Peters et al., 2016) & Prop~\ref{prop:contexts} & When a relation that is invariant across contexts is also preserved by the alteration.\\
+\addlinespace
+Ridge shrinkage, the van Trees inequality, split conformal prediction (Hoerl and Kennard, 1970; Van Trees, 1968; Lei et al., 2018) & Thm~\ref{thm:shrink}, Props~\ref{thm:claimB}, \ref{prop:conformal} & Nothing in the methods. They are applied to the cohort shift.\\
+\addlinespace
+Backward-error identity (Rigal and Gaches, 1967); synthetic control (Abadie et al., 2010) & Thm~\ref{thm:centred} & The identity for a cohort centre, with the exact error and the condition under which a common change suffices.\\
+\addlinespace
+Multi-experiment identifiability and shared nuisances (Cheung et al., 2013; Slud et al., 2018); superadditivity of the Schur complement (Ando, 1979; Kagan and Rao, 2003; Fewster and Jupp, 2013); data combination (Ridder and Moffitt, 2007); Cochran (1954), Hausman (1978) and Hansen (1982) & Lemma~\ref{lem:pooled}, Thms~\ref{thm:complement} to~\ref{thm:r1alone} & The assembly for this problem: stacked routes, the pooled criterion, the shared-nuisance case in which every route has zero information alone, and what Route 1 cannot see.\\
+\addlinespace
+Premorbid-ability estimation (Franzen et al., 1997); baseline-free damage identification (Moravvej and El-Badry, 2024) & Remark~\ref{rem:partition}, Table~\ref{tab:regimes} & The same three sources of information appear in practice. We add the set-valued formulation, the sorting convention and the pooled criterion.\\
+\addlinespace
+\end{longtable}}\addtocounter{table}{-1}
 
 \section{The gauge: what the altered system leaves open}\label{sec:gauge}
 
@@ -692,9 +741,13 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \section*{References}
 \small
 
+\noindent Abadie, A., Diamond, A. and Hainmueller, J. (2010). Synthetic control methods for comparative case studies. \emph{Journal of the American Statistical Association}, 105(490), 493--505.
+
 \noindent Almon, S. (1965). The distributed lag between capital appropriations and expenditures. \emph{Econometrica}, 33(1), 178--196.
 
 \noindent Ando, T. (1979). Concavity of certain maps on positive definite matrices and applications to Hadamard products. \emph{Linear Algebra and its Applications}, 26, 203--241.
+
+\noindent Aoki, M. (1968). Control of large-scale dynamic systems by aggregation. \emph{IEEE Transactions on Automatic Control}, 13(3), 246--253.
 
 \noindent Baghel, M. K., Gillis, N. and Sharma, P. (2021). Characterization of the dissipative mappings and their application to perturbations of dissipative-Hamiltonian systems. \emph{Numerical Linear Algebra with Applications}, 28(6), e2402.
 
@@ -702,9 +755,13 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Bierly, K., Garcia, S. R. and Horn, R. A. (2025). The linear targeting problem. \emph{Linear Algebra and its Applications}, 720, 91--108.
 
+\noindent Boyac{\i}o\u{g}lu, B. and van Breugel, F. (2024). Duality of stochastic observability and constructability and links to Fisher information. arXiv:2410.19975.
+
 \noindent Calafiore, G. and El Ghaoui, L. (2004). Ellipsoidal bounds for uncertain linear equations and dynamical systems. \emph{Automatica}, 40(5), 773--787.
 
 \noindent Casella, G. and Berger, R. L. (2002). \emph{Statistical Inference}, 2nd ed. Duxbury.
+
+\noindent Cheung, S. Y. A., Yates, J. W. T. and Aarons, L. (2013). The design and analysis of parallel experiments to produce structurally identifiable models. \emph{Journal of Pharmacokinetics and Pharmacodynamics}, 40(1), 93--100.
 
 \noindent Cochran, W. G. (1954). The combination of estimates from different experiments. \emph{Biometrics}, 10(1), 101--129.
 
@@ -718,7 +775,13 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Faure, G. and Mensing, T. M. (2005). \emph{Isotopes: Principles and Applications}, 3rd ed. Wiley.
 
+\noindent Feder, P. I. (1975). On asymptotic distribution theory in segmented regression problems, identified case. \emph{Annals of Statistics}, 3(1), 49--83.
+
+\noindent Fewster, R. M. and Jupp, P. E. (2013). Information on parameters of interest decreases under transformations. \emph{Journal of Multivariate Analysis}, 120, 34--39.
+
 \noindent Fieller, E. C. (1954). Some problems in interval estimation. \emph{Journal of the Royal Statistical Society, Series B}, 16(2), 175--185.
+
+\noindent Franzen, M. D., Burgess, E. J. and Smith-Seemiller, L. (1997). Methods of estimating premorbid functioning. \emph{Archives of Clinical Neuropsychology}, 12(8), 711--738.
 
 \noindent Frisch, R. and Waugh, F. V. (1933). Partial time regressions as compared with individual trends. \emph{Econometrica}, 1(4), 387--401.
 
@@ -736,25 +799,45 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Hoerl, A. E. and Kennard, R. W. (1970). Ridge regression: biased estimation for nonorthogonal problems. \emph{Technometrics}, 12(1), 55--67.
 
+\noindent Kagan, A. and Rao, C. R. (2003). Some properties and applications of the efficient Fisher score. \emph{Journal of Statistical Planning and Inference}, 116(2), 343--352.
+
+\noindent Launay, T., Philippe, A. and Lamarche, S. (2012). Consistency of the posterior distribution and MLE for piecewise linear regression. arXiv:1203.4753.
+
 \noindent Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J. and Wasserman, L. (2018). Distribution-free predictive inference for regression. \emph{Journal of the American Statistical Association}, 113(523), 1094--1111.
+
+\noindent Li, G. and Rabitz, H. (1989). A general analysis of exact lumping in chemical kinetics. \emph{Chemical Engineering Science}, 44(6), 1413--1430.
 
 \noindent Lovell, M. C. (1963). Seasonal adjustment of economic time series and multiple regression analysis. \emph{Journal of the American Statistical Association}, 58(304), 993--1010.
 
 \noindent Mackey, D. S., Mackey, N. and Tisseur, F. (2008). Structured mapping problems for matrices associated with scalar products. Part I: Lie and Jordan algebras. \emph{SIAM Journal on Matrix Analysis and Applications}, 29(4), 1389--1410. doi:10.1137/060657856.
 
+\noindent Malka, R., Nathan, D. M. and Higgins, J. M. (2016). Mechanistic modeling of hemoglobin glycation and red blood cell kinetics enables personalized diabetes monitoring. \emph{Science Translational Medicine}, 8(359), 359ra130.
+
 \noindent Manski, C. F. (2003). \emph{Partial Identification of Probability Distributions}. Springer.
 
+\noindent Marquardt, D. W. (1970). Generalized inverses, ridge regression, biased linear estimation, and nonlinear estimation. \emph{Technometrics}, 12(3), 591--612.
+
 \noindent Milanese, M. and Vicino, A. (1991). Optimal estimation theory for dynamic systems with set membership uncertainty: an overview. \emph{Automatica}, 27(6), 997--1009.
+
+\noindent Moravvej, M. and El-Badry, M. (2024). Reference-free vibration-based damage identification techniques for bridge structural health monitoring: a critical review and perspective. \emph{Sensors}, 24(3), 876.
+
+\noindent Mortensen, H. B. and V{\o}lund, A. (1988). Application of a biokinetic model for prediction and assessment of glycated haemoglobins in diabetic patients. \emph{Scandinavian Journal of Clinical and Laboratory Investigation}, 48(6), 595--602.
+
+\noindent Nakashima, K., Nishizaki, O., Andoh, Y., Takei, H., Itai, A. and Yoshida, Y. (1989). Glycated hemoglobin in fractionated erythrocytes. \emph{Clinical Chemistry}, 35(6), 958--962.
 
 \noindent Nicolaysen, L. O. (1961). Graphic interpretation of discordant age measurements on metamorphic rocks. \emph{Annals of the New York Academy of Sciences}, 91, 198--206.
 
 \noindent Oettli, W. and Prager, W. (1964). Compatibility of approximate solution of linear equations with given error bounds for coefficients and right-hand sides. \emph{Numerische Mathematik}, 6, 405--409.
+
+\noindent Ortholand, J., Gensollen, N., Durrleman, S. and Tezenas du Montcel, S. (2024). Joint model with latent disease age: overcoming the need for reference time. arXiv:2401.17249.
 
 \noindent Peeters, B. and De Roeck, G. (2001). One-year monitoring of the Z24-Bridge: environmental effects versus damage events. \emph{Earthquake Engineering and Structural Dynamics}, 30(2), 149--171.
 
 \noindent Peters, J., B\"uhlmann, P. and Meinshausen, N. (2016). Causal inference by using invariant prediction: identification and confidence intervals. \emph{Journal of the Royal Statistical Society: Series B}, 78(5), 947--1012.
 
 \noindent Raue, A., Kreutz, C., Maiwald, T., Bachmann, J., Schilling, M., Klingm\"uller, U. and Timmer, J. (2009). Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics}, 25(15), 1923--1929.
+
+\noindent Ridder, G. and Moffitt, R. (2007). The econometrics of data combination. In \emph{Handbook of Econometrics}, vol. 6B, ch. 75, 5469--5547. Elsevier.
 
 \noindent Rigal, J. L. and Gaches, J. (1967). On the compatibility of a given solution with the data of a linear system. \emph{Journal of the ACM}, 14(3), 543--548.
 
@@ -765,6 +848,8 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \noindent Schweppe, F. C. (1968). Recursive state estimation: unknown but bounded errors and system inputs. \emph{IEEE Transactions on Automatic Control}, 13(1), 22--28.
 
 \noindent Severson, K. A., Attia, P. M., Jin, N., Perkins, N., Jiang, B., Yang, Z., Chen, M. H., Aykol, M., Herring, P. K., Fraggedakis, D., Bazant, M. Z., Harris, S. J., Chueh, W. C. and Braatz, R. D. (2019). Data-driven prediction of battery cycle life before capacity degradation. \emph{Nature Energy}, 4(5), 383--391.
+
+\noindent Slud, E., Vonta, I. and Kagan, A. (2018). Combining estimators of a common parameter across samples. \emph{Statistical Theory and Related Fields}, 2(2), 158--171.
 
 \noindent Stoica, P. and Marzetta, T. L. (2001). Parameter estimation problems with singular information matrices. \emph{IEEE Transactions on Signal Processing}, 49(1), 87--90.
 
@@ -881,7 +966,7 @@ Props~\ref{thm:count}--\ref{prop:wedin} & Diameter bound 0 violations in 2,000; 
 Lem~\ref{lem:pooled}, Thm~\ref{thm:complement} & Kernel and Schur tests agree 2,999 of 2,999; $\mu=\psi+\nu^3$: $I^{\mathrm{eff}}=1$ at 0 with $\psi=\mp0.001$ on the level set; superadditivity 5,000 of 5,000; shared nuisance: route minima 0, pooled 24.0, GLS trace 0.0718 vs 0.0716; example 0, 0, 4.0 vs 4.0. \\
 Thm~\ref{thm:validate} & Mean $Q$ 3.993 vs 4; size 0.0494; pooled trace 0.4487 vs 0.4491; one biased route 4.273 vs 4.283; common bias passes (0.0494), pooled off by $(0.804,0.501)$. \\
 Thm~\ref{thm:pairs}, \ref{thm:r1alone} & (a) $2.8\times10^{-14}$, condition 2,000 of 2,000; (b) $5.9\times10^{-5}$; (c) MSE 0.6322 vs 0.6325, rank 2. Route 1 alone: bias $(0.3724,0.0679)$ vs $(0.3724,0.0676)$; residual 35.32 vs 35.32; in-span fault rejected at 0.0505. \\
-Audit fixes & \texttt{checks/checks\_audit8b.py}, seed 20261222. Thm~\ref{thm:invsuff}(c): trace of the inverse information 0.3022 by the corrected formula, 0.3025 by Monte Carlo, 0.0025 by the draft-8 formula; information trace 200, 24.9 and 0.44 at $t=0$, 3 and 10. Clock under relative error: SD 0.020 at $t=0$, 10 and 50; under additive error 0.004, 0.011 and 0.593. Thm~\ref{thm:elements}: efficient information for $x_0$ 451 at $x_1=2$ and $1.8\times10^{-12}$ at $x_1=0$. Calibrator: variance 0.392 with equal gains and 0.654 with exchangeable gains (theory 0.392 and 0.655). With $Gm_0+h=0$, $\|m(c)-m_0\|\le1.1\times10^{-16}$. Agreement test: power 0.133, 0.415 and 0.771 at $\lambda=1$, 4 and 9 (level 0.05). Ratio estimator: variance over bound 0.964 to 1.064, half of 40 designs below 1. Text checks 21 of 21. \\
+Corrections & Seed 20261222. Thm~\ref{thm:invsuff}(c): trace of the inverse information 0.3022 by the formula, 0.3025 by Monte Carlo; information trace 200, 24.9 and 0.44 at $t=0$, 3 and 10. Clock under relative error: SD 0.020 at $t=0$, 10 and 50; under additive error 0.004, 0.011 and 0.593. Thm~\ref{thm:elements}: efficient information for $x_0$ 451 at $x_1=2$ and $1.8\times10^{-12}$ at $x_1=0$. Calibrator: variance 0.392 with equal gains and 0.654 with exchangeable gains (theory 0.392 and 0.655). With $Gm_0+h=0$, $\|m(c)-m_0\|\le1.1\times10^{-16}$. Agreement test: power 0.133, 0.415 and 0.771 at $\lambda=1$, 4 and 9 (level 0.05). Ratio estimator: variance over bound 0.964 to 1.064, half of 40 designs below 1. Text checks 21 of 21. \\
 \bottomrule
 \end{longtable}
 }

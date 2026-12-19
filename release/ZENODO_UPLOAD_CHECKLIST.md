@@ -1,6 +1,6 @@
 # Zenodo upload: what Nelson does himself
 
-Release built from commit `02d9841c02cf30180dd3fbe4de780245cc8bc3e3` (main, 19 Dec 2026, Version 1 title page and notation pass merged). The "what exists, and what we add" wording is not in it. To rebuild after that PR merges: `release/build_zenodo_release.sh origin/main`.
+Release built from commit `0c94b42d30630b38299d3efec953d351c314d8c2` (main, 19 Dec 2026): Version 1 title page, notation pass and the "what exists, and what we add" wording (PR 6) are all in it. PDF: 39 pages. To rebuild from a later commit: `release/build_zenodo_release.sh origin/main`.
 
 ## Before you start: two decisions
 
