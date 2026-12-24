@@ -2,30 +2,98 @@
 
 **Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium**
 
-Domain-free identification theory for altered dynamical systems (Paper 1, Version 2).
+Paper 1, Version 2. Pure theory with no real data; every closed form is checked numerically by the Python scripts in this repository.
 
-A unit sits at a stable equilibrium. It is altered once, in its rates, couplings or forcing, and settles at a new equilibrium. Only the altered unit is observed. Its *reference* is the state it would occupy now without the alteration; the reference was never observed after the alteration, and often not before either. This repository holds the paper, the Python scripts that check its closed forms and draw its figures, and the scripts that build the Zenodo release.
+## In plain words
+
+A system sits in a stable state. Something changes it once (a disease, damage, a fault), and it settles into a new stable state. We can measure the system only after the change. We want the state it would be in now if the change had never happened. The paper calls that state the **reference**.
+
+The paper's answer has two parts.
+
+1. **The changed system alone is not enough.** Measuring the changed system pins the reference down only partly. Some directions always stay free, and the paper says exactly which ones (Theorem 3.2).
+2. **Outside information closes the gap, and it comes from three places.** The paper calls these **routes**, and gives one rule that says when they are enough, alone or together (Theorem 9.1).
+
+## Words used
+
+| Word | Meaning |
+|---|---|
+| unit | the system being studied: one person, one structure, one machine |
+| alteration | the one-time change, written (Δ, b): a change in the system's rates Δ and in its forcing b |
+| reference | the state the unit would occupy now without the alteration, written m₀ |
+| channel | where the alteration can act, written Δ = UF: U (known) says which parts can change, F (unknown) says by how much |
+| identified | pinned down uniquely by the data |
+| identified set | every reference that fits the data; when it has one point, the reference is identified |
+| nuisance | an unknown that is not wanted but has to be estimated too, such as a sensor's drift |
+| information | Fisher information: how sharply the data fix an unknown; its inverse is the best possible variance |
 
 ## The question
 
-The altered system is observed, so its rates A′ and forcing g̃ are known. Everything it says about the reference m₀ is one identity, A′m₀ + g̃ = Δm₀ + b (Proposition 2.2), so what can be learned depends on what is known about the alteration (Δ, b). The paper asks:
+The altered system is observed, so its rates A′ and forcing g̃ are known. Everything it says about the reference is one identity, A′m₀ + g̃ = Δm₀ + b (Proposition 2.2). What can be learned therefore depends on what is known about the alteration. The paper asks:
 
-- **Identification.** Which references are consistent with the altered system, that is, what is the identified set, when the alteration acts through a known channel, Δ = UF with U known and F free?
-- **Outside information.** What further information identifies the reference: the unit's own later data (Route 1), other units (Route 2), or records and preserved laws of the unit (Route 3)?
-- **Pooling.** When do routes that fail alone identify the reference together, and with what precision?
+- **Identification.** Which references fit the altered system when the alteration acts through a known channel?
+- **Outside information.** What further information identifies the reference?
+- **Pooling.** When do sources that fail alone identify the reference together, and how precisely?
 
-## What the paper covers
+## How it works together
 
-The system is linear and stable near equilibrium. Theorem numbers below are those of Version 2.
+**Step 1: what the altered system leaves open.** If we know where the alteration can act, every part of the system it cannot reach still obeys its old law. Those preserved laws narrow the reference down to a flat set with one free direction for each channel. Stability of the old system removes at most one half-line from that set (Theorem 3.2). So the altered system alone never identifies the reference; each free direction has to be closed by outside information.
 
-- **What a known alteration channel hides** (Section 3). The alteration acts as Δ = UF with the channel U known and F free. The channel theorem (Theorem 3.2) says which references are consistent with the altered system: the solutions of the laws the channel cannot reach, minus at most one closed half-line. The unrestricted alteration is Corollary 3.4; a bound on the size of the alteration gives Proposition 3.5.
-- **One criterion for every route** (Section 4). Local identification by a Jacobian-kernel condition (Theorem 4.1), and precision set by the part of the reference's loading that the nuisances cannot imitate. When every datum involves at most two unknowns, the pooled information can be drawn as a weighted graph, a route diagram, and identification, precision and the number of agreement checks read off it (Proposition 4.3).
-- **Route 1, the unit's own later data** (Section 5). Drift, the angle law, kernel memory and its horizon, shared-gain cancellation, and invariants. Theorem 5.10 says what a channel leaves readable: the linear invariants of channel alterations are exactly the rows that vanish on the channel's reachable subspace.
-- **Route 2, other units** (Section 6) and **Route 3, records and preserved laws** (Section 7). Each route section has its own route diagram.
-- **Routes together** (Section 8). One pooled information matrix decides whether a set of routes identifies the reference (Lemma 8.1). One subsection per case: complementary routes, concurrent validation, two routes, and Route 1 alone. Each has its theorem and a worked example with numbers (Examples 8.3, 8.5, 8.7 and 8.11).
-- **The central thesis** (Theorem 9.1). Under the paper's assumptions A1 to A3: with no route, the reference is not identified; a set of routes identifies the target if and only if its pooled efficient information is positive definite (with exact records, if and only if the records' kernel meets the information's kernel only at zero); and every locally unbiased estimator has covariance at least the inverse of that information, a bound that adding a route never raises. A prior adds precision but never decides identification.
+**Step 2: three routes supply the outside information.**
 
-The tools are standard, from identification theory, Fisher information, gain graphs and Kron reduction. Supplement S4 of the paper sets each known result against what is added, and the novelty claims there come from a literature search, not a proof that nothing earlier exists.
+| Route | Source | Example |
+|---|---|---|
+| Route 1 | the unit's own data after the alteration | later readings of a sensor on the same structure |
+| Route 2 | other units | identical sensors on undamaged structures |
+| Route 3 | records and preserved laws of the unit | a log written before the damage; a conservation law |
+
+**Step 3: stack the routes and pool their information.** Each route contributes a block of data, and each block says how the data move when the unknowns move (a block of the Jacobian J). Stacking the blocks gives one "master J". From it the paper computes one number for a single target, or one matrix in general: the **pooled information** I_S^eff, which is the information about the reference left after the nuisances have been estimated.
+
+**Step 4: one rule decides (Theorem 9.1).**
+
+- With no route, the reference is not identified.
+- A set of routes identifies the reference **if and only if** its pooled information is positive (positive definite, for several targets). Put simply, a direction stays free only if *every* route leaves it free. Two routes that each fail can succeed together if each sees what the other misses.
+- The best possible variance is the inverse of the pooled information, and adding a route never makes it worse.
+- A prior, such as a population average, improves precision but never counts towards identification.
+
+The paper works through four ways the routes combine (Section 8):
+
+| Use case | When | What happens |
+|---|---|---|
+| Complementary routes | no single source is enough | routes that each fail identify the reference together |
+| Concurrent validation | two or more sources each suffice | estimates are pooled, and a χ² test checks that they agree |
+| Two routes | exactly two sources exist | each pair works its own way: the cohort calibrates the unit's read-out (1 and 2); records fix some directions and later data the rest (1 and 3); records plus a cohort prior (2 and 3) |
+| Route 1 alone | only the unit's own later data | recovery rests on a rule fixed in advance, and a fault the model can imitate cannot be detected |
+
+**Route diagrams make this computable by hand (Proposition 4.3).** When each measurement involves at most two unknowns, draw a node for each unknown and a ground node. Each measurement is an edge with a weight (its precision) and a gain. Then:
+
+- the reference is identified if its node connects to ground, or sits on a loop whose gains do not multiply to 1;
+- nuisance nodes can be removed with three rules (series, parallel, loop), and what is left between the reference and ground is the pooled information;
+- each closed cycle is one check that the data agree.
+
+## A worked example (Example 8.3, complementary routes)
+
+A strain gauge on a damaged bridge deck reads the reference plus the gauge's unknown drift: y₁ = ψ + c + noise, with noise standard deviation 6 (Route 1). Four gauges from the same batch sit on undamaged decks and read only the drift: y = c + noise, standard deviation 8 each (Route 2).
+
+<p align="center"><img src="paper/figs/rd_ex_complement.png" width="360" alt="Route diagram for Example 8.3: the reference node joined to the drift node, which has four edges to ground"></p>
+
+- **Route 1 alone** cannot separate ψ from c: there is no path from ψ to ground, so its information is 0.
+- **Route 2 alone** says nothing about ψ: its information is also 0.
+- **Together**, the path ψ → c → ground exists. The four gauges in parallel give weight 4/64 = 1/16, and the series rule gives
+
+  I = (1/36 × 1/16) / (1/36 + 1/16) = 1/52, so the standard deviation of the estimate is √52 ≈ 7.21.
+
+The estimate is y₁ minus the mean of the four gauges. With true values ψ = 400 and c = 25, one simulated draw gives 407.5, and over 200,000 simulated draws the standard deviation is 7.23, matching the 7.21 read off the diagram. The diagram also has three closed cycles among the four gauges: three checks that the batch drifts alike. `checks/checks_diagrams.py` reproduces every number here.
+
+## What the paper covers, section by section
+
+- **Section 3, what a known channel hides.** The channel theorem (Theorem 3.2); the unrestricted alteration (Corollary 3.4); a bound on the alteration's size (Proposition 3.5).
+- **Section 4, one criterion for every route.** Local identification (Theorem 4.1), the precision bound, and route diagrams (Proposition 4.3).
+- **Section 5, Route 1.** Drift, the angle law, memory and its horizon, shared-gain cancellation, and invariants. Theorem 5.10 says which quantities an alteration through a channel cannot touch, so that the unit itself keeps them.
+- **Section 6, Route 2** and **Section 7, Route 3**, each with its own route diagram.
+- **Section 8, routes together.** Pooled identification (Lemma 8.1) and the four use cases, each with its theorem and a worked example (Examples 8.3, 8.5, 8.7 and 8.11).
+- **Section 9, the central thesis** (Theorem 9.1), and **Section 10, scope.**
+
+The tools are standard: identification theory, Fisher information, gain graphs and Kron reduction. Supplement S4 of the paper sets each known result against what is added. The novelty claims there come from a literature search, not a proof that nothing earlier exists.
 
 A companion paper applying the results to the recovery of human baselines is planned; it is not in this repository.
 
