@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Build the Zenodo release of Paper 1 from one commit of this repository.
 #
-# Usage: release/build_zenodo_release.sh [COMMIT] [UPLOAD_DIR]
+# Usage: [VERSION=v2] [SKIP_SLOW=1] release/build_zenodo_release.sh [COMMIT] [UPLOAD_DIR]
+#   VERSION     release label (default v2); sets the folder and file names
 #   COMMIT      commit or branch to build from (default: origin/main)
-#   UPLOAD_DIR  where the Zenodo upload files go (default: release/zenodo_v1_upload,
+#   SKIP_SLOW   set to 1 to skip checks_rebuild.py (about 10 minutes)
+#   UPLOAD_DIR  where the Zenodo upload files go (default: release/zenodo_<VERSION>_upload,
 #               which is git-ignored)
 #
 # What it does:
@@ -14,7 +16,7 @@
 #   3. Builds the PDF (pdflatex x3), runs both check scripts, converts the
 #      paper to Markdown and Word with pandoc (cross-references resolved from
 #      the LaTeX .aux file), writes CITATION.cff and .zenodo.json.
-#   4. Writes release/zenodo_v1/ (the folder kept in git) and the upload files
+#   4. Writes release/zenodo_<VERSION>/ (the folder kept in git) and the upload files
 #      with deterministic zips.
 #
 # Needs: git, pdflatex (TeX Live with latex-extra), pandoc, python3 with numpy
@@ -24,9 +26,11 @@ set -euo pipefail
 COMMIT_REF="${1:-origin/main}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"
-UPLOAD="${2:-$HERE/zenodo_v1_upload}"
-REL="$HERE/zenodo_v1"
-NAME="Reference_State_Recovery_v1"
+VERSION="${VERSION:-v2}"
+export VERSION
+UPLOAD="${2:-$HERE/zenodo_${VERSION}_upload}"
+REL="$HERE/zenodo_${VERSION}"
+NAME="Reference_State_Recovery_${VERSION}"
 
 # SHA-256 of main.tex from "\section*{Declarations}" up to, not including,
 # "\section*{References}", as merged on main at 02d9841 (19 Dec 2026).
@@ -76,7 +80,9 @@ echo "PDF: $PAGES pages, $OVERFULL overfull boxes, $UNDEF 'undefined' lines in l
 # 3b. Checks (run in the exported copy so they read the exported main.tex)
 ( cd "$WORK/src/checks"
   python3 checks_paper1.py > "$WORK/checks_paper1.stdout" 2>&1
-  python3 checks_audit8b.py > "$WORK/checks_audit8b.stdout" 2>&1 )
+  python3 checks_audit8b.py > "$WORK/checks_audit8b.stdout" 2>&1
+  python3 checks_diagrams.py > "$WORK/checks_diagrams.stdout" 2>&1
+  if [ "${SKIP_SLOW:-0}" != "1" ]; then python3 checks_rebuild.py > "$WORK/checks_rebuild.stdout" 2>&1; fi )
 CHECK_SUMMARY="$(python3 - "$WORK/src/checks/checks_audit8b.json" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1]))
@@ -88,7 +94,9 @@ PY
 )"
 echo "Checks: $CHECK_SUMMARY"
 SAME=""
-for f in checks_paper1.json checks_audit8b.json; do
+CHECK_FILES="checks_paper1.json checks_audit8b.json checks_diagrams.json"
+[ "${SKIP_SLOW:-0}" != "1" ] && CHECK_FILES="$CHECK_FILES checks_rebuild.json"
+for f in $CHECK_FILES; do
   if git show "$COMMIT:checks/$f" | cmp -s - "$WORK/src/checks/$f"; then SAME="$SAME $f identical to the committed copy;"
   else SAME="$SAME $f DIFFERS from the committed copy;"; fi
 done
@@ -113,13 +121,13 @@ PYV="$(python3 -c 'import sys,numpy,scipy;print(f"Python {sys.version.split()[0]
 TEXV="$(pdflatex --version | head -1)"
 PANV="$(pandoc --version | head -1)"
 cat > "$REL/RELEASE_NOTES.md" <<EOF
-# Release notes: Reference State Recovery, Version 1
+# Release notes: Reference State Recovery, Version ${VERSION#v}
 
-- Source commit: \`$COMMIT\` ($COMMIT_DATE) of https://github.com/medtechNelson/RSR
+- Source commit: \`$COMMIT\` ($COMMIT_DATE) of https://github.com/Kripset/RSR
 - SHA-256 of paper/main.tex: \`$TEX_SHA\`
 - SHA-256 of the Declarations section (from \`\\section*{Declarations}\` to \`\\section*{References}\`): \`$DECL_SHA\`, unchanged from the approved text
 - PDF: pdflatex x3, $PAGES pages, $OVERFULL overfull boxes
-- Checks: $CHECK_SUMMARY; both JSON files were regenerated for this release:$SAME
+- Checks: $CHECK_SUMMARY; the JSON files were regenerated for this release:$SAME
 - Tools: $TEXV; $PANV; $PYV
 - Markdown and Word were made with pandoc from a copy of main.tex in which each \\ref was replaced by the number in the PDF and ", page N" pointers to the supplement were dropped; theorem, section, figure and table numbers were then set to the PDF's (release/fix_md.py), and Word was made from that Markdown. The paper source itself is not changed. The PDF is the version of record; equations in the Word file are native Word equations and may need a look.
 - Rebuild: \`release/build_zenodo_release.sh <commit>\`. A later commit gives a different hash here and different file hashes.
