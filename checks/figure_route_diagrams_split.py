@@ -3,6 +3,7 @@ diagram sits in that route's section). Same drawing code as the Version 1 combin
 
 Run: python figure_route_diagrams.py   (needs numpy and matplotlib)
 The numbers printed on panels (e) to (h) are those of checks_diagrams.json.
+Panels (a) to (c) carry no footnote: their captions in the paper say it (24 Dec 2026 Zenodo audit).
 """
 import json
 import pathlib
@@ -59,7 +60,7 @@ G = -0.55  # height of the ground symbol
 
 # (a) Route 1 template
 ax = axes[0, 0]
-frame(ax, "(a) Route 1: the unit's later data", "free unless a loop is unbalanced\nor the rule grounds a node")
+frame(ax, "(a) Route 1: the unit's later data")
 node(ax, 0.4, 0.5, r"$\psi$", True)
 node(ax, 2.0, 0.5, r"$\kappa$")
 edge(ax, (0.4, 0.5), (2.0, 0.5), 1, r"$w_1,\ g_1$", rad=0.35, loff=(0, 0.28))
@@ -67,7 +68,7 @@ edge(ax, (0.4, 0.5), (2.0, 0.5), 1, r"$w_2,\ g_2$", rad=-0.35, loff=(0, -0.42))
 
 # (b) Route 2 template
 ax = axes[0, 1]
-frame(ax, "(b) Route 2: other units", "members ground the shared nuisance $c$")
+frame(ax, "(b) Route 2: other units")
 node(ax, 0.4, 0.6, r"$\psi$", True)
 node(ax, 1.6, 0.6, r"$c$")
 edge(ax, (0.4, 0.6), (1.6, 0.6), 1, r"target unit")
@@ -78,7 +79,7 @@ ax.text(2.25, 0.05, "members", color=COL[2], fontsize=8)
 
 # (c) Route 3 template
 ax = axes[0, 2]
-frame(ax, "(c) Route 3: records and preserved laws", "a record shorts a node to ground;\na preserved law ties two nodes")
+frame(ax, "(c) Route 3: records and preserved laws")
 node(ax, 0.4, 0.6, r"$\psi_1$", True)
 node(ax, 1.9, 0.6, r"$\psi_2$", True)
 edge(ax, (0.4, 0.6), (0.4, G), 3, exact=True)
@@ -161,11 +162,24 @@ fig.canvas.draw()
 NAMES = {(0, 0): "rd_route1", (0, 1): "rd_route2", (0, 2): "rd_route3", (0, 3): "rd_rules",
          (1, 0): "rd_ex_complement", (1, 1): "rd_ex_validate", (1, 2): "rd_ex_pairs", (1, 3): "rd_ex_r1alone"}
 from matplotlib.transforms import Bbox
+from PIL import Image, ImageChops  # Pillow ships with matplotlib
+
+
+def trim(path, pad=12):
+    """Crop the white margin left by the fixed axis limits, keeping a small border."""
+    im = Image.open(path).convert("RGB")
+    box = ImageChops.difference(im, Image.new("RGB", im.size, "white")).getbbox()
+    if box:
+        x0, y0, x1, y1 = box
+        im.crop((max(x0 - pad, 0), max(y0 - pad, 0), min(x1 + pad, im.width), min(y1 + pad, im.height))).save(path)
+
+
 for (i, j), name in NAMES.items():
     ax = axes[i, j]
     bb = ax.get_tightbbox(fig.canvas.get_renderer()).transformed(fig.dpi_scale_trans.inverted())
     bb = Bbox.from_extents(bb.x0 - 0.04, bb.y0 - 0.04, bb.x1 + 0.04, bb.y1 + 0.04)
     out = OUT.parent / f"{name}.png"
     fig.savefig(out, dpi=220, bbox_inches=bb)
+    trim(out)
     print("wrote", out.name)
 plt.close(fig)

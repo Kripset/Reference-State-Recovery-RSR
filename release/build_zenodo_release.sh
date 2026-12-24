@@ -35,10 +35,13 @@ NAME="Reference_State_Recovery_${VERSION}"
 # SHA-256 of main.tex from "\section*{Declarations}" up to, not including,
 # "\section*{References}". Updated 24 Dec 2026 when Nelson added the Consensus
 # and Claude Code sentences to the Use of AI statement (PR 18), and again when he
-# approved the new repo link in Code availability. The previous values were
+# approved the new repo link in Code availability, and again on 24 Dec 2026 (20:19 UTC) when he
+# expressly asked to append his own sentences (Claude checked scripts and proofs; Opus 5.5 assisted editorial formatting; author review) to the Use of AI
+# statement. The previous values were
+# 34e9926f799f61106928bd99de9f8458abe5b66c9c73d54e93ef0b8200accead (repo link),
 # 3baab468d8f5a60bba5240c5b3bb6f85ca4554fac1b211fd82ef306858d7cda8 (PR 18) and
 # 4db8b76dd985d99b56b1dd2d8e1f28050d93d84b1fa1ae4661851bfff0e8590b (approved 19 Dec 2026 at 02d9841).
-DECL_SHA_EXPECTED="34e9926f799f61106928bd99de9f8458abe5b66c9c73d54e93ef0b8200accead"
+DECL_SHA_EXPECTED="12b99228400b5030fbea258d108b8be25f2c50ab3c85fd662c22cde4b3fed0a8"
 
 cd "$REPO"
 COMMIT="$(git rev-parse --verify "$COMMIT_REF^{commit}")"
