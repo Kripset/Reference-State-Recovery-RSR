@@ -1,0 +1,20 @@
+1. Theorem 3.2(c)
+  generic points of the flat, p=2..6, q=2..p: Hurwitz 500 of 500; largest abscissa -0.0205; max relative |Am+g| 1.1e-12; eigenvalue error median 1.7e-14, max 2.9e-08
+  near-ray points lie in the flat to 3.2e-14
+  5 per cent off the excluded ray: Hurwitz 200 of 200; largest abscissa -0.6946; max relative |Am+g| 7.6e-13; eigenvalue error median 4.5e-12, max 6.6e-08
+  on the line of g, c>0: Hurwitz 200 of 200; largest abscissa -0.5022; max relative |Am+g| 4.7e-14; eigenvalue error median 7.4e-15, max 4.1e-08
+  w=z(A'-lambda) with zU=0 loses controllability on ker w: max relative singular value 1.2e-15
+2. Theorem 3.2(d)
+  h with zero entries allowed. Allowed points 813: Hurwitz polynomial found on the path in 813, largest root real part -4.0e-02; companion form error 3.5e-08
+  Excluded points 360: the sum changed sign over 200 Hurwitz polynomials in 0
+  reconstructed m lies in the flat to 8.2e-12
+3. Proposition 4.3(e)
+  3000 random diagrams: contraction spans ker C in 3000; identification agrees in 3000
+  1581 identified with free directions: covariance error 1.3e-14; residual df n-(d-r) in 1581; penalty 1e8 differs from the constrained covariance by at most 8.4e-07
+4. Proposition 10.1
+  p=2,3,4, m=-1.3 g or random: |f(0)-g| at most 8.2e-10; 60 trajectories end within 7.8e-08 of m
+5. Theorem 5.16(b)
+  v=4: J=0.0372901, 2e^-v=0.0366313, (J/2e^-v - 1)e^v=0.9820
+  v=6: J=0.00496976, 2e^-v=0.0049575, (J/2e^-v - 1)e^v=0.9975
+  v=8: J=0.00067115, 2e^-v=0.000670925, (J/2e^-v - 1)e^v=0.9997
+  v=10: J=9.0804e-05, 2e^-v=9.07999e-05, (J/2e^-v - 1)e^v=1.0000
