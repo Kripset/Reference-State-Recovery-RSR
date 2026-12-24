@@ -1,8 +1,8 @@
 # Release notes: Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium, Version 2
 
-- Source commit: `ca3321582e0bf665eff4751648589072e8be1ace` (2026-12-24T21:01:53+00:00) of https://github.com/Kripset/Reference-State-Recovery-RSR
-- SHA-256 of paper/main.tex: `33eec5df16b1911c557517685411a178e61634ed9522b8cf96666154fc16d275`
-- SHA-256 of the Declarations section (from `\section*{Declarations}` to `\section*{References}`): `362e48084f138f34bfcc8c0850f9f6c95f7039965b45b7927411c15d3e5dba98`, unchanged from the approved text
+- Source commit: `a7d3e39559a53d30070e0d02c668bd69426eb6b6` (2026-12-24T21:24:23+00:00) of https://github.com/Kripset/Reference-State-Recovery-RSR
+- SHA-256 of paper/main.tex: `fc0d8c8f939f3733a67c53014eb0387b8ff29ae080ac90d8cc349ae500806053`
+- SHA-256 of the Declarations section (from `\section*{Declarations}` to `\section*{References}`): `55cce823e0fcfe31bf9b98bc55943d963eda67ae31732517e73024df5bfaa20e`, unchanged from the approved text
 - PDF: pdflatex x3, 59 pages, 0 overfull boxes
 - Checks: 13 of 13 audit regression checks pass; the JSON files were regenerated for this release: checks_paper1.json identical to the committed copy; checks_audit8b.json identical to the committed copy; checks_diagrams.json identical to the committed copy; checks_rebuild.json identical to the committed copy;
 - Tools: pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian); pandoc 3.1.3; Python 3.13.18, numpy 2.5.3, scipy 1.18.1
