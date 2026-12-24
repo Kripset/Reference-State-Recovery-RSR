@@ -84,7 +84,7 @@ The estimate is y₁ minus the mean of the four gauges. With true values ψ = 40
 
 ## What the paper covers, section by section
 
-- **Section 3, what a known channel hides.** The channel theorem (Theorem 3.2); the unrestricted alteration (Corollary 3.4); a bound on the alteration's size (Proposition 3.5). Subsection 3.1 treats alterations that keep the sign of every rate: the tree sign law (Theorem 3.6), where stability cuts sign classes (Proposition 3.7), reciprocal trees (Theorem 3.8), bounds for chains (Proposition 3.9) and the exact length-3 classification (Theorem 3.10). The length-4 counts are search evidence, and the law for chains of any length is open.
+- **Section 3, what a known channel hides.** The channel theorem (Theorem 3.2); the unrestricted alteration (Corollary 3.4); a bound on the alteration's size (Proposition 3.5). Subsection 3.1 treats alterations that keep the sign of every rate: the tree sign law (Theorem 3.6), where stability cuts sign classes (Proposition 3.7), reciprocal trees (Theorem 3.8), bounds for chains (Proposition 3.9) and the exact length-3 classification (Theorem 3.10). The length-4 counts (157 potentially stable classes, 35 with a cut) are exact and computer-assisted; the law for chains of any length is open.
 - **Section 4, one criterion for every route.** Local identification (Theorem 4.1), the precision bound, and route diagrams (Proposition 4.3).
 - **Section 5, Route 1.** Drift, the angle law, memory and its horizon, shared-gain cancellation, and invariants. Theorem 5.10 says which quantities an alteration through a channel cannot touch, so that the unit itself keeps them. Subsection 5.4 asks how long an oscillating unit remembers its phase (Theorem 5.16).
 - **Section 6, Route 2** and **Section 7, Route 3**, each with its own route diagram.
@@ -113,7 +113,8 @@ A companion paper applying the results to the recovery of human baselines is pla
 | `checks/checks_signs_exact.py` | Exact rational checks of the length-4 chain and star counterexamples (Remark 3.11). No randomness. |
 | `checks/length3_witnesses.py` | Re-checks in exact arithmetic one stable witness for each of the 30 (sign class, signature) pairs that occur on a length-3 chain (Theorem 3.10). No randomness. |
 | `checks/length3_resolve.wl` | Wolfram Language: certifies the other 258 length-3 pairs empty by quantifier elimination (cylindrical algebraic decomposition). Needs Mathematica or the Wolfram Engine. Output in `length3_resolve_output.txt`. |
-| `checks/checks_length4_search.py` | Length-4 chains: which signatures occur under stability. A search, so its counts are evidence, not a theorem; each pair found is certified by an exact Routh–Hurwitz check. Seed 20261230. Writes `length4_table.csv`. |
+| `checks/length4_exact.py` | Decides every length-4 (sign class, signature) pair in rational arithmetic and gives the counts in Remark 3.11: 157 potentially stable classes, 35 with a cut. Reads `length4_witnesses.json` and `length4_certificates.json`. No randomness. Output in `length4_exact_output.txt`. |
+| `checks/checks_length4_search.py` | Length-4 chains: which signatures occur under stability. The earlier search, which found 156 of the 157 classes; each pair found is certified by an exact Routh–Hurwitz check. Seed 20261230. Writes `length4_table.csv`. |
 | `checks/checks_referee.py` | The constructive proof of Theorem 3.2(c) and the sign rule of 3.2(d) with zero entries, exact rows in route diagrams (Proposition 4.3(e)), the nonlinear gauge (Proposition 10.1) and the large-`v` rate in Theorem 5.16(b). Seed 20261231. Output in `checks_referee_output.txt`. |
 | `arxiv/` | arXiv package from Version 1: source tarball and plain-text abstract. Not yet rebuilt for Version 2. |
 | `release/` | Scripts that build the Zenodo release (`build_zenodo_release.sh`, metadata in `zenodo_meta.py`). `release/zenodo_v1/` is the built Version 1 release folder. |
@@ -142,6 +143,7 @@ python checks_chains_phase.py > checks_chains_phase_output.txt
 python checks_signs_exact.py > checks_signs_exact_output.txt
 python length3_witnesses.py > length3_witnesses_output.txt
 python checks_length4_search.py > checks_length4_search_output.txt   # a few minutes
+python length4_exact.py > length4_exact_output.txt
 python checks_referee.py > checks_referee_output.txt   # about 3 minutes
 wolframscript -file length3_resolve.wl   # optional; needs Mathematica or the Wolfram Engine
 python figures_paper1.py ../paper/figs > figures_paper1_output.txt
