@@ -57,7 +57,7 @@ echo "Building from $COMMIT ($COMMIT_DATE)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/src"
-git archive "$COMMIT" paper/main.tex paper/figs checks LICENSE LICENSE-CC-BY-4.0.txt NOTICE | tar -x -C "$WORK/src"
+git archive "$COMMIT" paper/main.tex paper/figs checks APACHE-LICENSE LICENSE-CC-BY-4.0.txt NOTICE | tar -x -C "$WORK/src"
 
 # 2. Declarations guard
 DECL_SHA="$(python3 - "$WORK/src/paper/main.tex" <<'PY'
@@ -124,7 +124,7 @@ python3 "$HERE/resolve_refs.py" "$WORK/build/main.tex" "$WORK/build/main.aux" "$
 # 4a. Release folder kept in git
 rm -rf "$REL"; mkdir -p "$REL"
 cp -r "$WORK/src/paper" "$WORK/src/checks" "$REL/"
-cp "$WORK/src/LICENSE" "$WORK/src/LICENSE-CC-BY-4.0.txt" "$WORK/src/NOTICE" "$REL/"
+cp "$WORK/src/APACHE-LICENSE" "$WORK/src/LICENSE-CC-BY-4.0.txt" "$WORK/src/NOTICE" "$REL/"
 python3 "$HERE/zenodo_meta.py" "$REL" "$COMMIT" "$COMMIT_DATE"
 sed -e "s/@@COMMIT@@/$COMMIT/g" -e "s/@@COMMIT_DATE@@/$COMMIT_DATE/g" \
   "$HERE/README_release_template.md" > "$REL/README.md"
@@ -156,7 +156,7 @@ mkdir -p "$WORK/code/release"
 cp "$HERE/build_zenodo_release.sh" "$HERE/detzip.py" "$HERE/fix_md.py" "$HERE/resolve_refs.py" "$HERE/zenodo_meta.py" \
    "$HERE/README_release_template.md" "$WORK/code/release/"
 cp "$REL/README.md" "$REL/RELEASE_NOTES.md" "$REL/CITATION.cff" "$REL/.zenodo.json" \
-   "$REL/LICENSE" "$REL/LICENSE-CC-BY-4.0.txt" "$REL/NOTICE" "$WORK/code/"
+   "$REL/APACHE-LICENSE" "$REL/LICENSE-CC-BY-4.0.txt" "$REL/NOTICE" "$WORK/code/"
 python3 "$HERE/detzip.py" "$UPLOAD/zenodo_record/${NAME}_checks_and_code.zip" "$SOURCE_DATE_EPOCH" "$WORK/code" "${NAME}_checks_and_code"
 cp "$WORK/build/$NAME.md" "$WORK/build/$NAME.docx" "$UPLOAD/other_formats/"
 mkdir -p "$WORK/latex"; cp -r "$WORK/src/paper/main.tex" "$WORK/src/paper/figs" "$WORK/latex/"

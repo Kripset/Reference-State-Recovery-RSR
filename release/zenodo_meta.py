@@ -8,7 +8,8 @@ Reads <release_dir>/paper/main.tex and writes, in <release_dir>:
   CITATION.cff   Citation File Format 1.2.0
 The description is the paper's abstract, copied from main.tex. Licences (Nelson, 24 Dec 2026): CC BY 4.0
 for the paper, Apache-2.0 for the code. A Zenodo record carries one licence, so the record is CC BY 4.0 and
-the description says that the code zip is Apache-2.0.
+the description says that the code zip is Apache-2.0. CITATION.cff gives Apache-2.0 for the code and
+CC BY 4.0 for the paper (preferred-citation).
 No funding, competing-interests or AI-use wording is written either.
 """
 import json
@@ -27,7 +28,7 @@ EXTRA = [
     "Version {n}. Preprint; pure theory, with no real data.",
     "A companion paper applying these results to the recovery of human baselines is planned.",
     "Numerical checks: the Python scripts in checks/ of {repo}, at the commit named below, reproduce the numbers in Section S2 of the paper.",
-    "Files: the paper as one PDF, with its supplementary material after the references, and one zip of the check scripts and the build code (checks/, release/). Licences: the paper is CC BY 4.0; the code in the zip is Apache-2.0 (LICENSE and NOTICE in the zip).",
+    "Files: the paper as one PDF, with its supplementary material after the references, and one zip of the check scripts and the build code (checks/, release/). Licences: the paper is CC BY 4.0; the code in the zip is Apache-2.0 (APACHE-LICENSE and NOTICE in the zip).",
 ]
 # Terms the paper itself uses (counts in main.tex, 19 Dec 2026: identif* 133,
 # gauge 41, invariant 56, efficient information 17, identified set 11,
@@ -103,9 +104,8 @@ def main():
         f"  - family-names: {q(FAMILY)}",
         f"    given-names: {q(GIVEN)}",
         f"version: {q(VERSION)}",
-        "license:",
-        '  - "CC-BY-4.0"',
-        '  - "Apache-2.0"',
+        # One licence per part: a CFF list would mean either licence for everything.
+        'license: "Apache-2.0"',
         f"repository-code: {q(REPO)}",
         f"commit: {q(commit)}",
         f"abstract: {q(abstract)}",
@@ -117,6 +117,7 @@ def main():
         "  authors:",
         f"    - family-names: {q(FAMILY)}",
         f"      given-names: {q(GIVEN)}",
+        '  license: "CC-BY-4.0"',
         f'  notes: "Preprint, Version {VERSION.lstrip("v")}"',
     ]
     (rel / "CITATION.cff").write_text("\n".join(cff) + "\n", encoding="utf-8")

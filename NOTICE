@@ -2,7 +2,7 @@ Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium
 Copyright 2026 Nelson Dorbo Igbiriki
 
 Code: the scripts in checks/ and release/ are licensed under the Apache License,
-Version 2.0 (see LICENSE).
+Version 2.0 (see APACHE-LICENSE).
 
 Paper: the text and figures in paper/ (main.tex, figs/) and the built paper (PDF,
 Word and Markdown) are licensed under the Creative Commons Attribution 4.0
