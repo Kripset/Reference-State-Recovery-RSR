@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-TITLE = "Reference State Recovery"
+TITLE = "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium"
 import os
 VERSION = os.environ.get("VERSION", "v2")
 FAMILY, GIVEN = "Igbiriki", "Nelson Dorbo"
@@ -63,7 +63,8 @@ def main():
     rel = Path(sys.argv[1])
     commit, cdate = sys.argv[2], sys.argv[3]
     tex = (rel / "paper" / "main.tex").read_text(encoding="utf-8")
-    if not re.search(r"\\title\{%s\}" % re.escape(TITLE), tex):
+    m = re.search(r"\\title\{(.*?)\}\n", tex)
+    if not m or " ".join(m.group(1).replace("\\\\", " ").split()) != TITLE:
         sys.exit("title in main.tex differs from %r" % TITLE)
     abstract = abstract_text(tex)
 
