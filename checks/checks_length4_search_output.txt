@@ -1,0 +1,4 @@
+length-4 classes: 432  with non-empty outer bound: 352
+found potentially stable (certified witnesses, lower bound): 156
+occurring (class,signature) pairs certified exactly: 215
+candidate cuts: classes with an outer-bound signature never found: 35  pairs: 35

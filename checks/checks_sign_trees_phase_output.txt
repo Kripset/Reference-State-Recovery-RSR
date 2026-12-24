@@ -1,0 +1,5 @@
+T1 path-cofactor expansion, max rel err: 1.704296442817331e-15
+T1+T3 reciprocal trees: Hurwitz samples 99452  rho not all +: 0  sign-law mismatches: 0
+T2(b): samples with trace<0, r2>0: 36092  max E2: -0.005254542551349199
+P: J(v), 1/v, 2e^-v: [(0.1, np.float64(10.0), 10.0, np.float64(1.80967)), (0.5, np.float64(1.99891), 2.0, np.float64(1.21306)), (1, np.float64(0.94892), 1.0, np.float64(0.73576)), (2, np.float64(0.30297), 0.5, np.float64(0.27067)), (4, np.float64(0.03729), 0.25, np.float64(0.03663)), (6, np.float64(0.00497), 0.16667, np.float64(0.00496))]
+P: Stuart-Landau |E e^{i(theta-wt)}| vs e^{-Dt}: {2: (np.float64(0.9605), np.float64(0.9608)), 5: (np.float64(0.906), np.float64(0.9048)), 10: (np.float64(0.8229), np.float64(0.8187)), 20: (np.float64(0.6653), np.float64(0.6703))}
