@@ -185,12 +185,12 @@ absent = {
 }
 present = {
     "senses paragraph": r"\paragraph{What ``identified'' means.}",
-    "prior excluded": "A prior block is left out of this test",
+    "prior excluded": "it is left out of every identification statement",  # v2 wording; v1: "A prior block is left out of this test"
     "constant rank": "under the constant-rank hypothesis it is necessary",
     "x1 nonzero": r"$x_1\neq0$ after it",
     "union over eta": r"For unknown $\eta$ it is the union",
-    "bounded below sigma": "below the smallest singular value of the altered dynamics",
-    "has power": "has power against any failure",
+    "bounded below sigma": r"the set is bounded if $\xi<1$ and unbounded if $\xi\geq1$",  # v2 wording (Prop 3.5(c)); v1 abstract sentence removed
+    "has power": "Against what it has power",  # v2 wording (Thm 8.4); v1 sentence moved out of Section 1
     "same value": "takes the same value in the target and in the members",
     "time-t invariant": r"\emph{invariant at time $t$}",
     "additive noise": "under additive noise",

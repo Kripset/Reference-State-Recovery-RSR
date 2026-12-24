@@ -16,9 +16,17 @@ import sys
 from pathlib import Path
 
 TITLE = "Reference State Recovery"
-VERSION = "v1"
+import os
+VERSION = os.environ.get("VERSION", "v2")
 FAMILY, GIVEN = "Igbiriki", "Nelson Dorbo"
-REPO = "https://github.com/medtechNelson/RSR"
+REPO = "https://github.com/Kripset/RSR"
+# Added to the Zenodo description after the abstract (Nelson, 24 Dec 2026):
+# version and status, the planned companion paper, and where the checks are.
+EXTRA = [
+    "Version {n}. Preprint; pure theory, with no real data.",
+    "A companion paper applying these results to the recovery of human baselines is planned.",
+    "Numerical checks: the Python scripts in checks/ of {repo}, at the commit named below, reproduce the numbers in Section S2 of the paper.",
+]
 # Terms the paper itself uses (counts in main.tex, 19 Dec 2026: identif* 133,
 # gauge 41, invariant 56, efficient information 17, identified set 11,
 # conservation law 7, information matrix 5, equilibri* 17).
@@ -42,7 +50,10 @@ def abstract_text(tex: str) -> str:
     if not m:
         sys.exit("no abstract found in main.tex")
     a = " ".join(m.group(1).split())
-    # The abstract is plain prose; refuse to guess if it gains LaTeX markup.
+    # Inline math the abstract is known to use, written as plain text.
+    for tex_, txt in ((r"$\Delta=UF$", "\u0394 = UF"), (r"$U$", "U"), (r"$F$", "F")):
+        a = a.replace(tex_, txt)
+    # Anything else is left for a person to convert rather than guessed.
     if re.search(r"[\\$]", a):
         sys.exit("abstract contains LaTeX markup; convert it by hand")
     return a.replace("~", " ").replace("--", "\u2013")
@@ -61,7 +72,8 @@ def main():
         "upload_type": "publication",
         "publication_type": "preprint",
         "creators": [{"name": f"{FAMILY}, {GIVEN}"}],
-        "description": "<p>" + abstract + "</p>",
+        "description": "<p>" + abstract + "</p>" + "".join(
+            "<p>" + e.format(n=VERSION.lstrip("v"), repo=REPO) + "</p>" for e in EXTRA),
         "keywords": KEYWORDS,
         "version": VERSION,
         "language": "eng",
@@ -98,7 +110,7 @@ def main():
         "  authors:",
         f"    - family-names: {q(FAMILY)}",
         f"      given-names: {q(GIVEN)}",
-        '  notes: "Preprint, Version 1"',
+        f'  notes: "Preprint, Version {VERSION.lstrip("v")}"',
     ]
     (rel / "CITATION.cff").write_text("\n".join(cff) + "\n", encoding="utf-8")
 

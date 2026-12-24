@@ -1,18 +1,27 @@
 cff-version: 1.2.0
-title: "rsr"
-message: "If you use this software or research framework, please cite it using these metadata."
+title: "Reference State Recovery"
+message: "If you use this work, please cite it as below."
 type: software
 authors:
   - family-names: "Igbiriki"
-    given-names: "Nelson"
+    given-names: "Nelson Dorbo"
     alias: "medtechNelson"
-    orcid: "https://orcid.org"
-    website: "https://vercel.app"
-repository-code: "https://github.com/Cybvar/RSR"
-url: "https://vercel.app"
+version: "v2"
+repository-code: "https://github.com/Kripset/RSR"
+abstract: "Domain-free identification theory for altered dynamical systems: when the equilibrium a stable linear system would have kept without a one-time alteration can be recovered, and from what information. Paper 1, with Python scripts that check its closed forms."
 keywords:
-  - biomedical-engineering
-  - digital-health
-  - medical-ai
-  - state-recovery
   - reference-state-recovery
+  - state-recovery
+  - identification
+  - identified set
+  - efficient information
+  - pooled information matrix
+  - route diagrams
+  - invariants
+preferred-citation:
+  type: unpublished
+  title: "Reference State Recovery"
+  authors:
+    - family-names: "Igbiriki"
+      given-names: "Nelson Dorbo"
+  notes: "Preprint, Version 2"
