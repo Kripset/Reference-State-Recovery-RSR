@@ -1,6 +1,6 @@
 # Release notes: Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium, Version 2
 
-- Source commit: `dd165a588dbd3c0559d70403e31264fa3dfcc409` (2026-12-24T22:13:37+00:00) of https://github.com/Kripset/Reference-State-Recovery-RSR
+- Source commit: `b9802884bf679ef0ef3b92782afa38de8f29fc7c` (2026-12-24T22:27:08+00:00) of https://github.com/Kripset/Reference-State-Recovery-RSR
 - SHA-256 of paper/main.tex: `1944a5ccb8596462866161eae57cc9624492011e1c7002c710d086c6797853b7`
 - SHA-256 of the Declarations section (from `\section*{Declarations}` to `\section*{References}`): `55cce823e0fcfe31bf9b98bc55943d963eda67ae31732517e73024df5bfaa20e`, unchanged from the approved text
 - PDF: pdflatex x3, 60 pages, 0 overfull boxes
