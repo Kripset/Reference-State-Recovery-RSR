@@ -121,7 +121,7 @@ PYV="$(python3 -c 'import sys,numpy,scipy;print(f"Python {sys.version.split()[0]
 TEXV="$(pdflatex --version | head -1)"
 PANV="$(pandoc --version | head -1)"
 cat > "$REL/RELEASE_NOTES.md" <<EOF
-# Release notes: Reference State Recovery, Version ${VERSION#v}
+# Release notes: Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium, Version ${VERSION#v}
 
 - Source commit: \`$COMMIT\` ($COMMIT_DATE) of https://github.com/Kripset/RSR
 - SHA-256 of paper/main.tex: \`$TEX_SHA\`

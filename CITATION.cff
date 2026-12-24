@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Reference State Recovery"
+title: "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
@@ -20,7 +20,7 @@ keywords:
   - invariants
 preferred-citation:
   type: unpublished
-  title: "Reference State Recovery"
+  title: "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium"
   authors:
     - family-names: "Igbiriki"
       given-names: "Nelson Dorbo"
