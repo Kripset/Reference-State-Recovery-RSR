@@ -100,7 +100,7 @@ A companion paper applying the results to the recovery of human baselines is pla
 | Path | Contents |
 |---|---|
 | `paper/main.tex` | LaTeX source. The references are typed in the document; there is no `.bib` file. |
-| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2, 57 pages: main text pages 1 to 36, declarations and references from page 36, supplementary material (long proofs, numerical checks, moved results, the known-versus-new table) from page 41. |
+| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2: the main text, then the declarations and references, then the supplementary material (long proofs, numerical checks, moved results, the known-versus-new table). |
 | `paper/figs/` | Figures 1 to 4 (`fig*.png`) and the route diagrams (`rd_*.png`). |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms carried over from Version 1. Seeds 20261217 to 20261220. Writes `checks_paper1.json`. |
 | `checks/figures_paper1.py` | Draws Figures 1 to 4 and prints the numbers beside them (`figures_paper1_output.txt`). Seed 20261221. |
@@ -120,7 +120,8 @@ A companion paper applying the results to the recovery of human baselines is pla
 | `checks/length3_exact.py` | The length-3 classification (Theorem 3.10) in exact rational arithmetic, standard library only: the same 288 pairs as `length3_resolve.wl`, by recursion, inertia, rational witnesses and polynomial certificates (`length3_cell_witnesses.json`, `length3_certificates.json`), and the same counts {288, 30, 258, 25}, so the Wolfram result can be reproduced without Wolfram. No randomness. Writes `length3_exact.json`. |
 | `checks/run_all_checks.py` | Reruns every script above in a temporary copy and compares each output file and console record with the committed one, byte for byte. `--skip-slow` leaves out `checks_rebuild.py`; `--figures` also runs the figure scripts. Exit status 0 when all match. |
 | `arxiv/` | arXiv package from Version 1: source tarball and plain-text abstract. Not yet rebuilt for Version 2. |
-| `release/` | Scripts that build the Zenodo release (`build_zenodo_release.sh`, metadata in `zenodo_meta.py`). `release/zenodo_v1/` is the built Version 1 release folder. |
+| `release/` | Scripts that build the Zenodo release (`build_zenodo_release.sh`, metadata in `zenodo_meta.py`). `release/zenodo_v1/` and `release/zenodo_v2/` are built release folders, each a snapshot of the commit it names; v1 was built before the move to this repository and still names the old address `medtechNelson/RSR`. |
+| `APACHE-LICENSE`, `LICENSE-CC-BY-4.0.txt`, `NOTICE` | The two licences and the notice that says which covers what (see [Licence](#licence)). |
 
 Supplement S2 of the paper names, for each row of its table, the script and seed that produced the numbers, and pins the `checks/` folder by its git tree identifier (`git rev-parse HEAD:checks`).
 
@@ -167,7 +168,16 @@ Zenodo DOI: to be added when Version 2 is deposited.
 
 ## Licence
 
-The paper (text and figures in `paper/`, and the PDF, Word and Markdown built from it) is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The code (the scripts in `checks/` and `release/`) is licensed under the [Apache License 2.0](LICENSE). See [`NOTICE`](NOTICE). Copyright 2026 Nelson Dorbo Igbiriki.
+The repository holds two kinds of work under two licences.
+
+| What | Licence | Licence file |
+|---|---|---|
+| The paper: its text and figures in `paper/` (`main.tex`, `figs/`), the compiled PDF, and the Word and Markdown versions built from it | Creative Commons Attribution 4.0 International (CC BY 4.0) | [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) |
+| The code: every script in `checks/` and `release/` | Apache License, Version 2.0 | [`APACHE-LICENSE`](APACHE-LICENSE) |
+
+[`NOTICE`](NOTICE) states this split, the copyright and how to credit the work. Under Apache-2.0, anyone who redistributes the code must keep the NOTICE file with it. Under CC BY 4.0, anyone who reuses the paper or its figures must credit the author, link the licence and say what they changed.
+
+Copyright 2026 Nelson Dorbo Igbiriki.
 
 ## Contact
 

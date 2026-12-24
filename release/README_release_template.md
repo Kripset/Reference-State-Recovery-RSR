@@ -11,7 +11,7 @@ One record with two files:
 | File | What it is | Licence |
 |---|---|---|
 | `Reference_State_Recovery_<version>.pdf` | The paper, with its supplementary material (Sections S1 to S5) after the references | CC BY 4.0 |
-| `Reference_State_Recovery_<version>_checks_and_code.zip` | `checks/` (every check script, its seeds and committed output) and `release/` (the build code), with this README, the release notes, `CITATION.cff`, `.zenodo.json`, `LICENSE`, `LICENSE-CC-BY-4.0.txt` and `NOTICE` | Apache-2.0 |
+| `Reference_State_Recovery_<version>_checks_and_code.zip` | `checks/` (every check script, its seeds and committed output) and `release/` (the build code), with this README, the release notes, `CITATION.cff`, `.zenodo.json`, `APACHE-LICENSE`, `LICENSE-CC-BY-4.0.txt` and `NOTICE` | Apache-2.0 |
 
 Word, Markdown, the LaTeX source and an arXiv-style source archive are built beside the record, in `other_formats/`, and are not uploaded.
 
@@ -23,7 +23,7 @@ Word, Markdown, the LaTeX source and an arXiv-style source archive are built bes
 | `checks/` | The check scripts and their output. `checks/run_all_checks.py` reruns them all and compares with the committed output. Supplement S2 names the script and seed behind each number and pins the folder by its git tree identifier. |
 | `CITATION.cff`, `.zenodo.json` | Citation and Zenodo metadata. The Zenodo description is the paper's abstract. |
 | `RELEASE_NOTES.md` | Commit, tool versions, check results and hashes. |
-| `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `NOTICE` | Apache-2.0 for the code, CC BY 4.0 for the paper. |
+| `APACHE-LICENSE`, `LICENSE-CC-BY-4.0.txt`, `NOTICE` | Apache-2.0 for the code (`APACHE-LICENSE`), CC BY 4.0 for the paper (`LICENSE-CC-BY-4.0.txt`); `NOTICE` says which covers what. |
 | `MANIFEST.sha256` | SHA-256 of every file in this folder. |
 
 ## Build
