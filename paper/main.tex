@@ -40,13 +40,13 @@
 \title{Reference State Recovery:\\ Identifying an Unobserved Counterfactual Equilibrium}
 \hypersetup{pdftitle={Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium},pdfauthor={Nelson Dorbo Igbiriki}}
 \author{Nelson Dorbo Igbiriki}
-\date{Version 2}
+\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Once a system has been altered, its earlier state is gone from view. We ask when that state can still be recovered from what remains. The system is linear and stable near equilibrium, altered once in its rates, couplings or forcing, and observed only afterwards; the earlier state, its reference, is the equilibrium it would have kept. Our first theorem (Theorem 3.2) answers the question for an alteration that acts through a known channel, $\Delta=UF$ with $U$ known and $F$ free. The references consistent with the altered system are the solutions of the laws the channel cannot reach, a flat whose dimension is the number of channels, minus at most one closed half-line. With two or more channels the half-line is the ray through the negated forcing. With one channel it is a half-line or nothing, according to the signs of the forcing in controller coordinates. When the forcing lies outside the channel's reachable subspace, nothing is removed. Stability of the earlier system therefore adds almost nothing to the preserved laws, and any recovery needs information from outside the altered state. A second theorem (Theorem 5.10) says what the unit itself keeps. For alterations through a channel, the linear invariants are exactly the rows that vanish on the channel's reachable subspace, and when the alteration may vary in time the reference is identified from the present state exactly when those rows see it. Outside information is sorted by its source, the unit's later data, other units and records, and one pooled information matrix decides when sources identify the reference together (Theorem 9.1). The paper is theory, with no real data; closed forms are checked by simulation.
+Once a system has been altered, its earlier state is gone from view. We ask when that state can still be recovered from what remains. The system is linear and stable near equilibrium, altered once in its rates, couplings or forcing, and observed only afterwards; the earlier state, its reference, is the equilibrium it would have kept. Our first theorem (Theorem 3.2) answers the question for an alteration that acts through a known channel, $\Delta=UF$ with $U$ known and $F$ free. The references consistent with the altered system are the solutions of the laws the channel cannot reach, a flat whose dimension is the number of channels, minus at most one closed half-line. With two or more channels the half-line is the ray through the negated forcing. With one channel it is a half-line or nothing, according to the signs of the forcing in controller coordinates. When the forcing lies outside the channel's reachable subspace, nothing is removed. Stability of the earlier system therefore adds almost nothing to the preserved laws, and any recovery needs information from outside the altered state. A second theorem (Theorem 5.10) says what the unit itself keeps. For alterations through a channel, the linear invariants are exactly the rows that vanish on the channel's reachable subspace, and when the alteration may vary in time the reference is identified from the present state exactly when those rows see it. When the alteration keeps the sign of every interaction, the identified set is a union of sign orthants, and for tree networks a path rule gives it exactly. An oscillating unit remembers the phase of its reference only for a time of the order of the inverse of its phase diffusion. Outside information is sorted by its source, the unit's later data, other units and records, and one pooled information matrix decides when sources identify the reference together (Theorem 9.1). The paper is theory, with no real data; closed forms are checked by simulation.
 \end{abstract}
 
 \section{The problem and the thesis}
@@ -61,7 +61,7 @@ This paper treats the identification question itself: what the altered system te
 
 \paragraph{The routes.} Everything beyond the altered system is sorted by its source: the unit's own behaviour after the alteration (Route 1), other units (Route 2), and records and preserved laws of the unit (Route 3). The sorting is a convention (Remark~\ref{rem:partition}). For each route we give an exact condition for identification, in one of the senses of Section~\ref{sec:setting}, and a bound on precision. Each source of data contributes one block of a stacked Jacobian, and the pooled efficient information of the routes whose data exist decides whether they identify the reference together, alone or not at all (Lemma~\ref{lem:pooled}). A prior from a cohort adds precision but never counts towards identification. Theorem~\ref{thm:central} collects the results. Short proofs are given in place; the longer ones, the numerical checks and a few secondary results are in the Supplementary material after the references (Sections S1 to S3).
 
-\paragraph{What exists, and what is new.} Most of the ingredients are known, and we say so result by result; the table in Supplementary Section S4 sets each known result against what we add. The channel theorem is, as far as we found, new. Structured mapping problems settle the analogous question for definite and dissipative matrices (Bierly et al., 2025; Baghel et al., 2021), and static output feedback supplies the tool, but we found no statement of the identified set for a stable matrix altered through a channel, nor of the one-channel sign rule. The invariant theorem is classical geometric control in its mathematics; what we add is its reading as the exact limit of strict recovery from the present state. Other results new in form are the curve of references consistent with drift (Theorem~\ref{thm:drift}), the flat-path impossibility and the horizon for any memory kernel (Theorem~\ref{thm:kernel}), the limit of an invariant's information (Theorem~\ref{thm:invhorizon}(b)), the element-resolved accumulator (Theorem~\ref{thm:elements}), the cohort-centred identity (Theorem~\ref{thm:centred}) and the pooled criterion with its shared-nuisance case (Section~\ref{sec:together}). These claims rest on a search of structural identifiability, partial identification, matrix mapping problems, control theory, systems biology, econometrics and engineering practice, and a search can miss earlier work.
+\paragraph{What exists, and what is new.} Most of the ingredients are known, and we say so result by result; the table in Supplementary Section S4 sets each known result against what we add. The channel theorem is, as far as we found, new. Structured mapping problems settle the analogous question for definite and dissipative matrices (Bierly et al., 2025; Baghel et al., 2021), and static output feedback supplies the tool, but we found no statement of the identified set for a stable matrix altered through a channel, nor of the one-channel sign rule. The invariant theorem is classical geometric control in its mathematics; what we add is its reading as the exact limit of strict recovery from the present state. Other results new in form are the curve of references consistent with drift (Theorem~\ref{thm:drift}), the flat-path impossibility and the horizon for any memory kernel (Theorem~\ref{thm:kernel}), the limit of an invariant's information (Theorem~\ref{thm:invhorizon}(b)), the element-resolved accumulator (Theorem~\ref{thm:elements}), the cohort-centred identity (Theorem~\ref{thm:centred}) and the pooled criterion with its shared-nuisance case (Section~\ref{sec:together}). For alterations that keep their signs (Section~\ref{sec:signs}), the tree sign law restates loop analysis in a form that gives the identified set exactly, as whole orthants. That stability can cut a sign class through a Hurwitz coefficient other than the determinant, the result for reciprocal trees and the exact classification of chains of length three are, as far as we found, new; the law for longer chains is open. The bound on how long an oscillating unit remembers its phase (Theorem~\ref{thm:phase}) is built from known parts, and its closed form under shear is new. These claims rest on a search of structural identifiability, partial identification, matrix mapping problems, control theory, systems biology, econometrics and engineering practice, and a search can miss earlier work.
 
 \paragraph{How to read this paper.} Sections~\ref{sec:setting} to~\ref{sec:engine} are needed for every route. Sections~\ref{sec:route1} to~\ref{sec:route3} can be read in any order, and Section~\ref{sec:together} puts them together.
 
@@ -177,6 +177,81 @@ Part (a) is the normwise backward-error theorem of Rigal and Gaches (1967); Oett
 \includegraphics[width=0.84\textwidth]{figs/fig1_identified_sets.png}
 \caption{What the altered system leaves open, drawn for $p=2$ with one stable $A'$ and one forcing $\gtil$; the black dot is the adapted state $\ma$ in (a) to (c) and the true $(x_0,\kappa)$ in (d). (a) If the forcing may change, only the origin is excluded (Corollary~\ref{thm:gauge}(a)). (b) Under A0 with unrestricted dynamics one closed half-line is excluded (Corollary~\ref{thm:gauge}(b)); the references of 6000 simulated random Hurwitz matrices all stay off it, the nearest at about 14 degrees. Panels (a) and (b) illustrate the statements; the shading is drawn from the theorem, not computed. (c) A size bound $\rho=0.6\,r_{\mathbb C}$ with $\beta=0$ gives the bounded set $S$ of Proposition~\ref{prop:norm}; dots are the references of 1500 of 4000 simulated admissible systems, and over all 4000 the largest value of $\frac{\|A'm+\gtil\|}{\rho\|m\|}$ is $0.995$, below the limit of 1. (d) The angle law of Theorem~\ref{thm:angle} with $n=6$, $s=0.3$, $\kappa=1.2$, $x_0=1$, $c=0.5$: proportional loadings leave the whole curve $\kappa(cx_0+1)=\mathrm{const}$ open, independent loadings give the 95\% ellipse. Code: \texttt{checks/figures\_paper1.py}.}\label{fig:sets}
 \end{figure}
+
+
+\subsection{Alterations that keep their signs}\label{sec:signs}
+
+\paragraph{Symbols reused in this subsection.} $Q$ is a sign pattern (in Section~\ref{sec:together} it is an agreement statistic); $B=-A$; $r_v$ is a net self-regulation and $\rho_v$ its sign; $\pi_i$ is the sign of a path; for a chain, $d_v$ is a diagonal entry of $B$, $c_v$ the product of the two couplings between $v$ and $v+1$, $\kappa_v$ its sign and $\tau_v$ a trailing minor.
+
+What is known about an alteration is often qualitative: every interaction keeps its sign and only its strength changes. A drug that weakens an inhibition does not turn it into an activation. Under A0 this is the class $\Gamma_{\mathrm{sgn}}=\{(\Delta,0):\ \operatorname{sgn}(A'-\Delta)=\operatorname{sgn}A'\}$. With $Q=\operatorname{sgn}A'$ the pre-alteration rates range over
+\[\mathcal Q_H=\{A:\ \operatorname{sgn}A=Q,\ A\ \text{Hurwitz}\},\qquad I_{\mathrm{sgn}}=\{-A^{-1}\gtil:\ A\in\mathcal Q_H\},\]
+and we take the forcing to enter one node, $\gtil=g_ke_k$ with $g_k\neq0$. For a positive diagonal $D$ the map $A\mapsto D_{kk}^{-1}DAD^{-1}$ keeps the pattern and the Hurwitz property and moves the reference from $m$ to $Dm$. So $I_{\mathrm{sgn}}$ is a union of orbits of the positive diagonal matrices, and of the reference only its signs can be identified. That a scaling symmetry leaves only scale-free quantities identifiable is known (Castro and de Boer, 2020), and an identified set that is a union of symmetry orbits is the general picture of Borgqvist et al.\ (2024, Theorem~1). What remains is to find which signs.
+
+\paragraph{Trees.} Call $Q$ a \emph{tree} if $Q_{ij}\neq0$ exactly when $Q_{ji}\neq0$ for $i\neq j$, and the graph of these pairs is a tree. Root it at $k$. For a node $i$ let $P_i$ be the path from $k$ to $i$, and $\pi_i$ the product of the signs $Q_{v'v}$ over its edges, each read from $v$ to the next node $v'$, the direction of influence. Eliminate the tree from the leaves up and set
+\[r_v=B_{vv}-\sum_{d\ \text{child of}\ v}\frac{B_{vd}B_{dv}}{r_d},\qquad \rho_v=\operatorname{sgn}r_v .\]
+$r_v$ is the \emph{net self-regulation} of $v$, its self-damping once every feedback through its descendants is counted. It is the Schur complement of the subtree $T_v$ rooted at $v$ onto $v$, so $\det B[T_v]=\prod_{u\in T_v}r_u$.
+
+\begin{theorem}[Tree sign law]\label{thm:treesign} Let $Q$ be a tree rooted at $k$.
+(a) For every $A\in\mathcal Q_H$ with all $r_v\neq0$, $\operatorname{sgn}m_i=\operatorname{sgn}(g_k)\,\pi_i\prod_{v\in P_i}\rho_v$ for every node $i$.
+(b) The map from $\rho\in\{\pm1\}^p$ to the sign vector $\sigma$ of $m$ in (a) is a bijection: $\sigma_k=\operatorname{sgn}(g_k)\rho_k$, and $\sigma_v=\sigma_u Q_{vu}\rho_v$ for $u$ the parent of $v$.
+(c) Let $R_H$ be the set of $\rho$ that occur over $\mathcal Q_H$. The points of $I_{\mathrm{sgn}}$ with no zero coordinate form the union, over $\rho\in R_H$, of the open orthants with sign vector $\sigma(\rho)$, and each of these orthants lies wholly in $I_{\mathrm{sgn}}$.
+\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:treesign}.\end{proof}
+
+In words: the sign of the reference at node $i$ is the sign of the forcing, times the sign of the path of influence from the input to $i$, times the signs of the net self-regulation of the nodes on that path. Nodes off the path do not enter, so positive feedback anywhere off $P_i$ cannot change the sign of $m_i$. $I_{\mathrm{sgn}}$ can also have points on coordinate faces, where an off-path subtree is singular: $A=\left(\begin{smallmatrix}-1&0.5&0\\-0.4&-1&1\\0&1&-1\end{smallmatrix}\right)$ is Hurwitz, and with $\gtil=e_0$ it has $r_1=0$ and $m=(0,-2,-2)$. The core of (a), a path from the input times the feedback of the complementary subsystem, is loop analysis of qualitative community matrices (Dambacher, Li and Rossignol, 2002). New in form are the net self-regulations as the only magnitudes that enter, the bijection (b) and the reading of the identified set as whole orthants.
+
+Which signatures occur is a question about stability alone. Let $F$ be the set of $\rho$ that the pattern allows node by node from the leaves: $\rho_v$ may be any sign taken by a term of $r_v$, that is any nonzero element of $\{-Q_{vv}\}\cup\{-Q_{vd}Q_{dv}\rho_d:\ d\ \text{child of}\ v\}$.
+
+\begin{proposition}[What stability cuts]\label{prop:signcut} Let $Q$ be a tree.
+(a) $R_H\subseteq F\cap\{\prod_v\rho_v=+1\}$.
+(b) The inclusion can be strict. For $Q=\left(\begin{smallmatrix}+&0&+\\0&+&-\\+&+&-\end{smallmatrix}\right)$ and $k=0$, the signature $\rho=(-,-,+)$ lies in $F$ and has product $+1$, but no $A\in\mathcal Q_H$ realises it.
+(c) $I_{\mathrm{sgn}}$ is nonempty exactly when $Q$ is potentially stable, that is when $\mathcal Q_H\neq\emptyset$.
+\end{proposition}
+\begin{proof}(a) $\rho_v$ is the sign of a sum of the terms listed, so it is one of their signs, and $\prod_v r_v=\det B>0$ for every Hurwitz $A$. (c) is the definition. For (b) see Supplementary Section S1, page~\pageref{pf:prop:signcut}.\end{proof}
+
+Part (a) is the correspondence principle of qualitative comparative statics (Bassett, Maybee and Quirk, 1968): stability fixes the sign of the determinant. Part (b) shows that stability cuts more than that, through a Hurwitz coefficient other than the determinant; we found no earlier statement of it. By (c), an exact description of $R_H$ for every pattern would contain the characterisation of potentially stable sign patterns, which is open in general (Grundy, Olesky and van den Driessche, 2012); for trees of order less than five it is settled by Johnson and Summers (1989). For any fixed pattern $R_H$ is decidable, since it is a semialgebraic question.
+
+\begin{theorem}[Reciprocal trees]\label{thm:reciprocal} Let $Q$ be a tree in which every edge is reciprocal of one sign, $Q_{ij}Q_{ji}=+1$. Then $\mathcal Q_H\neq\emptyset$ if and only if $Q_{vv}=-1$ for every $v$, and in that case $R_H=\{(+,\dots,+)\}$ and
+\[I_{\mathrm{sgn}}=\{m:\ \operatorname{sgn}m_i=\operatorname{sgn}(g_k)\,\pi_i\ \text{for every}\ i\}.\]
+\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:reciprocal}.\end{proof}
+
+Mutual activation and mutual inhibition fill such a pattern with positive feedback loops, so it is far from sign stable, yet stability alone fixes the sign of the reference at every node, and nothing about its magnitudes. The matrix fact underneath is classical: a positive definite matrix whose graph is a tree has an inverse whose sign pattern the graph fixes. The identification reading is ours.
+
+\paragraph{Chains.} A chain $0-1-\dots-(n-1)$ with the input at node $0$ is the simplest tree beyond a star. $B$ is tridiagonal; write $d_v=B_{vv}$ and $c_v=B_{v,v+1}B_{v+1,v}$, with sign $\kappa_v$. The recursion runs from the far end, $r_{n-1}=d_{n-1}$ and $r_v=d_v-\frac{c_v}{r_{v+1}}$, and the trailing minors are $\tau_v=\det B[v..n-1]=\prod_{u\geq v}r_u$. A diagonal similarity removes everything about the couplings except the signs $\kappa_v$, so a chain's sign class is the pair $(\operatorname{sgn}d,\kappa)$.
+
+\begin{proposition}[Bounds for chains of any length]\label{prop:chainbounds} For a chain sign class:
+(a) $R_H\subseteq F\cap\{\prod_v\rho_v=+1\}$;
+(b) if some magnitudes in the class make every trailing minor positive, then $(+,\dots,+)\in R_H$;
+(c) if the segments $0..j$ and $j+1..n-1$ have positive stable realisations with signatures $\rho^1$ and $\rho^2$, then $(\rho^1,\rho^2)\in R_H$.
+\end{proposition}
+\begin{proof}(a) is Proposition~\ref{prop:signcut}(a). (b) By Fisher and Fuller (1958) there is a positive diagonal $D$ with $DB$ positive stable; $DB$ has the same sign class and trailing minors $\tau_v\prod_{u\geq v}D_{uu}>0$. (c) Give the cut edge the couplings $\varepsilon$ and $\kappa_j\varepsilon$. As $\varepsilon\to0$ the eigenvalues tend to those of the two blocks, so $B$ stays positive stable for small $\varepsilon$; the minors $\tau_v$ below the cut do not change, and above it $\tau_v\to\det B[v..j]\det B[j+1..n-1]$ with the second factor positive.\end{proof}
+
+Part (b) is the theorem of Fisher and Fuller (1958). The weak-coupling argument of (c) is the technique of Grundy, Olesky and van den Driessche (2012). Neither bound is exact in general. At length three the gap can be closed.
+
+\begin{theorem}[Chains of length three]\label{thm:length3} Let $n=3$, $d_2\neq0$, and count only signatures with no zero trailing minor. Of the 72 sign classes ($d_0,d_1\in\{-,0,+\}$, $d_2\in\{-,+\}$, $\kappa\in\{\pm\}^2$), 25 are potentially stable. In 21 of these every signature of the outer bound $F\cap\{\prod_v\rho_v=+1\}$ occurs. In the other four exactly one is cut:
+\begin{center}\small
+\begin{tabular}{ccc}
+\toprule
+signs of $(d_0,d_1,d_2)$ & signs of $(\kappa_0,\kappa_1)$ & cut signature $\rho$\\
+\midrule
+$(-,-,+)$ & $(-,-)$ & $(-,-,+)$\\
+$(0,-,+)$ & $(-,-)$ & $(-,-,+)$\\
+$(-,+,-)$ & $(+,-)$ & $(-,+,-)$\\
+$(0,+,-)$ & $(+,-)$ & $(-,+,-)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}The four cuts are proved by hand in Supplementary Section S1, page~\pageref{pf:thm:length3}. The rest is computer-assisted. Each of the 30 (class, signature) pairs that occur has an exact rational witness, checked in rational arithmetic against the Hurwitz conditions. Each of the other 258 pairs was shown empty by quantifier elimination over the reals (cylindrical algebraic decomposition), with no case undecided. Both checks are in \texttt{checks/} (Supplementary Section S2).\end{proof}
+
+All four cuts have an undamped root, $d_0\leq0$, and a far pair that is a saddle, $\tau_1<0$. The damping that the trace needs must then come from the far pair, and it cannot come without breaking the Hurwitz condition $E_1E_2-E_3>0$, where $E_j$ is the sum of the $j\times j$ principal minors of $B$. The cut is again a Hurwitz effect and not a determinant effect.
+
+\begin{remark}[Longer chains and stars]\label{rem:longchains} The obvious reading of Theorem~\ref{thm:length3}, that a trailing block of negative determinant needs a damped node above it, fails at length four. Take
+\begin{gather*}d=(-0.168,-0.483,0,3.384),\\ (B_{v,v+1})_v=(4.49,0.659,4.858),\qquad (B_{v+1,v})_v=(-1.916,-3.23,-3.206),\end{gather*}
+so that every 2-cycle is negative and nodes 0 to 2 are undamped. This $B$ is positive stable (its Hurwitz determinants are positive in exact arithmetic), and its trailing minors are $134.04$, $-0.3195$, $15.57$ and $3.384$, so $\rho=(-,-,+,+)$. Adding a leaf instead of a node has the same effect. The star with root $0$, centre $1$ and leaves $2$ and $3$,
+\[B=\begin{pmatrix}0&1&0&0\\ \frac{13}{2}&\frac{27}{10}&2&\frac{63}{10}\\ 0&-\frac{53}{10}&-\frac65&0\\ 0&-\frac12&0&\frac25\end{pmatrix},\]
+is positive stable, with an undamped root, both leaf cycles negative and a centre block of determinant $-\frac{209}{250}$. So an undamped root can stabilise a saddle centre block once there are two leaves, and the cuts of Theorem~\ref{thm:length3} are an effect of small size. A search over the 432 length-four classes (Supplementary Section S2) found 156 potentially stable classes, each with a witness checked in rational arithmetic, and 35 with one signature of the outer bound that it never realised. These counts are a lower bound and a list of candidate cuts, not theorems; an earlier search in our working notes found 193 and 37, so they depend on the search, and we have not reconciled them with the classification of Johnson and Summers (1989). The exact law for chains of every length is open.\end{remark}
 
 
 \section{One criterion for every route}\label{sec:engine}
@@ -412,6 +487,25 @@ Closure plus shared gain (Corollary~\ref{cor:closure}) & yes & yes \\
 \end{center}
 
 The gauge falls only where both columns read yes (Theorem~\ref{thm:invescape}(c)). Out of reach: a class that steers two references to the same data (Theorem~\ref{thm:reach}(b)); calibration without one of the three structures; imperfect closure, at a cost growing like $\varepsilon t$ (Proposition~\ref{prop:leak}); an unknown closure time; and elements that have turned over.
+
+\subsection{Oscillating units: how long the phase is remembered}\label{sec:phase}
+
+\paragraph{Symbols reused in this subsection.} $\theta$ is a phase and $\omega$ a frequency; $u$ is an amplitude deviation, $\lambda$ its decay rate and $c_\theta$ the shear from amplitude to phase; $\mathcal D$ is a phase diffusion coefficient; $E=1-e^{-\lambda t_1}$.
+
+When the altered dynamics has a stable limit cycle, the contraction erases the amplitude of the reference but not its timing: the pre-alteration state sets an asymptotic phase $\psi\in S^1$. Without noise the phase is a balance law of the kind in Section~\ref{sec:invariants}, and its information does not decay. Under process noise it does. Let the altered unit follow $dz=f(z)\,dt+\Sigma^{1/2}dW$ for $t\geq0$, where $f$ has a hyperbolic stable limit cycle of frequency $\omega$, and let the data be anything observed at or after a time $t_1>0$: one reading or a continuous record, through any read-out and with any observation noise. Write $J(v)$ for the Fisher information of the wrapped normal location family with variance $v$.
+
+\begin{theorem}[Phase memory]\label{thm:phase}
+(a) Everything observed from $t_1$ on carries at most the Fisher information about $m_0$ that the state $z(t_1)$ carries.
+(b) If the phase obeys $d\theta=\omega\,dt+\sqrt{2\mathcal D}\,dW$ with $\theta(0)=\psi$, the bound in (a) for $\psi$ is $J(2\mathcal Dt_1)$, attained by a noise-free reading of the phase at $t_1$, and $J(v)=\frac1v\,(1+o(1))$ as $v\to0$, $J(v)=2e^{-v}\bigl(1+O(e^{-v/2})\bigr)$ as $v\to\infty$.
+(c) In the amplitude--phase normal form $du=-\lambda u\,dt+\sigma_u\,dW_1$, $d\theta=(\omega+c_\theta u)\,dt+\sigma_\theta\,dW_2$, with independent noises, $u$ stationary at $t=0$ and $\theta(0)=\psi$, put $2\mathcal D=\sigma_\theta^2+\frac{c_\theta^2\sigma_u^2}{\lambda^2}$. The information about $\psi$ in $z(t_1)=(u(t_1),\theta(t_1))$, with $\theta$ read on the circle, is $J(v_{\mathrm{eff}})$, where
+\[v_{\mathrm{eff}}=2\mathcal Dt_1-\frac{c_\theta^2\sigma_u^2}{\lambda^3}\Bigl(E+\frac{E^2}{2}\Bigr).\]
+\end{theorem}
+\begin{proof}See Supplementary Section S1, page~\pageref{pf:thm:phase}.\end{proof}
+
+Three consequences follow. First, watching longer does not help. All the data after $t_1$ together carry at most $J(v_{\mathrm{eff}}(t_1))$, so for $\mathcal D>0$ the phase of the reference is never estimated consistently from one unit's later data, although without noise the information summed over readings grows without bound. Second, there are two regimes: while $2\mathcal Dt_1\lesssim1$ the bound falls like $\frac{1}{2\mathcal Dt_1}$, and after that like $2e^{-2\mathcal Dt_1}$, so the phase horizon is of order $\frac{1}{2\mathcal D}$, which grows like the inverse square of the noise. Third, shear moves the constant and not the horizon. As $t_1\to\infty$, $v_{\mathrm{eff}}=2\mathcal Dt_1-\frac{3c_\theta^2\sigma_u^2}{2\lambda^3}+o(1)$, so for long horizons the information is the phase-reduced value $J(2\mathcal Dt_1)$ times $\exp\bigl(\frac{3c_\theta^2\sigma_u^2}{2\lambda^3}\bigr)$. Of the $\frac32$, one comes from the phase alone, since $\operatorname{Var}\theta(t_1)=2\mathcal Dt_1-\frac{c_\theta^2\sigma_u^2E}{\lambda^3}$, and one half from reading the amplitude at $t_1$. Without shear the phase-reduced value is exact.
+
+Part (a) is the data-processing inequality for Fisher information (Zamir, 1998), applied through the Markov property; (b) uses the standard phase reduction of a noisy oscillator (Teramae, Nakao and Ermentrout, 2009), in which $\mathcal D$ is fixed by the phase response curve and $\Sigma$. The use of the bound for reference recovery, and the closed form for $v_{\mathrm{eff}}$ with its gain factor, are new as far as we found. The phase is therefore not a mechanism beyond those of Section~\ref{sec:invariants}: it is an invariant of the noise-free model that process noise turns into a memory with horizon $\frac{1}{2\mathcal D}$.
+
 
 \section{Route 2: other units}\label{sec:route2}
 
@@ -687,12 +781,14 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \paragraph{What the channel results assume.} Theorems~\ref{thm:channel} and~\ref{thm:reach} take the channel as known exactly. A channel learned from a cohort carries the error of Proposition~\ref{prop:wedin}, and the identified set is then that of the learned channel, enlarged by the bias the proposition bounds. Theorem~\ref{thm:reach}(b) needs the alteration to vary freely in time; for a constant alteration it gives an outer set.
 
 
+\paragraph{Sign classes.} Section~\ref{sec:signs} gives the identified set exactly for trees once the realisable signatures are known, and gives those signatures exactly for chains of length three. For longer chains we have only the bounds of Proposition~\ref{prop:chainbounds} and the search evidence of Remark~\ref{rem:longchains}; an exact law for every length, and the reconciliation of our counts with Johnson and Summers (1989), are open. For a pattern with cycles the path expansion has more than one term, and terms of opposite sign can cancel, so the tree law does not carry over.
+
 \section*{Declarations}
 \textbf{Competing interests.} The author declares no conflict of interest and no competing interest in relation to this work.
 
 \textbf{Funding.} This work received no external funding. It was carried out independently by the author.
 
-\textbf{Use of AI.} A large language model (Claude, Anthropic) was used to check derivations, to write the numerical checks and to locate references. The author specified the research question, directed the work and takes responsibility for the content. No AI system is listed as an author.
+\textbf{Use of AI.} A large language model (Claude, Anthropic) was used to check derivations, to write the numerical checks and to locate references. Consensus, an AI search engine for research papers, was used for the literature search and to check references. Claude Code (Anthropic) was used to assist with the Python simulation scripts. The author specified the research question, directed the work and takes responsibility for the content. No AI system is listed as an author.
 
 \textbf{Code availability.} The code for the numerical checks and the figures is available at \url{https://github.com/medtechNelson/RSR}.
 
@@ -721,9 +817,13 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Basile, G. and Marro, G. (1969). Controlled and conditioned invariant subspaces in linear system theory. \emph{Journal of Optimization Theory and Applications}, 3, 306--315.
 
+\noindent Bassett, L., Maybee, J. and Quirk, J. (1968). Qualitative economics and the scope of the correspondence principle. \emph{Econometrica}, 36(3/4), 544--563.
+
 \noindent Bellman, R. and \AA str\"om, K. J. (1970). On structural identifiability. \emph{Mathematical Biosciences}, 7(3--4), 329--339.
 
 \noindent Bierly, K., Garcia, S. R. and Horn, R. A. (2025). The linear targeting problem. \emph{Linear Algebra and its Applications}, 720, 91--108.
+
+\noindent Borgqvist, J. G., Browning, A. P., Ohlsson, F. and Baker, R. E. (2024). Framing structural identifiability in terms of parameter symmetries. arXiv:2410.03757.
 
 \noindent Boyac{\i}o\u{g}lu, B. and van Breugel, F. (2024). Duality of stochastic observability and constructability and links to Fisher information. arXiv:2410.19975.
 
@@ -731,9 +831,13 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Casella, G. and Berger, R. L. (2002). \emph{Statistical Inference}, 2nd ed. Duxbury.
 
+\noindent Castro, M. and de Boer, R. J. (2020). Testing structural identifiability by a simple scaling method. \emph{PLoS Computational Biology}, 16(11), e1008248.
+
 \noindent Cheung, S. Y. A., Yates, J. W. T. and Aarons, L. (2013). The design and analysis of parallel experiments to produce structurally identifiable models. \emph{Journal of Pharmacokinetics and Pharmacodynamics}, 40(1), 93--100.
 
 \noindent Cochran, W. G. (1954). The combination of estimates from different experiments. \emph{Biometrics}, 10(1), 101--129.
+
+\noindent Dambacher, J. M., Li, H. W. and Rossignol, P. A. (2002). Relevance of community structure in assessing indeterminacy of ecological predictions. \emph{Ecology}, 83(5), 1372--1385.
 
 \noindent Dennis, J. E., Jr. and Mor\'e, J. J. (1977). Quasi-Newton methods, motivation and theory. \emph{SIAM Review}, 19(1), 46--89. doi:10.1137/1019005.
 
@@ -753,6 +857,8 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Fieller, E. C. (1954). Some problems in interval estimation. \emph{Journal of the Royal Statistical Society, Series B}, 16(2), 175--185.
 
+\noindent Fisher, M. E. and Fuller, A. T. (1958). On the stabilization of matrices and the convergence of linear iterative processes. \emph{Mathematical Proceedings of the Cambridge Philosophical Society}, 54(4), 417--425.
+
 \noindent Franzen, M. D., Burgess, E. J. and Smith-Seemiller, L. (1997). Methods of estimating premorbid functioning. \emph{Archives of Clinical Neuropsychology}, 12(8), 711--738.
 
 \noindent Frisch, R. and Waugh, F. V. (1933). Partial time regressions as compared with individual trends. \emph{Econometrica}, 1(4), 387--401.
@@ -760,6 +866,8 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \noindent Gill, R. D. and Levit, B. Y. (1995). Applications of the van Trees inequality: a Bayesian Cram\'er--Rao bound. \emph{Bernoulli}, 1(1--2), 59--79.
 
 \noindent Gorman, J. D. and Hero, A. O. (1990). Lower bounds for parametric estimation with constraints. \emph{IEEE Transactions on Information Theory}, 36(6), 1285--1301.
+
+\noindent Grundy, D. A., Olesky, D. D. and van den Driessche, P. (2012). Constructions for potentially stable sign patterns. \emph{Linear Algebra and its Applications}, 436(12), 4473--4488.
 
 \noindent Hansen, L. P. (1982). Large sample properties of generalized method of moments estimators. \emph{Econometrica}, 50(4), 1029--1054.
 
@@ -770,6 +878,8 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \noindent Hinrichsen, D. and Pritchard, A. J. (1986). Stability radii of linear systems. \emph{Systems \& Control Letters}, 7(1), 1--10.
 
 \noindent Hoerl, A. E. and Kennard, R. W. (1970). Ridge regression: biased estimation for nonorthogonal problems. \emph{Technometrics}, 12(1), 55--67.
+
+\noindent Johnson, C. R. and Summers, T. A. (1989). The potentially stable tree sign patterns for dimensions less than five. \emph{Linear Algebra and its Applications}, 126, 1--13.
 
 \noindent Kagan, A. and Rao, C. R. (2003). Some properties and applications of the efficient Fisher score. \emph{Journal of Statistical Planning and Inference}, 116(2), 343--352.
 
@@ -835,6 +945,8 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 
 \noindent Tamer, E. (2010). Partial identification in econometrics. \emph{Annual Review of Economics}, 2, 167--195.
 
+\noindent Teramae, J., Nakao, H. and Ermentrout, G. B. (2009). Stochastic phase reduction for a general class of noisy limit cycle oscillators. \emph{Physical Review Letters}, 102(19), 194102.
+
 \noindent Triggs, B., McLauchlan, P. F., Hartley, R. I. and Fitzgibbon, A. W. (2000). Bundle adjustment: a modern synthesis. In \emph{Vision Algorithms: Theory and Practice}, Lecture Notes in Computer Science 1883, 298--372. Springer.
 
 \noindent Van Trees, H. L. (1968). \emph{Detection, Estimation, and Modulation Theory, Part I}. Wiley.
@@ -846,6 +958,8 @@ The results are exact for the linear model and local for a smooth nonlinear one,
 \noindent Wedin, P.-\AA. (1972). Perturbation bounds in connection with singular value decomposition. \emph{BIT Numerical Mathematics}, 12, 99--111.
 
 \noindent Wonham, W. M. (1985). \emph{Linear Multivariable Control: A Geometric Approach}, 3rd ed. Springer.
+
+\noindent Zamir, R. (1998). A proof of the Fisher information inequality via a data processing argument. \emph{IEEE Transactions on Information Theory}, 44(3), 1246--1250.
 
 \noindent Zaslavsky, T. (1982). Signed graphs. \emph{Discrete Applied Mathematics}, 4(1), 47--74.
 
@@ -898,6 +1012,17 @@ Finally $t$ is not constant on the line $\mathcal P_U=\ma+\spn\{A'^{-1}u\}$: sol
 Now let $p\geq 2$ and $m$, $\gtil$ be linearly independent. Complete them to a basis $(m,\gtil,w_3,\dots,w_p)$ of $\R^p$ and define $A$ by $Am=-\gtil$, $A\gtil = \alpha m + \beta\gtil$ and $Aw_i = -w_i$, with $\alpha>0$ and $\beta<0$. In this basis $A$ is block diagonal with blocks $\left(\begin{smallmatrix}0&\alpha\\-1&\beta\end{smallmatrix}\right)$ and $-I_{p-2}$. The first block has trace $\beta<0$ and determinant $\alpha>0$, so both its eigenvalues have negative real part, and $A$ is Hurwitz with $M(A,\gtil) = m$. The class allows $\Delta = A'-A$. Unboundedness of every estimator's worst-case error follows because the identified set is unbounded.\hfill$\square$
 
 \paragraph{Proof of Proposition~\ref{prop:norm}.}\phantomsection\label{pf:prop:norm} (a) is Proposition~\ref{prop:master}(a). (b) For $m\in S$, $\sigma\|m-\ma\|\leq\|A'(m-\ma)\| = \|A'm+\gtil\|\leq\rho\|m\|+\beta\leq\rho\|\ma\|+\rho\|m-\ma\|+\beta$; rearrange. (c) Let $v$ be a unit right singular vector for $\sigma$, signed so that $v^\top\ma\geq0$, and $m_t = \ma+tv$. Then $\|A'm_t+\gtil\| = t\sigma$ and $\|m_t\|\geq t$, so $\|A'm_t+\gtil\|\leq\rho\|m_t\|$ for all $t\geq0$ once $\rho\geq\sigma$. (d) The reference is nonzero because $g\neq0$, so $I_{\Gamma_\rho}\subseteq S\setminus\{0\}$ by (a). Conversely let $m\in S$, $m\neq0$, and $r=A'm+\gtil$, so $\|r\|\leq\rho\|m\|+\beta$. Split $r=r_1+r_2$ with $r_1=wr$, $r_2=(1-w)r$ and $w=\frac{\rho\|m\|}{\rho\|m\|+\beta}$. Put $\Delta=\frac{r_1m^\top}{\|m\|^2}$ and $b=r_2$. Then $\|\Delta\|=\frac{\|r_1\|}{\|m\|}\leq\rho$, $\|b\|\leq\beta$, and $(A'-\Delta)m+\gtil-b=r-r_1-r_2=0$. For $A=A'-\Delta$, the eigenvalues of $A'-t\Delta$, $t\in[0,1]$, move continuously and none can reach the imaginary axis, since $\|t\Delta\|<r_{\mathbb C}(A')$ means $A'-t\Delta-i\omega I$ is invertible for every real $\omega$ (Hinrichsen and Pritchard, 1986). So $A$ is Hurwitz, $g=\gtil-b=-Am\neq0$, and $M(A,g)=m$.\hfill$\square$
+\paragraph{Proof of Theorem~\ref{thm:treesign}.}\phantomsection\label{pf:thm:treesign} (a) Since $m=B^{-1}\gtil$, $m_i=(\operatorname{adj}B)_{ik}\,g_k/\det B$. For any square matrix the path expansion of cofactors gives $(\operatorname{adj}B)_{ik}=\sum_P(-1)^{\ell(P)}\prod_{e\in P}B_e\,\det B[V\setminus P]$, summed over the simple directed paths $P$ from $k$ to $i$ in the graph of $B$, with $\ell(P)$ the number of edges, $B_e=B_{v'v}$ for an edge from $v$ to $v'$, and $\det B[\emptyset]=1$. A tree has one such path, $P_i$, and $(-1)^{\ell}\prod_eB_e=\prod_eA_e$ has sign $\pi_i$. The set $V\setminus P_i$ is a disjoint union of whole subtrees $T_u$ hanging off the path, so $B[V\setminus P_i]$ is block diagonal with blocks $B[T_u]$ and $\det B[V\setminus P_i]=\prod_{v\notin P_i}r_v$. As $A$ is Hurwitz, $\det B=\prod_vr_v>0$, so $\prod_{v\notin P_i}\rho_v=\prod_{v\in P_i}\rho_v$, which gives (a). (b) Dividing (a) at $v$ by (a) at its parent $u$ gives $\sigma_v=\sigma_uQ_{vu}\rho_v$, since $P_v=P_u\cup\{v\}$ and $\pi_v=\pi_uQ_{vu}$. Read down from the root, these equations give $\sigma$ from $\rho$ and $\rho$ from $\sigma$. (c) $r_v=\det B[T_v]/\prod_{d}\det B[T_d]$ over the children $d$ of $v$, and $\det B[T_v]$ is a nonzero polynomial in the entries of the pattern: its coefficient of $B_{vv}$ is $\prod_d\det B[T_d]$, nonzero by induction from the leaves. So the matrices of pattern $Q$ with some $r_v$ zero or undefined lie in a proper algebraic subset. Let $m=-A^{-1}\gtil\in I_{\mathrm{sgn}}$ have no zero coordinate. Arbitrarily close to $A$ there is a Hurwitz $A_1$ of pattern $Q$ with every $r_v\neq0$, and its reference lies in the open orthant of $m$; by (a) that orthant is $\sigma(\rho(A_1))$ with $\rho(A_1)\in R_H$. Conversely, let $A\in\mathcal Q_H$ realise $\rho\in R_H$, with reference $m$ in the orthant $\sigma(\rho)$. For any $m'$ in that orthant, $D=\operatorname{diag}(m'_i/m_i)$ is positive, and $D_{kk}^{-1}DAD^{-1}\in\mathcal Q_H$ has reference $D_{kk}^{-1}\cdot D_{kk}\,Dm=m'$.\hfill$\square$
+
+\paragraph{Proof of Proposition~\ref{prop:signcut}(b).}\phantomsection\label{pf:prop:signcut} The pattern has $a_{00},a_{11}>0$, $a_{22}<0$, $a_{02},a_{20},a_{21}>0$ and $a_{12}<0$. Rooted at $0$, node $2$ is the child of $0$ and node $1$ the child of $2$. Then $r_1=-a_{11}<0$, so $\rho_1=-$ always, and $\rho=(-,-,+)$ needs $r_2>0$. It lies in $F$: $\rho_1=-Q_{11}$, $\rho_2=+=-Q_{22}$, and $\rho_0=-=-Q_{00}$. The sum of the $2\times2$ principal minors of $A$ is $E_2=a_{00}a_{11}+\det A[\{1,2\}]+a_{00}a_{22}-a_{02}a_{20}$. Here $\det A[\{1,2\}]=\det B[\{1,2\}]=r_1r_2<0$ and $a_{02}a_{20}>0$. A Hurwitz $A$ has negative trace, so $|a_{22}|>a_{00}+a_{11}$ and $a_{00}a_{11}+a_{00}a_{22}<-a_{00}^2$. Hence $E_2<-a_{00}^2<0$, but a real $3\times3$ Hurwitz matrix has $E_2>0$.\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:reciprocal}.}\phantomsection\label{pf:thm:reciprocal} Every edge has $B_{ij}B_{ji}>0$. Fixing scales along the tree from the root, which is possible because the tree has no cycles, gives a positive diagonal $D$ with $S=D^{-1}BD$ symmetric, $S_{ij}=\operatorname{sgn}(B_{ij})\sqrt{B_{ij}B_{ji}}$ and $S_{vv}=B_{vv}$. So $A$ is Hurwitz if and only if $S$ is positive definite. That forces $B_{vv}>0$, that is $Q_{vv}=-1$, for every $v$; conversely, with every $Q_{vv}=-1$ a large enough diagonal makes $S$ diagonally dominant and positive definite. The recursion for $r_v$ is the same for $B$ and $S$, and each $r_v$ is a Schur complement of the positive definite matrix $S[T_v]$, so $r_v>0$ for every $v$ and every $A\in\mathcal Q_H$. Then $R_H=\{(+,\dots,+)\}$, no $r_v$ vanishes, and Theorem~\ref{thm:treesign} gives the set.\hfill$\square$
+
+\paragraph{Proof of the four cuts in Theorem~\ref{thm:length3}.}\phantomsection\label{pf:thm:length3} The characteristic polynomial of $B$ is $\lambda^3-E_1\lambda^2+E_2\lambda-E_3$, and $B$ is positive stable if and only if $E_1,E_2,E_3>0$ and $H=E_1E_2-E_3>0$. For tridiagonal $B$,
+\[H=(d_0+d_1)(d_0+d_2)(d_1+d_2)-c_0(d_0+d_1)-c_1(d_1+d_2).\]
+In each of the four classes $\kappa_1=-$, and the cut signature has $\rho_1\rho_2=-$, that is $\tau_1=d_1d_2-c_1=d_1d_2+|c_1|<0$. So $d_1$ and $d_2$ have opposite signs: call the positive one $p$ and the size of the negative one $m$, so that $|c_1|<pm$. Put $a=-d_0\geq0$. The trace condition $E_1>0$ gives $p>a+m$. Then $d_1+d_2=p-m>0$ and $(d_0+d_1)(d_0+d_2)=-(p-a)(m+a)$. The term $-c_0(d_0+d_1)$ is negative: in the first two classes $c_0<0$ and $d_0+d_1=-(a+m)<0$, in the last two $c_0>0$ and $d_0+d_1=p-a>0$. Hence
+\[H<(p-m)\bigl[pm-(p-a)(m+a)\bigr]=(p-m)\,a\,(a+m-p)\leq0,\]
+which contradicts $H>0$. The identity $pm-(p-a)(m+a)=a(a+m-p)$ is the whole argument.\hfill$\square$
 
 \paragraph{Proof of Theorem~\ref{thm:local}.}\phantomsection\label{pf:thm:local} In constant-rank coordinates $Z$ is a coordinate slice, so it is connected and its tangent space at $\varphi$ is $\ker D\mu(\varphi)$. A continuously differentiable function is constant on a connected manifold if and only if its derivative vanishes on every tangent space. Necessity at $\varphi^*$: if some $v\in\ker D\mu(\varphi^*)$ had $D\bar M(\varphi^*)v\neq0$, then $\bar M$ would change along a curve in $Z$ with initial velocity $v$. The row-space statement is the dual of the kernel inclusion.\hfill$\square$
 
@@ -930,6 +1055,7 @@ Now let $p\geq 2$ and $m$, $\gtil$ be linearly independent. Complete them to a b
 \paragraph{Proof of Proposition~\ref{prop:isochron}.}\phantomsection\label{pf:prop:isochron} $P_e+D_e$ and $S_e$ are conserved in each closed element (Corollary~\ref{cor:conserve}) and $P_e(t)=e^{-\lambda t}P_e(0)$ is a clock, so $D_e(t)=D_e(0)+P_e(t)(e^{\lambda t}-1)$. Dividing by $S_e$ gives a line in $\frac{P_e}{S_e}$ with intercept $r_0$ and slope $e^{\lambda t}-1$, fixed by two distinct abscissae.\hfill$\square$
 
 \paragraph{Proof of Proposition~\ref{prop:contexts}.}\phantomsection\label{pf:prop:contexts} $U=V+\spn\{M_1\}$, so $V^\perp\supseteq U^\perp$ with equality iff $M_1\in V$. For a preserved $\ell$, $\ell^\top(A'_km_0+\gtil_k)=\ell^\top(\Delta_km_0+b_k)=0$ by Proposition~\ref{prop:master}(a); for an invariant one the left side equals $\ell^\top(\Delta_1m_0+b_1)$ for every $k$.\hfill$\square$
+\paragraph{Proof of Theorem~\ref{thm:phase}.}\phantomsection\label{pf:thm:phase} (a) For $t\geq t_1$ the state is Markov, so given $z(t_1)$ the law of everything observed later does not depend on $m_0$. The data are therefore the output of a Markov kernel, free of $m_0$, applied to $z(t_1)$, and Fisher information does not increase under such a kernel (Zamir, 1998). (b) $\theta(t_1)-\omega t_1-\psi$ is $N(0,2\mathcal Dt_1)$, read on the circle, so $\theta(t_1)$ is a wrapped normal location family in $\psi$, whose information $J(2\mathcal Dt_1)$ does not depend on $\psi$; the reading is $z(t_1)$ in this model. As $v\to0$ the wrapped normal tends to the normal, with information $\frac1v$. For large $v$ the density is $\frac1{2\pi}\bigl(1+2\sum_{n\geq1}e^{-n^2v/2}\cos n(\theta-\psi)\bigr)$, the score is $2e^{-v/2}\sin(\theta-\psi)+O(e^{-2v})$, and its second moment is $2e^{-v}+O(e^{-3v/2})$. (c) $u(t_1)$ does not depend on $\psi$, and $\theta(t_1)=\psi+\omega t_1+c_\theta\int_0^{t_1}u\,ds+\sigma_\theta W_2(t_1)$ is jointly normal with $u(t_1)$. With the stationary variance $s^2=\frac{\sigma_u^2}{2\lambda}$, $\operatorname{Var}\int_0^{t_1}u=\frac{\sigma_u^2}{\lambda^2}\bigl(t_1-\frac E\lambda\bigr)$ and $\operatorname{Cov}\bigl(\int_0^{t_1}u,u(t_1)\bigr)=\frac{s^2E}{\lambda}$. So $\operatorname{Var}\theta(t_1)=2\mathcal Dt_1-\frac{c_\theta^2\sigma_u^2E}{\lambda^3}$, and given $u(t_1)$, $\theta(t_1)$ is normal with mean $\psi+\omega t_1+\frac{c_\theta E}{\lambda}u(t_1)$ and variance $\operatorname{Var}\theta(t_1)-\frac{c_\theta^2s^2E^2}{\lambda^2}=v_{\mathrm{eff}}$. The law of $(u(t_1),\theta(t_1)\bmod2\pi)$ is the law of $u(t_1)$, free of $\psi$, times a wrapped normal location family in $\psi$ with a known shift, whose information is $J(v_{\mathrm{eff}})$. As $t_1\to\infty$, $E\to1$ exponentially fast, which gives the limit stated after the theorem.\hfill$\square$
 
 \paragraph{Proof of Theorem~\ref{thm:centred}.}\phantomsection\label{pf:thm:centred} $A_cm_0+\gtil-\bar b = (A+\Delta-D)m_0+g+b-\bar b = (\Delta-D)m_0+(b-\bar b)$ since $Am_0+g=0$; subtract $A_cm_c+\gtil-\bar b=0$. The bounds follow as in Proposition~\ref{prop:norm}(b), and (b) is the case of zero right-hand side.\hfill$\square$
 
@@ -964,7 +1090,7 @@ Now let $p\geq 2$ and $m$, $\gtil$ be linearly independent. Complete them to a b
 
 
 
-Each result was checked in Python; the scripts and their full output are in \texttt{checks/} of the repository. The rows for Theorems~\ref{thm:channel} and~\ref{thm:reach}, Remark~\ref{rem:size}, Example~\ref{ex:mass}, Proposition~\ref{prop:conformal}(b) and~(c) and Corollary~\ref{cor:bbias} come from \texttt{checks\_rebuild.py} (seed 20261226); the row marked Corrections from \texttt{checks\_audit8b.py} (seed 20261222); the route diagrams from \texttt{checks\_diagrams.py} (seed 20261224); every other row from \texttt{checks\_paper1.py} (seeds 20261217 to 20261220). The figures are drawn by \texttt{figures\_paper1.py} (seed 20261221) and \texttt{figure\_route\_diagrams\_split.py}. A check counts only if it computes the quantity a second way: by simulation, quadrature, a construction tested against its defining property, or a search. Necessity in Corollary~\ref{thm:gauge}(b) is proved, not checked.
+Each result was checked in Python; the scripts and their full output are in \texttt{checks/} of the repository. The rows for Theorems~\ref{thm:channel} and~\ref{thm:reach}, Remark~\ref{rem:size}, Example~\ref{ex:mass}, Proposition~\ref{prop:conformal}(b) and~(c) and Corollary~\ref{cor:bbias} come from \texttt{checks\_rebuild.py} (seed 20261226); the row marked Corrections from \texttt{checks\_audit8b.py} (seed 20261222); the route diagrams from \texttt{checks\_diagrams.py} (seed 20261224); the rows for Section~\ref{sec:signs} and Theorem~\ref{thm:phase} from \texttt{checks\_sign\_trees\_phase.py} (seeds 20261227 and 20261229), \texttt{checks\_chains\_phase.py} (seed 20261229) and \texttt{checks\_length4\_search.py} (seed 20261230), with the exact checks \texttt{length3\_witnesses.py}, \texttt{checks\_signs\_exact.py} and \texttt{length3\_resolve.wl}, which use no randomness; every other row from \texttt{checks\_paper1.py} (seeds 20261217 to 20261220). The figures are drawn by \texttt{figures\_paper1.py} (seed 20261221) and \texttt{figure\_route\_diagrams\_split.py}. A check counts only if it computes the quantity a second way: by simulation, quadrature, a construction tested against its defining property, or a search. Necessity in Corollary~\ref{thm:gauge}(b) is proved, not checked. The empty half of Theorem~\ref{thm:length3} rests on \texttt{length3\_resolve.wl}, which is part of its proof and not a check of it.
 
 {\footnotesize\renewcommand{\arraystretch}{0.82}\setlength{\tabcolsep}{4pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{12.7cm}}
@@ -976,12 +1102,15 @@ Cor~\ref{thm:gauge} & (a) Construction valid in 1,000 of 1,000 random draws; (b)
 Thm~\ref{thm:channel} & Seed 20261226, script \texttt{checks\_rebuild.py}. Each check searches directly for a Hurwitz $A'-UF$ with $(A'-UF)m=-\gtil$ (Nelder-Mead on the spectral abscissa over all such $F$, with restarts), without using the theorem. (a) Construction valid, 300 of 300. (b) $\gtil$ outside $\mathcal V_U$: stable system found at random points of the flat, 120 of 120. (c) $q\geq2$: found at random flat points, 60 of 60 controllable and 60 of 60 uncontrollable systems; on the ray, none found for $c<0$ in 60 cases (smallest abscissa reached 0.339), found for $c>0$ in 60 of 60 and at relative distance 0.05 from the ray in 60 of 60. (d) $q=1$: sign rule agrees with the search in 200 of 200 systems (182 with mixed signs, 18 one-signed); one-signed cases built in controller form, excluded side never stable in 80 of 80, allowed side found stable in 79 of 80 (one search failure). \\
 Rem~\ref{rem:size} & Smallest $\|F\|$ found as $m$ approaches the excluded ray, at relative distance 0.3, 0.1, 0.03, 0.01: 3.04, 5.42, 10.7, 37.1. \\
 Prop~\ref{prop:norm} & (a)--(c) 400 of 400 each; (d) at $\rho=0.9\,r_{\mathbb C}$, 284 of 284 sampled points of $S$ attained by a Hurwitz admissible system; audit example $r_{\mathbb C}=0.050$, $\sigma_{\min}=1.001$. \\
+Thm~\ref{thm:treesign}, Prop~\ref{prop:signcut}, Thm~\ref{thm:reciprocal} & Seeds 20261227 and 20261229, script \texttt{checks\_sign\_trees\_phase.py}. Path expansion of cofactors on random matrices of order 3 to 6 with general graphs: largest relative error $1.7\times10^{-15}$. Reciprocal trees, 300 random trees with 3 to 7 nodes: of 99,452 Hurwitz samples none had a negative $\rho_v$ and none disagreed with the sign law. Prop~\ref{prop:signcut}(b): over 36,092 samples with negative trace and $r_2>0$ the largest $E_2$ was $-0.0053$. \\
+Prop~\ref{prop:chainbounds}, Thm~\ref{thm:length3}, Rem~\ref{rem:longchains} & Seed 20261229, script \texttt{checks\_chains\_phase.py}: the formula for $E_1E_2-E_3$ holds symbolically; in the four cut classes, 200,000 random draws each gave 5,894, 37,193, 732 and 28,690 stable matrices, none with the cut signature; joining a two-node segment of signature $(+,+)$ to the length-four example by a weak coupling gives $(+,+,-,-,+,+)$, smallest real part of an eigenvalue 0.0834. Exact, with no randomness: \texttt{length3\_witnesses.py}, 30 of 30 rational witnesses pass the Hurwitz conditions and cover all 25 potentially stable classes; \texttt{length3\_resolve.wl} (Wolfram Language), 288 pairs decided, 30 occur, 258 empty, none undecided; \texttt{checks\_signs\_exact.py}, the length-four chain and the star are positive stable in rational arithmetic, with trailing minors 134.04, $-0.3195$, 15.57 and 3.384, and centre-block determinant $-\frac{209}{250}$. Seed 20261230, script \texttt{checks\_length4\_search.py}: 432 classes, 352 with a nonempty outer bound; witnesses for 156 classes and 215 (class, signature) pairs, each checked in rational arithmetic; 35 candidate cuts; table in \texttt{length4\_table.csv}. \\
 Thm~\ref{thm:local}, Prop~\ref{prop:omit} & Rank criterion against direct variation along $\ker J$, 2,000 of 2,000. Bias $(0.4196,-0.0157,-0.0651)$ simulated, $(0.4194,-0.0155,-0.0649)$ by formula. \\
 Thm~\ref{thm:drift} & (b) 1,462 of 1,462 starts reproduce both visits. (c)(i) error $6.8\times10^{-16}$; (ii) one root, error $1.6\times10^{-12}$; (iii) increment ratio 2.5 for every start; (iv) degree-$p$ fit to $6.2\times10^{-15}$, at most 3 candidates, truth found 300 of 300. (d) rank 1; (e) 500 of 500. \\
 Thm~\ref{thm:angle} & Variance over bound: median 1.007 (0.971 to 1.032) over 40 designs; 1.007 with $x_0<0$; at $30^\circ$ to $90^\circ$, 1.282, 0.492, 0.280, 0.201 against 1.273, 0.492, 0.281, 0.203 ($\times10^{-3}$). Ratios below 1 are possible because the ratio estimator is not unbiased (part (c)); they lie within Monte Carlo error. \\
 Thm~\ref{thm:kernel} & Share $(1-\frac{t}{L})^2$ to $2.2\times10^{-16}$; ranks 3 (varying) and 2 (flat); flat-path spread 0.12 vs $9\times10^{-16}$ at $x_0=x_1$; bound ratio 54.60 vs $e^{2\lambda t}=54.60$; simulated variance above the bound. \\
 Thm~\ref{thm:stamp} & Relative variance $6.04\times10^{-4}$ simulated, $5.98\times10^{-4}$ first order. \\
 Sec.~\ref{sec:invariants} & Thm~\ref{thm:invlinear} to $2.3\times10^{-13}$ (broken: 0.11); Cor~\ref{cor:invhurwitz} 500 of 500; Thm~\ref{thm:invhorizon} gap $3.9\times10^{-10}$, $\operatorname{tr}I_te^{0.6t}\to7.06$; Prop~\ref{prop:leak} max ratio 0.970; Thm~\ref{thm:elements} $1.4\times10^{-13}$, median errors 0.016 to 0.163 for $T=20$ to 100; Cor~\ref{cor:closure} $2.7\times10^{-15}$, variance factor 1.11 to 331; Ex~\ref{ex:mass} $6.2\times10^{-14}$; Prop~\ref{prop:contexts} 500 of 500 and 0 of 500; Prop~\ref{prop:isochron} $1.1\times10^{-14}$. \\
+Thm~\ref{thm:phase} & Seeds 20261227 and 20261229, scripts \texttt{checks\_sign\_trees\_phase.py} and \texttt{checks\_chains\_phase.py}. $J(v)$ by quadrature at $v=0.1$, 0.5, 1, 2, 4, 6: 10.0, 1.999, 0.949, 0.303, 0.0373, 0.00497, against $\frac1v=10$, 2, 1 for small $v$ and $2e^{-v}=0.0366$, 0.00496 at $v=4$, 6. Stuart--Landau oscillator ($\omega=2\pi$, noise 0.2, 4,000 paths): $|E\,e^{i(\theta-\omega t)}|$ was 0.9605, 0.906, 0.8229, 0.6653 at $t=2$, 5, 10, 20, against $e^{-\mathcal Dt}=0.9608$, 0.9048, 0.8187, 0.6703. Shear, Stuart--Landau with 20,000 paths at four settings: $\operatorname{Var}\theta(t_1)$ by formula and by simulation 0.0351 and 0.0352, 0.0804 and 0.0807, 0.2672 and 0.2721, 0.0611 and 0.0623; given the amplitude 0.0327 and 0.0328, 0.0707 and 0.0709, 0.2545 and 0.2575, 0.0443 and 0.0448; the phase-reduced $2\mathcal Dt_1$ is 0.0400, 0.1000, 0.2925 and 0.1000. \\
 Thm~\ref{thm:reach}, Ex~\ref{ex:mass} & $n=5$, $\dim\mathcal V=3$: $\|L_{\mathcal V}B_0-\Lambda L_{\mathcal V}\|=1.6\times10^{-14}$; invariant law under piecewise-constant alterations to $4.7\times10^{-11}$; a generic row moved with the alteration in 200 of 200 trials, $L_{\mathcal V}z$ in none; steering by the Gramian reached targets in $z_0+\mathcal V$ with relative residual at most $4.1\times10^{-5}$. Mass balance over 20 rate pairs: error at most $1.0\times10^{-12}$. \\
 Thm~\ref{thm:centred}, \ref{thm:shrink} & Identities to $1.1\times10^{-15}$ and $2.1\times10^{-15}$; common change exact 500 of 500; counterexample errors $2\times10^{-5}$ to 9.2; shrinkage bound 500 of 500. \\
 Lem~\ref{thm:r2limit}, Prop~\ref{thm:claimB}, \ref{prop:conformal} & Gain 0.948 by nearest neighbours vs 0.952; RMSE ratio 0.632 vs 0.632; conformal coverage 0.992 (target 0.90). \\
@@ -1087,6 +1216,12 @@ Structured mapping problems for definite and dissipative targets (Bierly et al.,
 \addlinespace
 Backward error and stability radius (Rigal and Gaches, 1967; Oettli and Prager, 1964; Calafiore and El Ghaoui, 2004; Hinrichsen and Pritchard, 1986) & Props~\ref{prop:master}, \ref{prop:norm} & Part (d) of Proposition~\ref{prop:norm}: the exact identified set below the complex stability radius. Parts (a) to (c) are known.\\
 \addlinespace
+Loop analysis of qualitative community matrices (Dambacher et al., 2002); the correspondence principle (Bassett et al., 1968); scaling symmetries and identifiability (Castro and de Boer, 2020; Borgqvist et al., 2024) & Thm~\ref{thm:treesign}, Prop~\ref{prop:signcut} & The net self-regulations as the only magnitudes that enter, the bijection from signatures to orthants, the identified set as whole orthants, and a stability cut beyond the determinant (Prop~\ref{prop:signcut}(b)).\\
+\addlinespace
+Inverses of positive definite matrices whose graph is a tree & Thm~\ref{thm:reciprocal} & The reading as identification: stability alone fixes every sign of the reference in a reciprocal tree.\\
+\addlinespace
+Stabilisation by a positive diagonal (Fisher and Fuller, 1958); weak-coupling constructions and potential stability (Grundy et al., 2012; Johnson and Summers, 1989) & Prop~\ref{prop:chainbounds}, Thm~\ref{thm:length3}, Rem~\ref{rem:longchains} & The exact classification at length three with its four cuts, and the length-four and star examples that end the local rule.\\
+\addlinespace
 Reachable subspaces and invariant subspaces (Wonham, 1985; Basile and Marro, 1969); exact lumping (Aoki, 1968; Li and Rabitz, 1989); conserved moieties (Famili and Palsson, 2003) & Def~\ref{def:invariant}, Thms~\ref{thm:invlinear}, \ref{thm:reach} & An invariant defined over an alteration class, with a loading on the reference; the largest linear invariant of a channel class, and the exact set of references consistent with the present state.\\
 \addlinespace
 Cram\'er--Rao and Frisch-Waugh-Lovell algebra, variance inflation (Marquardt, 1970), ratios of coefficients (Fieller, 1954), singular and constrained bounds (Stoica and Marzetta, 2001; Gorman and Hero, 1990) & Thms~\ref{thm:info}, \ref{thm:angle} & Nothing in the bounds. The angle form writes the delta-method variance in the geometry of the loadings.\\
@@ -1100,6 +1235,8 @@ Onset-time and latent disease-age models (Ortholand et al., 2024) & Thm~\ref{thm
 Fisher information of the initial state equals the observability Gramian (Boyac{\i}o\u{g}lu and van Breugel, 2024) & Thm~\ref{thm:invhorizon} & Part (b): the limit of the information when the zero eigenvalue is semisimple, and when that limit is nonzero.\\
 \addlinespace
 Invariant causal prediction (Peters et al., 2016) & Prop~\ref{prop:contexts} & When a relation that is invariant across contexts is also preserved by the alteration.\\
+\addlinespace
+Data-processing inequality for Fisher information (Zamir, 1998); stochastic phase reduction (Teramae et al., 2009) & Thm~\ref{thm:phase} & The bound applied to reference recovery, and the closed form for the amplitude--phase normal form with its gain factor.\\
 \addlinespace
 The van Trees inequality; split conformal prediction and its coverage under shift (Van Trees, 1968; Lei et al., 2018; Barber et al., 2023) & Props~\ref{thm:claimB}, \ref{prop:conformal} & Nothing in the methods. They are applied to the cohort; Proposition~\ref{prop:conformal}(b) covers members whose alterations are only estimated.\\
 \addlinespace
