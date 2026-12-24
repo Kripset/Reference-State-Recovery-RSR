@@ -100,7 +100,7 @@ A companion paper applying the results to the recovery of human baselines is pla
 | Path | Contents |
 |---|---|
 | `paper/main.tex` | LaTeX source. The references are typed in the document; there is no `.bib` file. |
-| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2, 55 pages: main text pages 1 to 36, declarations and references from page 36, supplementary material (long proofs, numerical checks, moved results, the known-versus-new table) from page 41. |
+| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2, 57 pages: main text pages 1 to 36, declarations and references from page 36, supplementary material (long proofs, numerical checks, moved results, the known-versus-new table) from page 41. |
 | `paper/figs/` | Figures 1 to 4 (`fig*.png`) and the route diagrams (`rd_*.png`). |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms carried over from Version 1. Seeds 20261217 to 20261220. Writes `checks_paper1.json`. |
 | `checks/figures_paper1.py` | Draws Figures 1 to 4 and prints the numbers beside them (`figures_paper1_output.txt`). Seed 20261221. |
