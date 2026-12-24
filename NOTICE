@@ -1,0 +1,13 @@
+Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium
+Copyright 2026 Nelson Dorbo Igbiriki
+
+Code: the scripts in checks/ and release/ are licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Paper: the text and figures in paper/ (main.tex, figs/) and the built paper (PDF,
+Word and Markdown) are licensed under the Creative Commons Attribution 4.0
+International Public License (CC BY 4.0; see LICENSE-CC-BY-4.0.txt).
+
+When you reuse either, credit: Nelson Dorbo Igbiriki, Reference State Recovery:
+Identifying an Unobserved Counterfactual Equilibrium,
+https://github.com/Kripset/Reference-State-Recovery-RSR
