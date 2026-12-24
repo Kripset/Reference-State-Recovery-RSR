@@ -34,7 +34,7 @@ The altered system is observed, so its rates A′ and forcing g̃ are known. Eve
 
 ## How it works together
 
-**Step 1: what the altered system leaves open.** If we know where the alteration can act, every part of the system it cannot reach still obeys its old law. Those preserved laws narrow the reference down to a flat set with one free direction for each channel. Stability of the old system removes at most one half-line from that set (Theorem 3.2). So the altered system alone never identifies the reference; each free direction has to be closed by outside information.
+**Step 1: what the altered system leaves open.** If we know where the alteration can act, every part of the system it cannot reach still obeys its old law. Those preserved laws narrow the reference down to a flat set with one free direction for each channel. Stability of the old system removes at most one point or one half-line from that set (Theorem 3.2). So the altered system alone never identifies the reference; each free direction has to be closed by outside information.
 
 **Step 2: three routes supply the outside information.**
 
@@ -117,9 +117,10 @@ A companion paper applying the results to the recovery of human baselines is pla
 | `checks/checks_length4_search.py` | Length-4 chains: which signatures occur under stability. The earlier search, which found 156 of the 157 classes; each pair found is certified by an exact Routh–Hurwitz check. Seed 20261230. Writes `length4_table.csv`. |
 | `checks/checks_referee.py` | The constructive proof of Theorem 3.2(c) and the sign rule of 3.2(d) with zero entries, exact rows in route diagrams (Proposition 4.3(e)), the nonlinear gauge (Proposition 10.1) and the large-`v` rate in Theorem 5.16(b). Seed 20261231. Output in `checks_referee_output.txt`. |
 | `checks/checks_gaps.py` | The results that had no check of their own: the master identity (Proposition 2.2), efficient information (Theorem 4.2), conservation and balance laws (Corollary 5.8), what an invariant escapes (Theorem 5.13), bias and detection (Corollary 8.9) and the recovery problem in one display (Theorem 9.1(c), (d), Eqs. (32) to (34)). Seed 20261232. Writes `checks_gaps.json`; output in `checks_gaps_output.txt`. |
+| `checks/checks_excluded_point.py` | What Theorem 3.2(c) removes from the flat: the whole ray, the origin, one point or nothing, one exact instance each, and a search showing that for A′ = diag(−1, −2, −3), g̃ = (1, 1, 1) the single point −g̃ is excluded and its neighbours are not. Seed 20261233. Output in `checks_excluded_point_output.txt`. |
 | `checks/length3_exact.py` | The length-3 classification (Theorem 3.10) in exact rational arithmetic, standard library only: the same 288 pairs as `length3_resolve.wl`, by recursion, inertia, rational witnesses and polynomial certificates (`length3_cell_witnesses.json`, `length3_certificates.json`), and the same counts {288, 30, 258, 25}, so the Wolfram result can be reproduced without Wolfram. No randomness. Writes `length3_exact.json`. |
 | `checks/run_all_checks.py` | Reruns every script above in a temporary copy and compares each output file and console record with the committed one, byte for byte. `--skip-slow` leaves out `checks_rebuild.py`; `--figures` also runs the figure scripts. Exit status 0 when all match. |
-| `arxiv/` | arXiv package from Version 1: source tarball and plain-text abstract. Not yet rebuilt for Version 2. |
+| `arxiv/` | arXiv package for Version 2: source tarball (`main.tex` and `figs/`, as built by the release script) and plain-text abstract. |
 | `release/` | Scripts that build the Zenodo release (`build_zenodo_release.sh`, metadata in `zenodo_meta.py`). `release/zenodo_v1/` and `release/zenodo_v2/` are built release folders, each a snapshot of the commit it names; v1 was built before the move to this repository and still names the old address `medtechNelson/RSR`. |
 | `APACHE-LICENSE`, `LICENSE-CC-BY-4.0.txt`, `NOTICE` | The two licences and the notice that says which covers what (see [Licence](#licence)). |
 
@@ -149,6 +150,7 @@ python length3_witnesses.py > length3_witnesses_output.txt
 python checks_length4_search.py > checks_length4_search_output.txt   # a few minutes
 python length4_exact.py > length4_exact_output.txt
 python checks_referee.py > checks_referee_output.txt   # about 3 minutes
+python checks_excluded_point.py > checks_excluded_point_output.txt   # about 2 minutes
 wolframscript -file length3_resolve.wl   # optional; needs Mathematica or the Wolfram Engine
 python figures_paper1.py ../paper/figs > figures_paper1_output.txt
 python figure_route_diagrams_split.py
