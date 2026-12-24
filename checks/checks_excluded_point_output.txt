@@ -1,0 +1,8 @@
+Theorem 3.2(c): the part of the ray {c g~ : c <= 0} inside the flat, exact arithmetic
+  single point (referee's example)   dim V_U = 3, g~ in im U: False, A'g~ in im U: False -> excluded: one point, c = -1 (c g~ = [-1, -1, -1])
+  origin only                        dim V_U = 3, g~ in im U: True, A'g~ in im U: False -> excluded: the origin only
+  closed half-line                   dim V_U = 2, g~ in im U: True, A'g~ in im U: True -> excluded: closed half-line {c g: c <= 0}
+  nothing                            dim V_U = 3, g~ in im U: False, A'g~ in im U: False -> excluded: nothing
+Numerical search, referee's example, seed 20261233
+  at m = -g~: smallest spectral abscissa found 1.0000 (theory: at least 1)
+  at relative distance 0.05 from -g~ in the flat: Hurwitz found in 20 of 20
