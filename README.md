@@ -4,8 +4,6 @@
 
 Paper 1, Version 2. Pure theory with no real data; every closed form is checked numerically by the Python scripts in this repository.
 
-## In plain words
-
 A system sits in a stable state. Something changes it once (a disease, damage, a fault), and it settles into a new stable state. We can measure the system only after the change. We want the state it would be in now if the change had never happened. The paper calls that state the **reference**.
 
 The paper's answer has two parts.
