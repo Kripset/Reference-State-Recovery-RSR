@@ -1,16 +1,22 @@
 # RSR: Reference State Recovery
 
+**Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium**
+
 Domain-free identification theory for altered dynamical systems (Paper 1, Version 2).
 
-A stable system sits at an equilibrium. It is altered once and settles somewhere else, and only the altered system is observed. This repository holds the paper, the Python scripts that check its closed forms and draw its figures, and the scripts that build the Zenodo release.
+A unit sits at a stable equilibrium. It is altered once, in its rates, couplings or forcing, and settles at a new equilibrium. Only the altered unit is observed. Its *reference* is the state it would occupy now without the alteration; the reference was never observed after the alteration, and often not before either. This repository holds the paper, the Python scripts that check its closed forms and draw its figures, and the scripts that build the Zenodo release.
 
 ## The question
 
-When can the equilibrium the system would occupy without the alteration (its reference) be recovered, and from what information?
+The altered system is observed, so its rates A′ and forcing g̃ are known. Everything it says about the reference m₀ is one identity, A′m₀ + g̃ = Δm₀ + b (Proposition 2.2), so what can be learned depends on what is known about the alteration (Δ, b). The paper asks:
+
+- **Identification.** Which references are consistent with the altered system, that is, what is the identified set, when the alteration acts through a known channel, Δ = UF with U known and F free?
+- **Outside information.** What further information identifies the reference: the unit's own later data (Route 1), other units (Route 2), or records and preserved laws of the unit (Route 3)?
+- **Pooling.** When do routes that fail alone identify the reference together, and with what precision?
 
 ## What the paper covers
 
-The system is linear and stable near equilibrium, altered once in its rates, couplings or forcing. Theorem numbers below are those of Version 2.
+The system is linear and stable near equilibrium. Theorem numbers below are those of Version 2.
 
 - **What a known alteration channel hides** (Section 3). The alteration acts as Δ = UF with the channel U known and F free. The channel theorem (Theorem 3.2) says which references are consistent with the altered system: the solutions of the laws the channel cannot reach, minus at most one closed half-line. The unrestricted alteration is Corollary 3.4; a bound on the size of the alteration gives Proposition 3.5.
 - **One criterion for every route** (Section 4). Local identification by a Jacobian-kernel condition (Theorem 4.1), and precision set by the part of the reference's loading that the nuisances cannot imitate. When every datum involves at most two unknowns, the pooled information can be drawn as a weighted graph, a route diagram, and identification, precision and the number of agreement checks read off it (Proposition 4.3).
@@ -68,7 +74,7 @@ To build the Zenodo release folder and upload files from a commit: `VERSION=v2 r
 
 ## How to cite
 
-Igbiriki, N. D. *Reference State Recovery*. Preprint, Version 2.
+Igbiriki, N. D. *Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium*. Preprint, Version 2.
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff), so GitHub shows a "Cite this repository" button.
 
