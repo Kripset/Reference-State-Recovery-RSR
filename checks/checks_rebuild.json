@@ -1,0 +1,102 @@
+{
+ "seed": 20261226,
+ "thm_channel_a": {
+  "constructions_valid": 300,
+  "of": 300
+ },
+ "thm_channel_b": {
+  "stable_found_at_random_flat_points": 120,
+  "of": 120,
+  "controllable_dim_as_built": 120
+ },
+ "thm_channel_c": {
+  "generic_controllable": {
+   "found": 60,
+   "of": 60
+  },
+  "generic_uncontrollable": {
+   "found": 60,
+   "of": 60
+  },
+  "ray": {
+   "c_negative_best_abscissa_min": 0.33932210872874846,
+   "c_negative_found": 0.0,
+   "c_positive_found": 60.0,
+   "near_ray_found": 60.0,
+   "n": 60
+  }
+ },
+ "thm_channel_d": {
+  "agree": 200,
+  "disagree": [],
+  "mixed_sign_cases": 182,
+  "one_signed_cases": 18,
+  "drawn": 200
+ },
+ "thm_channel_d_sides": {
+  "allowed_side_found_stable": 79,
+  "excluded_side_no_stable": 80,
+  "of": 80
+ },
+ "remark_size": [
+  {
+   "distance_to_ray_rel": 0.3,
+   "smallest_norm_found": 3.0445571025062432
+  },
+  {
+   "distance_to_ray_rel": 0.1,
+   "smallest_norm_found": 5.415875619397908
+  },
+  {
+   "distance_to_ray_rel": 0.03,
+   "smallest_norm_found": 10.745047827546808
+  },
+  {
+   "distance_to_ray_rel": 0.01,
+   "smallest_norm_found": 37.127842437478286
+  }
+ ],
+ "thm_reach": {
+  "n": 5,
+  "dim_R": 3,
+  "invariant_rows": 2,
+  "LR_B0_minus_Lam_LR": 1.6388110335631203e-14,
+  "a_invariant_law_max_err": 4.7229312379886404e-11,
+  "b_generic_row_depends_on_alteration": 200,
+  "b_LR_unaffected_by_alteration": 200,
+  "b_trials": 200,
+  "c_steering_relative_residual_max": 4.056921954709122e-05,
+  "c_off_R_component_norm": 1.2874903099423503
+ },
+ "ex_mass": {
+  "LR": [
+   1.0,
+   0.9999999999999999
+  ],
+  "max_abs_error": 1.0254019855437946e-12,
+  "dim_R_with_unmeasured_flux": 2
+ },
+ "prop_conformal": {
+  "alpha": 0.1,
+  "gamma": 0.05,
+  "rho": 0.1,
+  "n_c": 39,
+  "reps": 4000,
+  "coverage_exact_scores": 0.97,
+  "coverage_estimated_scores_uninflated": 0.99175,
+  "coverage_upper_scores": 1.0,
+  "coverage_upper_scores_under_shift": 0.9675,
+  "guarantee_exact": 0.9,
+  "guarantee_upper": 0.85,
+  "guarantee_shift": 0.75
+ },
+ "cor_bbias": {
+  "c_alpha": 2.944959629028315,
+  "naive_1.96": 1.959964,
+  "coverage_b=+0.00": 0.9968475,
+  "coverage_b=+0.65": 0.98879,
+  "coverage_b=+1.30": 0.94992,
+  "coverage_b=-1.30": 0.9497725,
+  "naive_coverage_at_b=B": 0.7453075
+ }
+}
