@@ -50,7 +50,7 @@ echo "Building from $COMMIT ($COMMIT_DATE)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/src"
-git archive "$COMMIT" paper/main.tex paper/figs checks | tar -x -C "$WORK/src"
+git archive "$COMMIT" paper/main.tex paper/figs checks LICENSE LICENSE-CC-BY-4.0.txt NOTICE | tar -x -C "$WORK/src"
 
 # 2. Declarations guard
 DECL_SHA="$(python3 - "$WORK/src/paper/main.tex" <<'PY'
@@ -117,6 +117,7 @@ python3 "$HERE/resolve_refs.py" "$WORK/build/main.tex" "$WORK/build/main.aux" "$
 # 4a. Release folder kept in git
 rm -rf "$REL"; mkdir -p "$REL"
 cp -r "$WORK/src/paper" "$WORK/src/checks" "$REL/"
+cp "$WORK/src/LICENSE" "$WORK/src/LICENSE-CC-BY-4.0.txt" "$WORK/src/NOTICE" "$REL/"
 python3 "$HERE/zenodo_meta.py" "$REL" "$COMMIT" "$COMMIT_DATE"
 sed -e "s/@@COMMIT@@/$COMMIT/g" -e "s/@@COMMIT_DATE@@/$COMMIT_DATE/g" \
   "$HERE/README_release_template.md" > "$REL/README.md"
@@ -138,20 +139,32 @@ cat > "$REL/RELEASE_NOTES.md" <<EOF
 EOF
 ( cd "$REL" && find . -type f ! -name MANIFEST.sha256 | LC_ALL=C sort | xargs sha256sum > MANIFEST.sha256 )
 
-# 4b. Upload files
-rm -rf "$UPLOAD"; mkdir -p "$UPLOAD"
-cp "$WORK/build/main.pdf" "$UPLOAD/$NAME.pdf"
-cp "$WORK/build/$NAME.md" "$WORK/build/$NAME.docx" "$UPLOAD/"
+# 4b. Upload files. Zenodo layout (Nelson, 24 Dec 2026): one record holding two files, the paper as one
+# PDF with its supplement, and one zip of the checks and the code. The other formats go beside it.
+rm -rf "$UPLOAD"; mkdir -p "$UPLOAD/zenodo_record" "$UPLOAD/other_formats"
+cp "$WORK/build/main.pdf" "$UPLOAD/zenodo_record/$NAME.pdf"
+mkdir -p "$WORK/code"
+cp -r "$WORK/src/checks" "$WORK/code/"
+mkdir -p "$WORK/code/release"
+cp "$HERE/build_zenodo_release.sh" "$HERE/detzip.py" "$HERE/fix_md.py" "$HERE/resolve_refs.py" "$HERE/zenodo_meta.py" \
+   "$HERE/README_release_template.md" "$WORK/code/release/"
+cp "$REL/README.md" "$REL/RELEASE_NOTES.md" "$REL/CITATION.cff" "$REL/.zenodo.json" \
+   "$REL/LICENSE" "$REL/LICENSE-CC-BY-4.0.txt" "$REL/NOTICE" "$WORK/code/"
+python3 "$HERE/detzip.py" "$UPLOAD/zenodo_record/${NAME}_checks_and_code.zip" "$SOURCE_DATE_EPOCH" "$WORK/code" "${NAME}_checks_and_code"
+cp "$WORK/build/$NAME.md" "$WORK/build/$NAME.docx" "$UPLOAD/other_formats/"
 mkdir -p "$WORK/latex"; cp -r "$WORK/src/paper/main.tex" "$WORK/src/paper/figs" "$WORK/latex/"
-python3 "$HERE/detzip.py" "$UPLOAD/${NAME}_latex_source.zip" "$SOURCE_DATE_EPOCH" "$WORK/latex" "${NAME}_latex_source"
-python3 "$HERE/detzip.py" "$UPLOAD/${NAME}_release.zip" "$SOURCE_DATE_EPOCH" "$REL" "${NAME}_release"
+python3 "$HERE/detzip.py" "$UPLOAD/other_formats/${NAME}_latex_source.zip" "$SOURCE_DATE_EPOCH" "$WORK/latex" "${NAME}_latex_source"
+( cd "$WORK/latex" && tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
+    -cf - main.tex figs | gzip -n > "$UPLOAD/other_formats/${NAME}_arxiv_source.tar.gz" )
+python3 "$HERE/detzip.py" "$UPLOAD/other_formats/${NAME}_release.zip" "$SOURCE_DATE_EPOCH" "$REL" "${NAME}_release"
 mkdir -p "$WORK/all/figs"
-cp "$UPLOAD/$NAME.pdf" "$UPLOAD/$NAME.md" "$UPLOAD/$NAME.docx" "$UPLOAD/${NAME}_latex_source.zip" "$WORK/all/"
+cp "$UPLOAD/zenodo_record/$NAME.pdf" "$UPLOAD/other_formats/$NAME.md" "$UPLOAD/other_formats/$NAME.docx" \
+   "$UPLOAD/other_formats/${NAME}_latex_source.zip" "$WORK/all/"
 cp "$WORK/src/paper/figs/"* "$WORK/all/figs/"   # so the Markdown's image links work
 cp -r "$REL" "$WORK/all/release"
-python3 "$HERE/detzip.py" "$UPLOAD/${NAME}_all.zip" "$SOURCE_DATE_EPOCH" "$WORK/all" "${NAME}_all"
-( cd "$UPLOAD" && LC_ALL=C ls | grep -v SHA256SUMS | xargs sha256sum > SHA256SUMS.txt )
+python3 "$HERE/detzip.py" "$UPLOAD/other_formats/${NAME}_all.zip" "$SOURCE_DATE_EPOCH" "$WORK/all" "${NAME}_all"
+( cd "$UPLOAD" && LC_ALL=C find . -type f ! -name SHA256SUMS.txt | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.txt )
 
 echo "Release folder: $REL"
 echo "Upload files:   $UPLOAD"
-ls -l "$UPLOAD"
+ls -lR "$UPLOAD"

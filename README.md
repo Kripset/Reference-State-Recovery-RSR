@@ -116,6 +116,9 @@ A companion paper applying the results to the recovery of human baselines is pla
 | `checks/length4_exact.py` | Decides every length-4 (sign class, signature) pair in rational arithmetic and gives the counts in Remark 3.11: 157 potentially stable classes, 35 with a cut. Reads `length4_witnesses.json` and `length4_certificates.json`. No randomness. Output in `length4_exact_output.txt`. |
 | `checks/checks_length4_search.py` | Length-4 chains: which signatures occur under stability. The earlier search, which found 156 of the 157 classes; each pair found is certified by an exact Routh–Hurwitz check. Seed 20261230. Writes `length4_table.csv`. |
 | `checks/checks_referee.py` | The constructive proof of Theorem 3.2(c) and the sign rule of 3.2(d) with zero entries, exact rows in route diagrams (Proposition 4.3(e)), the nonlinear gauge (Proposition 10.1) and the large-`v` rate in Theorem 5.16(b). Seed 20261231. Output in `checks_referee_output.txt`. |
+| `checks/checks_gaps.py` | The results that had no check of their own: the master identity (Proposition 2.2), efficient information (Theorem 4.2), conservation and balance laws (Corollary 5.8), what an invariant escapes (Theorem 5.13), bias and detection (Corollary 8.9) and the recovery problem in one display (Theorem 9.1(c), (d), Eqs. (32) to (34)). Seed 20261232. Writes `checks_gaps.json`; output in `checks_gaps_output.txt`. |
+| `checks/length3_exact.py` | The length-3 classification (Theorem 3.10) in exact rational arithmetic, standard library only: the same 288 pairs as `length3_resolve.wl`, by recursion, inertia, rational witnesses and polynomial certificates (`length3_cell_witnesses.json`, `length3_certificates.json`), and the same counts {288, 30, 258, 25}, so the Wolfram result can be reproduced without Wolfram. No randomness. Writes `length3_exact.json`. |
+| `checks/run_all_checks.py` | Reruns every script above in a temporary copy and compares each output file and console record with the committed one, byte for byte. `--skip-slow` leaves out `checks_rebuild.py`; `--figures` also runs the figure scripts. Exit status 0 when all match. |
 | `arxiv/` | arXiv package from Version 1: source tarball and plain-text abstract. Not yet rebuilt for Version 2. |
 | `release/` | Scripts that build the Zenodo release (`build_zenodo_release.sh`, metadata in `zenodo_meta.py`). `release/zenodo_v1/` is the built Version 1 release folder. |
 
@@ -164,7 +167,7 @@ Zenodo DOI: to be added when Version 2 is deposited.
 
 ## Licence
 
-All rights reserved. A licence will be stated here once the author confirms one.
+The paper (text and figures in `paper/`, and the PDF, Word and Markdown built from it) is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The code (the scripts in `checks/` and `release/`) is licensed under the [Apache License 2.0](LICENSE). See [`NOTICE`](NOTICE). Copyright 2026 Nelson Dorbo Igbiriki.
 
 ## Contact
 

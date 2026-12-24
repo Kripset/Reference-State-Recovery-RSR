@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium"
+type: software
+authors:
+  - family-names: "Igbiriki"
+    given-names: "Nelson Dorbo"
+version: "v2"
+license:
+  - "CC-BY-4.0"
+  - "Apache-2.0"
+repository-code: "https://github.com/Kripset/Reference-State-Recovery-RSR"
+commit: "75cc81882918345b6dcdd1651c4351ff418a2ec2"
+abstract: "Once a system has been altered, its earlier state is gone from view. We ask when that state can still be recovered from what remains. The system is linear and stable near equilibrium, altered once in its rates, couplings or forcing, and observed only afterwards; the earlier state, its reference, is the equilibrium it would have kept. Our first theorem (Theorem 3.2) answers the question for an alteration that acts through a known channel, Δ = UF with U known and F free. The references consistent with the altered system are the solutions of the laws the channel cannot reach, a flat whose dimension is the number of channels, minus at most one closed half-line. With two or more channels the half-line is the ray through the negated forcing. With one channel it is a half-line or nothing, according to the signs of the forcing in controller coordinates. When the forcing lies outside the channel's reachable subspace, nothing is removed. Stability of the earlier system therefore adds almost nothing to the preserved laws, and any recovery needs information from outside the altered state. A second theorem (Theorem 5.10) says what the unit itself keeps. For alterations through a channel, the linear invariants are exactly the rows that vanish on the channel's reachable subspace, and when the alteration may vary in time the reference is identified from the present state exactly when those rows see it. When the alteration keeps the sign of every interaction, the identified set is a union of sign orthants, and for tree networks a path rule gives it exactly. An oscillating unit remembers the phase of its reference only for a time of the order of the inverse of its phase diffusion. Outside information is sorted by its source, the unit's later data, other units and records, and one pooled information matrix decides when sources identify the reference together (Theorem 9.1). The paper is theory, with no real data; closed forms are checked by simulation."
+keywords:
+  - "reference state recovery"
+  - "identification"
+  - "identified set"
+  - "gauge"
+  - "efficient information"
+  - "pooled information matrix"
+  - "linear stable systems"
+  - "equilibrium"
+  - "conservation laws"
+  - "invariants"
+  - "concurrent validation"
+preferred-citation:
+  type: unpublished
+  title: "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium"
+  authors:
+    - family-names: "Igbiriki"
+      given-names: "Nelson Dorbo"
+  notes: "Preprint, Version 2"
