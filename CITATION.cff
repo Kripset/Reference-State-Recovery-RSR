@@ -7,7 +7,7 @@ authors:
     given-names: "Nelson Dorbo"
     alias: "medtechNelson"
 version: "v2"
-repository-code: "https://github.com/Kripset/RSR"
+repository-code: "https://github.com/Kripset/Reference-State-Recovery-RSR"
 abstract: "Domain-free identification theory for altered dynamical systems: when the equilibrium a stable linear system would have kept without a one-time alteration can be recovered, and from what information. Paper 1, with Python scripts that check its closed forms."
 keywords:
   - reference-state-recovery

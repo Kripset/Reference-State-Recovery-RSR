@@ -33,8 +33,12 @@ REL="$HERE/zenodo_${VERSION}"
 NAME="Reference_State_Recovery_${VERSION}"
 
 # SHA-256 of main.tex from "\section*{Declarations}" up to, not including,
-# "\section*{References}", as merged on main at 02d9841 (19 Dec 2026).
-DECL_SHA_EXPECTED="4db8b76dd985d99b56b1dd2d8e1f28050d93d84b1fa1ae4661851bfff0e8590b"
+# "\section*{References}". Updated 24 Dec 2026 when Nelson added the Consensus
+# and Claude Code sentences to the Use of AI statement (PR 18), and again when he
+# approved the new repo link in Code availability. The previous values were
+# 3baab468d8f5a60bba5240c5b3bb6f85ca4554fac1b211fd82ef306858d7cda8 (PR 18) and
+# 4db8b76dd985d99b56b1dd2d8e1f28050d93d84b1fa1ae4661851bfff0e8590b (approved 19 Dec 2026 at 02d9841).
+DECL_SHA_EXPECTED="34e9926f799f61106928bd99de9f8458abe5b66c9c73d54e93ef0b8200accead"
 
 cd "$REPO"
 COMMIT="$(git rev-parse --verify "$COMMIT_REF^{commit}")"
@@ -123,7 +127,7 @@ PANV="$(pandoc --version | head -1)"
 cat > "$REL/RELEASE_NOTES.md" <<EOF
 # Release notes: Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium, Version ${VERSION#v}
 
-- Source commit: \`$COMMIT\` ($COMMIT_DATE) of https://github.com/Kripset/RSR
+- Source commit: \`$COMMIT\` ($COMMIT_DATE) of https://github.com/Kripset/Reference-State-Recovery-RSR
 - SHA-256 of paper/main.tex: \`$TEX_SHA\`
 - SHA-256 of the Declarations section (from \`\\section*{Declarations}\` to \`\\section*{References}\`): \`$DECL_SHA\`, unchanged from the approved text
 - PDF: pdflatex x3, $PAGES pages, $OVERFULL overfull boxes
