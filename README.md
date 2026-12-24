@@ -84,9 +84,9 @@ The estimate is y₁ minus the mean of the four gauges. With true values ψ = 40
 
 ## What the paper covers, section by section
 
-- **Section 3, what a known channel hides.** The channel theorem (Theorem 3.2); the unrestricted alteration (Corollary 3.4); a bound on the alteration's size (Proposition 3.5).
+- **Section 3, what a known channel hides.** The channel theorem (Theorem 3.2); the unrestricted alteration (Corollary 3.4); a bound on the alteration's size (Proposition 3.5). Subsection 3.1 treats alterations that keep the sign of every rate: the tree sign law (Theorem 3.6), where stability cuts sign classes (Proposition 3.7), reciprocal trees (Theorem 3.8), bounds for chains (Proposition 3.9) and the exact length-3 classification (Theorem 3.10). The length-4 counts are search evidence, and the law for chains of any length is open.
 - **Section 4, one criterion for every route.** Local identification (Theorem 4.1), the precision bound, and route diagrams (Proposition 4.3).
-- **Section 5, Route 1.** Drift, the angle law, memory and its horizon, shared-gain cancellation, and invariants. Theorem 5.10 says which quantities an alteration through a channel cannot touch, so that the unit itself keeps them.
+- **Section 5, Route 1.** Drift, the angle law, memory and its horizon, shared-gain cancellation, and invariants. Theorem 5.10 says which quantities an alteration through a channel cannot touch, so that the unit itself keeps them. Subsection 5.4 asks how long an oscillating unit remembers its phase (Theorem 5.16).
 - **Section 6, Route 2** and **Section 7, Route 3**, each with its own route diagram.
 - **Section 8, routes together.** Pooled identification (Lemma 8.1) and the four use cases, each with its theorem and a worked example (Examples 8.3, 8.5, 8.7 and 8.11).
 - **Section 9, the central thesis** (Theorem 9.1), and **Section 10, scope.**
@@ -100,7 +100,7 @@ A companion paper applying the results to the recovery of human baselines is pla
 | Path | Contents |
 |---|---|
 | `paper/main.tex` | LaTeX source. The references are typed in the document; there is no `.bib` file. |
-| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2, 45 pages: main text pages 1 to 29, declarations and references from page 30, supplementary material (long proofs, numerical checks, moved results, the known-versus-new table) from page 34. |
+| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2, 52 pages: main text pages 1 to 33, declarations and references from page 34, supplementary material (long proofs, numerical checks, moved results, the known-versus-new table) from page 38. |
 | `paper/figs/` | Figures 1 to 4 (`fig*.png`) and the route diagrams (`rd_*.png`). |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms carried over from Version 1. Seeds 20261217 to 20261220. Writes `checks_paper1.json`. |
 | `checks/figures_paper1.py` | Draws Figures 1 to 4 and prints the numbers beside them (`figures_paper1_output.txt`). Seed 20261221. |
@@ -108,6 +108,12 @@ A companion paper applying the results to the recovery of human baselines is pla
 | `checks/checks_diagrams.py` | Route diagrams: the identification rule against the rank test, the elimination rules against the Schur complement, and the four worked examples. Seed 20261224. Writes `checks_diagrams.json`. |
 | `checks/figure_route_diagrams_split.py` | Draws the route diagrams (`paper/figs/rd_*.png`) with the numbers from `checks_diagrams.json`. |
 | `checks/checks_rebuild.py` | Version 2 checks: the channel theorem by direct numerical search, the size remark, Theorem 5.10 and the mass-balance example, the conformal channel with estimated scores, and the bounded-bias interval. Seed 20261226. Writes `checks_rebuild.json`; the console output of the committed run is `checks_rebuild_output.txt`. |
+| `checks/checks_sign_trees_phase.py` | Section 3.1 and Section 5.4: the tree sign law against the path expansion, the stability cut, reciprocal trees, and the phase-information cap. Seeds 20261227 to 20261229. Output in `checks_sign_trees_phase_output.txt`. |
+| `checks/checks_chains_phase.py` | Chains (tridiagonal sign patterns) and the exact phase-information formula with shear. Seed 20261229. Output in `checks_chains_phase_output.txt`. |
+| `checks/checks_signs_exact.py` | Exact rational checks of the length-4 chain and star counterexamples (Remark 3.11). No randomness. |
+| `checks/length3_witnesses.py` | Re-checks in exact arithmetic one stable witness for each of the 30 (sign class, signature) pairs that occur on a length-3 chain (Theorem 3.10). No randomness. |
+| `checks/length3_resolve.wl` | Wolfram Language: certifies the other 258 length-3 pairs empty by quantifier elimination (cylindrical algebraic decomposition). Needs Mathematica or the Wolfram Engine. Output in `length3_resolve_output.txt`. |
+| `checks/checks_length4_search.py` | Length-4 chains: which signatures occur under stability. A search, so its counts are evidence, not a theorem; each pair found is certified by an exact Routh–Hurwitz check. Seed 20261230. Writes `length4_table.csv`. |
 | `arxiv/` | arXiv package from Version 1: source tarball and plain-text abstract. Not yet rebuilt for Version 2. |
 | `release/` | Scripts that build the Zenodo release (`build_zenodo_release.sh`, metadata in `zenodo_meta.py`). `release/zenodo_v1/` is the built Version 1 release folder. |
 
@@ -122,7 +128,7 @@ cd paper
 pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
 ```
 
-Run the checks. They need Python 3 with `numpy` and `scipy`; the figure scripts also need `matplotlib`:
+Run the checks. They need Python 3 with `numpy` and `scipy`; the Section 3.1 and 5.4 checks also need `sympy` and `networkx`, and the figure scripts need `matplotlib`:
 
 ```bash
 cd checks
@@ -130,11 +136,17 @@ python checks_paper1.py          # about 35 seconds
 python checks_audit8b.py
 python checks_diagrams.py
 python checks_rebuild.py         # about 10 minutes; numerical searches
+python checks_sign_trees_phase.py > checks_sign_trees_phase_output.txt
+python checks_chains_phase.py > checks_chains_phase_output.txt
+python checks_signs_exact.py > checks_signs_exact_output.txt
+python length3_witnesses.py > length3_witnesses_output.txt
+python checks_length4_search.py > checks_length4_search_output.txt   # a few minutes
+wolframscript -file length3_resolve.wl   # optional; needs Mathematica or the Wolfram Engine
 python figures_paper1.py ../paper/figs > figures_paper1_output.txt
 python figure_route_diagrams_split.py
 ```
 
-Each check script writes a JSON file next to itself. Same seed, same numbers: rerunning a script reproduces its committed JSON. The figure scripts reproduce the figures' content; the PNG files can differ by a few pixels between machines because of fonts.
+Each check script writes a JSON or text file next to itself. Same seed, same numbers: rerunning a script reproduces its committed output. The figure scripts reproduce the figures' content; the PNG files can differ by a few pixels between machines because of fonts.
 
 To build the Zenodo release folder and upload files from a commit: `VERSION=v2 release/build_zenodo_release.sh <commit>` (add `SKIP_SLOW=1` to skip `checks_rebuild.py`). The script stops if the Declarations section of `main.tex` has changed from the approved text.
 
