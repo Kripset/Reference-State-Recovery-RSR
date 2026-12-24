@@ -1,0 +1,9 @@
+length-4 classes: 432  with non-empty outer bound: 352
+cells: 6912 {'empty': 114, 'inertia': 693, 'recursion': 5888, 'witness': 217}
+potentially stable classes (exact): 157
+occurring (class,signature) pairs (exact): 217
+classes where every outer-bound signature occurs: 122
+classes with a cut: 35  cut signatures: 35 {'certificate': 24, 'inertia': 11}
+differences from the seeded search (length4_table.csv, minor signs D1 D2 D3):
+  d --+-  kappa -+-  signature -+- occurs; the search did not find it
+  d +---  kappa +-+  signature --- occurs; the search did not find it

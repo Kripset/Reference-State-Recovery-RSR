@@ -1,0 +1,7 @@
+A  Prop 2.2: identity error 1.1e-14; largest error/bound 0.972 (must be <= 1)
+B  Thm 4.2: projector vs Schur 4.7e-11; sine formula 2.3e-15; Var(psi^) * Ieff = 0.9940 (200000 draws); zero case Ieff 2.3e-31, information rank 2 of 3
+C  Cor 5.8: conserved row changes by at most 1.1e-15; balance law error 1.9e-15; with ell^T B or ell^T f broken the row moves by at least 1.74e-03 (relative)
+D  Thm 5.13: (a) 1000 flats closed by a linear invariant, error 1.0e-13; (b) relative error at t = [0.0, 2.0, 5.0, 10.0]: [0.0499, 0.0499, 0.0498, 0.0499] (v = 0.05); with additive floor [0.0503, 0.0518, 0.079, 0.7433] vs [0.0502, 0.0518, 0.0788, 0.7437]; (c) recovery error 6.9e-14, 997 of 997 dependent designs not identified (the other 3 sit at the one pinned value), one invariant not identified: True
+E  Cor 8.9: perp_only: bias psi -0.001 (formula -0.000), rejection 0.0938 (formula 0.0940); perp_plus_span: bias psi +0.799 (formula +0.800), rejection 0.0938 (formula 0.0940); perp_plus_more_span: bias psi -1.601 (formula -1.600), rejection 0.0938 (formula 0.0940); nuisance_span_only: bias psi -0.001 (formula -0.000), rejection 0.0494 (formula 0.0500); identical residuals for the three faults with the same (I-P_X)delta: True
+F  Thm 9.1(c),(d), Eqs. (32)-(34): the two forms agree in 2000 of 2000; bound unchanged under change of basis to 1.2e-08 (1005 identified cases); example with singular data information but identified: True; constrained estimator covariance vs bound 0.0062 (200000 draws)
+all pass: True
