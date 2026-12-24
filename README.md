@@ -100,7 +100,7 @@ A companion paper applying the results to the recovery of human baselines is pla
 | Path | Contents |
 |---|---|
 | `paper/main.tex` | LaTeX source. The references are typed in the document; there is no `.bib` file. |
-| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2, 52 pages: main text pages 1 to 33, declarations and references from page 34, supplementary material (long proofs, numerical checks, moved results, the known-versus-new table) from page 38. |
+| `paper/RSR_pure_theory.pdf` | Compiled PDF, Version 2, 55 pages: main text pages 1 to 36, declarations and references from page 36, supplementary material (long proofs, numerical checks, moved results, the known-versus-new table) from page 41. |
 | `paper/figs/` | Figures 1 to 4 (`fig*.png`) and the route diagrams (`rd_*.png`). |
 | `checks/checks_paper1.py` | Numerical checks of the closed forms carried over from Version 1. Seeds 20261217 to 20261220. Writes `checks_paper1.json`. |
 | `checks/figures_paper1.py` | Draws Figures 1 to 4 and prints the numbers beside them (`figures_paper1_output.txt`). Seed 20261221. |
@@ -114,10 +114,11 @@ A companion paper applying the results to the recovery of human baselines is pla
 | `checks/length3_witnesses.py` | Re-checks in exact arithmetic one stable witness for each of the 30 (sign class, signature) pairs that occur on a length-3 chain (Theorem 3.10). No randomness. |
 | `checks/length3_resolve.wl` | Wolfram Language: certifies the other 258 length-3 pairs empty by quantifier elimination (cylindrical algebraic decomposition). Needs Mathematica or the Wolfram Engine. Output in `length3_resolve_output.txt`. |
 | `checks/checks_length4_search.py` | Length-4 chains: which signatures occur under stability. A search, so its counts are evidence, not a theorem; each pair found is certified by an exact Routh–Hurwitz check. Seed 20261230. Writes `length4_table.csv`. |
+| `checks/checks_referee.py` | The constructive proof of Theorem 3.2(c) and the sign rule of 3.2(d) with zero entries, exact rows in route diagrams (Proposition 4.3(e)), the nonlinear gauge (Proposition 10.1) and the large-`v` rate in Theorem 5.16(b). Seed 20261231. Output in `checks_referee_output.txt`. |
 | `arxiv/` | arXiv package from Version 1: source tarball and plain-text abstract. Not yet rebuilt for Version 2. |
 | `release/` | Scripts that build the Zenodo release (`build_zenodo_release.sh`, metadata in `zenodo_meta.py`). `release/zenodo_v1/` is the built Version 1 release folder. |
 
-Supplement S2 of the paper names, for each row of its table, the script and seed that produced the numbers.
+Supplement S2 of the paper names, for each row of its table, the script and seed that produced the numbers, and pins the `checks/` folder by its git tree identifier (`git rev-parse HEAD:checks`).
 
 ## Build and run the checks
 
@@ -141,6 +142,7 @@ python checks_chains_phase.py > checks_chains_phase_output.txt
 python checks_signs_exact.py > checks_signs_exact_output.txt
 python length3_witnesses.py > length3_witnesses_output.txt
 python checks_length4_search.py > checks_length4_search_output.txt   # a few minutes
+python checks_referee.py > checks_referee_output.txt   # about 3 minutes
 wolframscript -file length3_resolve.wl   # optional; needs Mathematica or the Wolfram Engine
 python figures_paper1.py ../paper/figs > figures_paper1_output.txt
 python figure_route_diagrams_split.py
