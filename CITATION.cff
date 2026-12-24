@@ -7,9 +7,10 @@ authors:
     given-names: "Nelson Dorbo"
     alias: "medtechNelson"
 version: "v2"
-license:
-  - "CC-BY-4.0"
-  - "Apache-2.0"
+# Two licences, one per part (see NOTICE). A list here would mean "either licence
+# for everything", so each part carries its own: the code (this entry) is
+# Apache-2.0 and the paper (preferred-citation) is CC BY 4.0.
+license: "Apache-2.0"
 repository-code: "https://github.com/Kripset/Reference-State-Recovery-RSR"
 abstract: "Domain-free identification theory for altered dynamical systems: when the equilibrium a stable linear system would have kept without a one-time alteration can be recovered, and from what information. Paper 1, with Python scripts that check its closed forms."
 keywords:
@@ -27,4 +28,5 @@ preferred-citation:
   authors:
     - family-names: "Igbiriki"
       given-names: "Nelson Dorbo"
+  license: "CC-BY-4.0"
   notes: "Preprint, Version 2"
