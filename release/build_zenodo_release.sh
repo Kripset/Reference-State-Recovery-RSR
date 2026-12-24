@@ -38,12 +38,14 @@ NAME="Reference_State_Recovery_${VERSION}"
 # approved the new repo link in Code availability, and again on 24 Dec 2026 (20:19 UTC) when he
 # expressly asked to append his own sentences (Claude checked scripts and proofs; Opus 5.5 assisted editorial formatting; author review) to the Use of AI
 # statement; then at 20:39 UTC he asked that "no AI system is an author" appear once, so the older
-# sentence "No AI system is listed as an author." was removed. The previous values were
+# sentence "No AI system is listed as an author." was removed; at 21:24 UTC he approved a rewrite of the
+# statement into six sentences naming Claude once. The previous values were
+# 362e48084f138f34bfcc8c0850f9f6c95f7039965b45b7927411c15d3e5dba98 (one author sentence),
 # 12b99228400b5030fbea258d108b8be25f2c50ab3c85fd662c22cde4b3fed0a8 (both sentences),
 # 34e9926f799f61106928bd99de9f8458abe5b66c9c73d54e93ef0b8200accead (repo link),
 # 3baab468d8f5a60bba5240c5b3bb6f85ca4554fac1b211fd82ef306858d7cda8 (PR 18) and
 # 4db8b76dd985d99b56b1dd2d8e1f28050d93d84b1fa1ae4661851bfff0e8590b (approved 19 Dec 2026 at 02d9841).
-DECL_SHA_EXPECTED="362e48084f138f34bfcc8c0850f9f6c95f7039965b45b7927411c15d3e5dba98"
+DECL_SHA_EXPECTED="55cce823e0fcfe31bf9b98bc55943d963eda67ae31732517e73024df5bfaa20e"
 
 cd "$REPO"
 COMMIT="$(git rev-parse --verify "$COMMIT_REF^{commit}")"
