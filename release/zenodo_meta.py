@@ -19,7 +19,7 @@ TITLE = "Reference State Recovery: Identifying an Unobserved Counterfactual Equi
 import os
 VERSION = os.environ.get("VERSION", "v2")
 FAMILY, GIVEN = "Igbiriki", "Nelson Dorbo"
-REPO = "https://github.com/Kripset/RSR"
+REPO = "https://github.com/Kripset/Reference-State-Recovery-RSR"
 # Added to the Zenodo description after the abstract (Nelson, 24 Dec 2026):
 # version and status, the planned companion paper, and where the checks are.
 EXTRA = [
