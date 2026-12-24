@@ -39,6 +39,7 @@ SCRIPTS = [
     ("checks_length4_search.py", False, False),
     ("checks_referee.py", False, False),
     ("checks_gaps.py", False, False),
+    ("checks_excluded_point.py", False, False),
     ("checks_signs_exact.py", False, False),
     ("length3_witnesses.py", False, False),
     ("length3_exact.py", False, False),
