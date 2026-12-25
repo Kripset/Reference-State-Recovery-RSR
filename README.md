@@ -162,11 +162,11 @@ To build the Zenodo release folder and upload files from a commit: `VERSION=v2 r
 
 ## How to cite
 
-Igbiriki, N. D. *Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium*. Preprint, Version 2.
+Igbiriki, N. D. (2026). Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium (Version 2). Zenodo. https://doi.org/10.5281/zenodo.25627839
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff), so GitHub shows a "Cite this repository" button.
 
-Zenodo DOI: to be added when Version 2 is deposited.
+DOI: https://doi.org/10.5281/zenodo.25627839
 
 ## Licence
 

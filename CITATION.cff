@@ -7,6 +7,7 @@ authors:
     given-names: "Nelson Dorbo"
     alias: "medtechNelson"
 version: "v2"
+doi: "10.5281/zenodo.25627839"
 # Two licences, one per part (see NOTICE). A list here would mean "either licence
 # for everything", so each part carries its own: the code (this entry) is
 # Apache-2.0 and the paper (preferred-citation) is CC BY 4.0.
@@ -30,3 +31,7 @@ preferred-citation:
       given-names: "Nelson Dorbo"
   license: "CC-BY-4.0"
   notes: "Preprint, Version 2"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25627839
+    description: Zenodo record of Version 2 of the paper
