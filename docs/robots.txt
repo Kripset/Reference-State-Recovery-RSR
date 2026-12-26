@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kripset.github.io/Reference-State-Recovery-RSR/sitemap.xml
