@@ -6,8 +6,9 @@ authors:
   - family-names: "Igbiriki"
     given-names: "Nelson Dorbo"
     alias: "medtechNelson"
-version: "v2"
-doi: "10.5281/zenodo.25627839"
+version: "v2.1.0"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25663185"
 # Two licences, one per part (see NOTICE). A list here would mean "either licence
 # for everything", so each part carries its own: the code (this entry) is
 # Apache-2.0 and the paper (preferred-citation) is CC BY 4.0.
@@ -30,8 +31,22 @@ preferred-citation:
     - family-names: "Igbiriki"
       given-names: "Nelson Dorbo"
   license: "CC-BY-4.0"
-  notes: "Preprint, Version 2"
+  doi: "10.5281/zenodo.25663185"
+  url: "https://doi.org/10.5281/zenodo.25663185"
+  publisher:
+    name: "Zenodo"
+  year: 2026
+  month: 12
+  notes: "Preprint, Version 2.1.0"
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25627839
-    description: Zenodo record of Version 2 of the paper
+    value: "10.5281/zenodo.25663185"
+    description: "Zenodo record of Version 2.1.0 of the paper"
+  - type: url
+    value: "https://doi.org/10.5281/zenodo.25663185"
+  - type: doi
+    value: "10.5281/zenodo.25627839"
+    description: "Previous version: Zenodo record of Version 2"
+  - type: doi
+    value: "10.5281/zenodo.25627838"
+    description: "Concept DOI: all versions, resolves to the latest"
