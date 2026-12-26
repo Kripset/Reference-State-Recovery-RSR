@@ -11,6 +11,7 @@ Seed: 20261226.
 """
 import json
 import os
+import sys
 
 import numpy as np
 from scipy.linalg import expm, null_space, orth
@@ -438,6 +439,9 @@ if __name__ == "__main__":
     for name, fn in steps:
         t0 = time.time()
         OUT[name] = fn()
-        print(name, "done in %.0f s" % (time.time() - t0), json.dumps(OUT[name], default=float), flush=True)
+        # Results go to standard output, which is the committed record (checks_rebuild_output.txt);
+        # the run time varies between machines, so it goes to standard error.
+        print(name, json.dumps(OUT[name], default=float), flush=True)
+        print(name, "done in %.0f s" % (time.time() - t0), file=sys.stderr, flush=True)
         with open(os.path.join(here, "checks_rebuild.json"), "w") as fh:
             json.dump(OUT, fh, indent=1, default=float)
