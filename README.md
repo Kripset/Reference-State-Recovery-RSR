@@ -1,8 +1,10 @@
 # RSR: Reference State Recovery
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25663185.svg)](https://doi.org/10.5281/zenodo.25663185)
+
 **Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium**
 
-Paper 1, Version 2. Pure theory with no real data; every closed form is checked numerically by the Python scripts in this repository.
+Paper 1, Version 2.1.0. Pure theory with no real data; every closed form is checked numerically by the Python scripts in this repository.
 
 A system sits in a stable state. Something changes it once (a disease, damage, a fault), and it settles into a new stable state. In many instances, we may only be able to measure the system only after the change as Pre-onset data may not exist or corrupt. We want the state it would be in now if the change had never happened. The paper calls that state the **reference**.
 
@@ -162,11 +164,28 @@ To build the Zenodo release folder and upload files from a commit: `VERSION=v2 r
 
 ## How to cite
 
-Igbiriki, N. D. (2026). Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium (Version 2). Zenodo. https://doi.org/10.5281/zenodo.25627839
+Igbiriki, N. D. (2026). Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium (Version 2.1.0). Zenodo. https://doi.org/10.5281/zenodo.25663185
+
+```bibtex
+@misc{igbiriki2026rsr,
+  author    = {Igbiriki, Nelson Dorbo},
+  title     = {Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {2.1.0},
+  doi       = {10.5281/zenodo.25663185},
+  url       = {https://doi.org/10.5281/zenodo.25663185},
+  note      = {Preprint, Version 2.1.0}
+}
+```
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff), so GitHub shows a "Cite this repository" button.
 
-DOI: https://doi.org/10.5281/zenodo.25627839
+DOI of Version 2.1.0: https://doi.org/10.5281/zenodo.25663185
+
+All versions (concept DOI, always resolves to the latest): [10.5281/zenodo.25627838](https://doi.org/10.5281/zenodo.25627838).
+
+Previous version, Version 2: [10.5281/zenodo.25627839](https://doi.org/10.5281/zenodo.25627839).
 
 ## Licence
 
