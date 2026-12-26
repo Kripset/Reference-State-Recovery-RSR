@@ -1,0 +1,36 @@
+{
+  "title": "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Igbiriki, Nelson Dorbo"
+    }
+  ],
+  "description": "<p>When something changes a system, what it was like before usually drops out of sight. This paper asks when that earlier state can still be recovered from what is seen afterwards. The system is linear and stable near an equilibrium. It is altered once, and it is observed only after the change. The state of interest is the reference: the equilibrium the system would have kept if nothing had happened. Suppose it is known where the alteration acts, but not how strongly. Theorem 3.2 shows that the possible references form a flat whose dimension is the number of channels, and that at most one point or one half-line is removed from it. So the stability of the earlier system adds almost nothing, and any real recovery needs information from outside the altered state. Theorem 5.10 shows that the linear quantities the unit keeps through such an alteration are exactly the rows that vanish on the channel's reachable subspace. Outside information comes from the unit's own later data, other units and records, and one pooled information matrix decides when these sources together identify the reference (Theorem 9.1). The paper is theory only. It uses no real data, and the closed forms are checked by simulation.</p><p>Version 2.1.0. Preprint; pure theory, with no real data.</p><p>A companion paper applying these results to the recovery of human baselines is planned.</p><p>Numerical checks: the Python scripts in checks/ of https://github.com/Kripset/Reference-State-Recovery-RSR, at the commit named below, reproduce the numbers in Section S2 of the paper.</p><p>Files: the paper as one PDF, with its supplementary material after the references, and one zip of the check scripts and the build code (checks/, release/). Licences: the paper is CC BY 4.0; the code in the zip is Apache-2.0 (APACHE-LICENSE and NOTICE in the zip).</p>",
+  "keywords": [
+    "reference state recovery",
+    "identification",
+    "identified set",
+    "gauge",
+    "efficient information",
+    "pooled information matrix",
+    "linear stable systems",
+    "equilibrium",
+    "conservation laws",
+    "invariants",
+    "concurrent validation"
+  ],
+  "version": "v2.1.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Kripset/Reference-State-Recovery-RSR",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Built from commit 8d8cf4805ca8403672022b61e40c4de8e9bc51d3 of https://github.com/Kripset/Reference-State-Recovery-RSR (2026-12-26T18:06:13+00:00)."
+}

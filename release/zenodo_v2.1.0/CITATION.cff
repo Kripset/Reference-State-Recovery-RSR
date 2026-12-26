@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium"
+type: software
+authors:
+  - family-names: "Igbiriki"
+    given-names: "Nelson Dorbo"
+version: "v2.1.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/Kripset/Reference-State-Recovery-RSR"
+commit: "8d8cf4805ca8403672022b61e40c4de8e9bc51d3"
+abstract: "When something changes a system, what it was like before usually drops out of sight. This paper asks when that earlier state can still be recovered from what is seen afterwards. The system is linear and stable near an equilibrium. It is altered once, and it is observed only after the change. The state of interest is the reference: the equilibrium the system would have kept if nothing had happened. Suppose it is known where the alteration acts, but not how strongly. Theorem 3.2 shows that the possible references form a flat whose dimension is the number of channels, and that at most one point or one half-line is removed from it. So the stability of the earlier system adds almost nothing, and any real recovery needs information from outside the altered state. Theorem 5.10 shows that the linear quantities the unit keeps through such an alteration are exactly the rows that vanish on the channel's reachable subspace. Outside information comes from the unit's own later data, other units and records, and one pooled information matrix decides when these sources together identify the reference (Theorem 9.1). The paper is theory only. It uses no real data, and the closed forms are checked by simulation."
+keywords:
+  - "reference state recovery"
+  - "identification"
+  - "identified set"
+  - "gauge"
+  - "efficient information"
+  - "pooled information matrix"
+  - "linear stable systems"
+  - "equilibrium"
+  - "conservation laws"
+  - "invariants"
+  - "concurrent validation"
+preferred-citation:
+  type: unpublished
+  title: "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium"
+  authors:
+    - family-names: "Igbiriki"
+      given-names: "Nelson Dorbo"
+  license: "CC-BY-4.0"
+  notes: "Preprint, Version 2.1.0"
