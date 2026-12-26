@@ -1,0 +1,53 @@
+{
+ "rule_a_identification_agreement": "3000/3000",
+ "rules_b_max_abs_err": 4.44e-15,
+ "ex1_complementary": {
+  "I1_eff": 0.0,
+  "I2_eff": 0.0,
+  "pooled_I_eff": 0.019230769230769232,
+  "diagram_series": 0.01923076923076923,
+  "sd_bound": 7.211102550927979,
+  "sd_mc": 7.233866132049596,
+  "one_draw_estimate": 407.5
+ },
+ "ex2_validation": {
+  "pooled_I": 17.36111111111111,
+  "diagram_parallel": 17.36111111111111,
+  "sd_pooled": 0.24,
+  "cycles": 1,
+  "one_draw": [
+   111.42,
+   111.915
+  ],
+  "pooled_estimate": 111.737,
+  "Q": 0.98,
+  "Q_mc_mean": 0.9984480603305469,
+  "Q_mc_P_gt_3.84": 0.049855
+ },
+ "ex3_two_routes": {
+  "route1_alone_kernel": [
+   0.707,
+   0.707
+  ],
+  "route1_alone_identifies": false,
+  "with_record_var_psi2": 0.05,
+  "diagram_parallel_w": 20.0,
+  "sd_psi2": 0.22360679774997896,
+  "one_draw_estimate_psi2": 57.13
+ },
+ "ex4_route1_alone": {
+  "pooled_I_eff": 84.86575342465761,
+  "diagram_loop": 84.86575342465756,
+  "thm_angle_bound_var": 0.011783316115702477,
+  "var_mc": 0.012035526681613538,
+  "gains": [
+   -1.4,
+   -4.333
+  ],
+  "angle_deg": 51.5,
+  "sd_bound": 0.10855098394626589,
+  "one_draw_estimate": 1.055,
+  "cycles_two_readouts": 0,
+  "cycles_three_readouts": 1
+ }
+}

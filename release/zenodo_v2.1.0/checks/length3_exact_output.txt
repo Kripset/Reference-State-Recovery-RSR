@@ -1,0 +1,3 @@
+cells 576 {'empty': 16, 'inertia': 82, 'local': 448, 'witness': 30}
+pairs, occur, empty, potentially stable classes: [288, 30, 258, 25] ; length3_resolve.wl: [288, 30, 258, 25]
+agrees with length3_resolve.wl: True ; same 30 pairs as length3_witnesses.py: True
