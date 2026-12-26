@@ -1,0 +1,36 @@
+{
+  "title": "Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Reference State Recovery (RSR) provides a domain-free mathematical identification theory for estimating the unobserved counterfactual equilibrium of an altered dynamical system when pre-onset baseline measurements are missing or corrupted. We characterize the exact subspace left unidentifiable by post-alteration dynamics alone and establish necessary and sufficient rank and Fisher information pooling criteria across three observational routes, with exact symbolic and numerical verification.",
+  "creators": [
+    {
+      "name": "Igbiriki, Nelson Dorbo",
+      "orcid": "0009-0001-3981-1308"
+    }
+  ],
+  "keywords": [
+    "Reference State Recovery",
+    "RSR",
+    "counterfactual equilibrium",
+    "system identification",
+    "dynamical systems",
+    "baseline recovery",
+    "Fisher information",
+    "identifiability"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Kripset/Reference-State-Recovery-RSR",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://medtechnelson.vercel.app",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
