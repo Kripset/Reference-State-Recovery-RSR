@@ -1,0 +1,39 @@
+{
+ "t": 0.03135334706122643,
+ "stack_sv": [
+  0.34713456019415473,
+  0.00954272103288063
+ ],
+ "res": {
+  "0.05": {
+   "contain_a": true,
+   "contain_ab": true,
+   "frac_box_a": 0.0211875,
+   "frac_box_ab": 0.00074375
+  },
+  "0.1": {
+   "contain_a": true,
+   "contain_ab": true,
+   "frac_box_a": 0.1104,
+   "frac_box_ab": 0.00305
+  },
+  "0.15": {
+   "contain_a": true,
+   "contain_ab": true,
+   "frac_box_a": 0.18799375,
+   "frac_box_ab": 0.00714375
+  },
+  "0.3": {
+   "contain_a": true,
+   "contain_ab": true,
+   "frac_box_a": 0.39800625,
+   "frac_box_ab": 0.0328375
+  },
+  "0.6": {
+   "contain_a": true,
+   "contain_ab": true,
+   "frac_box_a": 0.75389375,
+   "frac_box_ab": 0.1871375
+  }
+ }
+}

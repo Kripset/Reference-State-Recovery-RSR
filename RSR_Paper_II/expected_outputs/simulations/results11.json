@@ -1,0 +1,25 @@
+{
+ "structure_known": {
+  "n_eval": 398,
+  "coverage_95interval": 0.9396984924623115,
+  "median_rel_width_glucose": 0.06886257278086472,
+  "median_accepted": 2163,
+  "median_rel_distance_m0_to_ma": 0.10592811730052154
+ },
+ "identification": {
+  "noise=0.01": {
+   "median_matrix_error": 0.13430669789710536,
+   "q90_matrix_error": 0.23306377804093492,
+   "median_sigma_min": 0.026379261140742183,
+   "median_error_over_sigma_min": 5.189280545759953,
+   "median_equilibrium_error": 0.0023088922446925387
+  },
+  "noise=0.03": {
+   "median_matrix_error": 0.2632603123477933,
+   "q90_matrix_error": 0.3605924128632127,
+   "median_sigma_min": 0.02635094022091533,
+   "median_error_over_sigma_min": 10.611718279149592,
+   "median_equilibrium_error": 0.0054582978603622155
+  }
+ }
+}

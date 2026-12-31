@@ -88,15 +88,15 @@
   "80": 0.04441899870831597,
   "100": 0.16263240875822738
  },
- "inv_stamp_exact_max_err": 2.6645352591003757e-15,
- "inv_stamp_variance_factor_unfrozen_delay_days": {
+ "inv_cor91_exact_max_err": 2.6645352591003757e-15,
+ "inv_cor91_variance_factor_delay_days": {
   "0": 1.1051862076239212,
   "14": 2.241133013549945,
   "28": 4.6944444444444455,
   "56": 26.20566316304666,
   "84": 330.69862968594737
  },
- "inv_stamp_rel_bias_onset_misspecified_days": {
+ "inv_cor91_rel_bias_onset_misspecified_days": {
   "-1": 0.008368053103594342,
   "1": -0.008583534224560041,
   "2": -0.017390011890606627,
@@ -109,7 +109,7 @@
   "family_through_reference": "invariant rows equal preserved rows in 500 of 500 (invariant dim 3, preserved dim 3 in last draw)",
   "family_with_common_offset": "invariant rows equal preserved rows in 0 of 500 (invariant dim 3, preserved dim 2 in last draw)"
  },
- "inv_isochron_max_rel_err_r0_and_t": 1.1467440614274393e-14,
+ "inv_radiometric_max_rel_err_r0_and_t": 1.1467440614274393e-14,
  "draft5": {
   "gauge_a_construction": "1000/1000",
   "norm_a_m0_in_S": 400,
@@ -192,7 +192,7 @@
   ],
   "kernel_c_T0=0_mc_var_over_bound(>=1)": 1968.5094113868668,
   "kernel_c_T0=20_mc_var_over_bound(>=1)": 27.65123997394968,
-  "stamp_relvar_mc_vs_first_order": [
+  "thm91_relvar_mc_vs_first_order": [
    0.0006037544030778059,
    0.00059814453125
   ],

@@ -1,0 +1,31 @@
+{
+ "A": {
+  "xi": 0.4238455590488321,
+  "m0": [
+   1.2592592592592593,
+   1.0222222222222221
+  ],
+  "plug_in": [
+   1.731266149870801,
+   1.3953488372093021
+  ],
+  "m0_inside": true,
+  "residual_at_plugin": 1.1102230246251565e-16
+ },
+ "C": {
+  "n": 300,
+  "coverage_of_m0": 1.0,
+  "median_err_plugin": 0.164238733675535,
+  "median_err_cohort_mean": 0.6921363807032198,
+  "ratio_median": 0.23729244445822403,
+  "frac_plugin_closer": 0.9533333333333334,
+  "median_set_halfwidth_vs_spread": 0.3640529757900099
+ },
+ "B": {
+  "all_covered": true,
+  "n_post_points": 86,
+  "xi_critical_year": 8.600000000000001,
+  "width_rel_at_1y": 0.16895093841461986,
+  "width_rel_at_5y": 1.0618216499224258
+ }
+}

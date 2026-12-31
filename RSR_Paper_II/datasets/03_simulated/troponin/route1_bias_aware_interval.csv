@@ -1,0 +1,2 @@
+n,cover_naive,cover_aware,median_half_naive_log,median_half_aware_log,median_bias_bound_log,share_aware_ratio_below_1p5,share_aware_ratio_below_2
+400,0.77,0.98,0.564461171715448,1.3264943636144804,0.8270012515830979,0.0075,0.0575

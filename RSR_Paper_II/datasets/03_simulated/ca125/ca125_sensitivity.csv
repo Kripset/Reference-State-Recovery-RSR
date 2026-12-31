@@ -1,0 +1,121 @@
+schedule,group,rule,stratum,n_cases,sensitivity,mean_lead_years
+annual x7,reference,ST,all,18878,0.4586,0.5737
+annual x7,reference,ST,no screen before change (baseline not identified),2626,0.5773,0.3719
+annual x7,reference,ST,1 screen before change,2385,0.5036,0.4422
+annual x7,reference,ST,2 screens before change,2611,0.4814,0.4799
+annual x7,reference,ST,3+ screens before change,11256,0.416,0.6979
+annual x7,reference,PEB,all,18878,0.6003,0.6383
+annual x7,reference,PEB,no screen before change (baseline not identified),2626,0.5796,0.3719
+annual x7,reference,PEB,1 screen before change,2385,0.6386,0.504
+annual x7,reference,PEB,2 screens before change,2611,0.645,0.5422
+annual x7,reference,PEB,3+ screens before change,11256,0.5866,0.7552
+annual x7,reference,OWN,all,18878,0.595,0.6422
+annual x7,reference,OWN,no screen before change (baseline not identified),2626,0.5781,0.3716
+annual x7,reference,OWN,1 screen before change,2385,0.6193,0.501
+annual x7,reference,OWN,2 screens before change,2611,0.6365,0.5408
+annual x7,reference,OWN,3+ screens before change,11256,0.5841,0.762
+annual x7,reference,ROCA,all,18878,0.5939,0.6297
+annual x7,reference,ROCA,no screen before change (baseline not identified),2626,0.58,0.3717
+annual x7,reference,ROCA,1 screen before change,2385,0.6373,0.5012
+annual x7,reference,ROCA,2 screens before change,2611,0.6438,0.5383
+annual x7,reference,ROCA,3+ screens before change,11256,0.5764,0.7441
+annual x7,Black (UK primary care),ST,all,18865,0.4019,0.459
+annual x7,Black (UK primary care),ST,no screen before change (baseline not identified),2601,0.5244,0.3497
+annual x7,Black (UK primary care),ST,1 screen before change,2523,0.4475,0.3917
+annual x7,Black (UK primary care),ST,2 screens before change,2553,0.4332,0.4138
+annual x7,Black (UK primary care),ST,3+ screens before change,11188,0.3559,0.528
+annual x7,Black (UK primary care),PEB,all,18865,0.5813,0.5738
+annual x7,Black (UK primary care),PEB,no screen before change (baseline not identified),2601,0.5306,0.3485
+annual x7,Black (UK primary care),PEB,1 screen before change,2523,0.608,0.4629
+annual x7,Black (UK primary care),PEB,2 screens before change,2553,0.6432,0.4976
+annual x7,Black (UK primary care),PEB,3+ screens before change,11188,0.5729,0.6683
+annual x7,Black (UK primary care),OWN,all,18865,0.5857,0.6038
+annual x7,Black (UK primary care),OWN,no screen before change (baseline not identified),2601,0.529,0.349
+annual x7,Black (UK primary care),OWN,1 screen before change,2523,0.6108,0.4627
+annual x7,Black (UK primary care),OWN,2 screens before change,2553,0.6479,0.5092
+annual x7,Black (UK primary care),OWN,3+ screens before change,11188,0.579,0.7156
+annual x7,Black (UK primary care),ROCA,all,18865,0.5741,0.5656
+annual x7,Black (UK primary care),ROCA,no screen before change (baseline not identified),2601,0.5306,0.3485
+annual x7,Black (UK primary care),ROCA,1 screen before change,2523,0.6064,0.4605
+annual x7,Black (UK primary care),ROCA,2 screens before change,2553,0.6416,0.4966
+annual x7,Black (UK primary care),ROCA,3+ screens before change,11188,0.5615,0.6568
+annual x7,African (Pauler 2001),ST,all,18807,0.3293,0.3781
+annual x7,African (Pauler 2001),ST,no screen before change (baseline not identified),2547,0.4547,0.3292
+annual x7,African (Pauler 2001),ST,1 screen before change,2504,0.3323,0.3499
+annual x7,African (Pauler 2001),ST,2 screens before change,2491,0.3758,0.3706
+annual x7,African (Pauler 2001),ST,3+ screens before change,11265,0.29,0.4048
+annual x7,African (Pauler 2001),PEB,all,18807,0.5664,0.5459
+annual x7,African (Pauler 2001),PEB,no screen before change (baseline not identified),2547,0.4688,0.3265
+annual x7,African (Pauler 2001),PEB,1 screen before change,2504,0.5723,0.4627
+annual x7,African (Pauler 2001),PEB,2 screens before change,2491,0.6411,0.4903
+annual x7,African (Pauler 2001),PEB,3+ screens before change,11265,0.5707,0.6189
+annual x7,African (Pauler 2001),OWN,all,18807,0.5765,0.602
+annual x7,African (Pauler 2001),OWN,no screen before change (baseline not identified),2547,0.468,0.3268
+annual x7,African (Pauler 2001),OWN,1 screen before change,2504,0.5879,0.4729
+annual x7,African (Pauler 2001),OWN,2 screens before change,2491,0.6495,0.5085
+annual x7,African (Pauler 2001),OWN,3+ screens before change,11265,0.5823,0.7041
+annual x7,African (Pauler 2001),ROCA,all,18807,0.5571,0.5333
+annual x7,African (Pauler 2001),ROCA,no screen before change (baseline not identified),2547,0.4688,0.3265
+annual x7,African (Pauler 2001),ROCA,1 screen before change,2504,0.5691,0.4562
+annual x7,African (Pauler 2001),ROCA,2 screens before change,2491,0.6395,0.4892
+annual x7,African (Pauler 2001),ROCA,3+ screens before change,11265,0.5562,0.6015
+annual x7,prior other cancer,ST,all,18839,0.5015,0.6586
+annual x7,prior other cancer,ST,no screen before change (baseline not identified),2621,0.6208,0.3875
+annual x7,prior other cancer,ST,1 screen before change,2539,0.5179,0.479
+annual x7,prior other cancer,ST,2 screens before change,2460,0.5431,0.5552
+annual x7,prior other cancer,ST,3+ screens before change,11219,0.4607,0.8163
+annual x7,prior other cancer,PEB,all,18839,0.6113,0.7051
+annual x7,prior other cancer,PEB,no screen before change (baseline not identified),2621,0.6234,0.3874
+annual x7,prior other cancer,PEB,1 screen before change,2539,0.6278,0.5285
+annual x7,prior other cancer,PEB,2 screens before change,2460,0.6683,0.5847
+annual x7,prior other cancer,PEB,3+ screens before change,11219,0.5923,0.8553
+annual x7,prior other cancer,OWN,all,18839,0.6018,0.6906
+annual x7,prior other cancer,OWN,no screen before change (baseline not identified),2621,0.62,0.3876
+annual x7,prior other cancer,OWN,1 screen before change,2539,0.6026,0.5239
+annual x7,prior other cancer,OWN,2 screens before change,2460,0.6565,0.5765
+annual x7,prior other cancer,OWN,3+ screens before change,11219,0.5853,0.8324
+annual x7,prior other cancer,ROCA,all,18839,0.6086,0.7079
+annual x7,prior other cancer,ROCA,no screen before change (baseline not identified),2621,0.6238,0.3873
+annual x7,prior other cancer,ROCA,1 screen before change,2539,0.6266,0.5268
+annual x7,prior other cancer,ROCA,2 screens before change,2460,0.6667,0.5816
+annual x7,prior other cancer,ROCA,3+ screens before change,11219,0.5883,0.8624
+every 3 months x12,reference,ST,all,9061,0.6092,0.5819
+every 3 months x12,reference,ST,no screen before change (baseline not identified),2220,0.8023,0.439
+every 3 months x12,reference,ST,1 screen before change,529,0.7448,0.5383
+every 3 months x12,reference,ST,2 screens before change,548,0.7518,0.5797
+every 3 months x12,reference,ST,3+ screens before change,5764,0.5088,0.6748
+every 3 months x12,reference,PEB,all,9061,0.7287,0.7274
+every 3 months x12,reference,PEB,no screen before change (baseline not identified),2220,0.8081,0.4492
+every 3 months x12,reference,PEB,1 screen before change,529,0.8374,0.6527
+every 3 months x12,reference,PEB,2 screens before change,548,0.8467,0.6909
+every 3 months x12,reference,PEB,3+ screens before change,5764,0.677,0.8682
+every 3 months x12,reference,OWN,all,9061,0.7169,0.7294
+every 3 months x12,reference,OWN,no screen before change (baseline not identified),2220,0.7757,0.445
+every 3 months x12,reference,OWN,1 screen before change,529,0.811,0.6526
+every 3 months x12,reference,OWN,2 screens before change,548,0.8394,0.6956
+every 3 months x12,reference,OWN,3+ screens before change,5764,0.674,0.8679
+every 3 months x12,reference,ROCA,all,9061,0.734,0.7133
+every 3 months x12,reference,ROCA,no screen before change (baseline not identified),2220,0.8266,0.4485
+every 3 months x12,reference,ROCA,1 screen before change,529,0.845,0.6479
+every 3 months x12,reference,ROCA,2 screens before change,548,0.8613,0.6837
+every 3 months x12,reference,ROCA,3+ screens before change,5764,0.6761,0.849
+every 3 months x12,African (Pauler 2001),ST,all,9007,0.4755,0.4461
+every 3 months x12,African (Pauler 2001),ST,no screen before change (baseline not identified),2173,0.6682,0.3894
+every 3 months x12,African (Pauler 2001),ST,1 screen before change,572,0.6294,0.4524
+every 3 months x12,African (Pauler 2001),ST,2 screens before change,512,0.6074,0.4762
+every 3 months x12,African (Pauler 2001),ST,3+ screens before change,5750,0.3757,0.4789
+every 3 months x12,African (Pauler 2001),PEB,all,9007,0.6882,0.6863
+every 3 months x12,African (Pauler 2001),PEB,no screen before change (baseline not identified),2173,0.7197,0.4182
+every 3 months x12,African (Pauler 2001),PEB,1 screen before change,572,0.8199,0.6175
+every 3 months x12,African (Pauler 2001),PEB,2 screens before change,512,0.8359,0.6846
+every 3 months x12,African (Pauler 2001),PEB,3+ screens before change,5750,0.6501,0.8072
+every 3 months x12,African (Pauler 2001),OWN,all,9007,0.6916,0.7242
+every 3 months x12,African (Pauler 2001),OWN,no screen before change (baseline not identified),2173,0.7004,0.4158
+every 3 months x12,African (Pauler 2001),OWN,1 screen before change,572,0.8269,0.6296
+every 3 months x12,African (Pauler 2001),OWN,2 screens before change,512,0.8496,0.7022
+every 3 months x12,African (Pauler 2001),OWN,3+ screens before change,5750,0.6607,0.862
+every 3 months x12,African (Pauler 2001),ROCA,all,9007,0.6844,0.6514
+every 3 months x12,African (Pauler 2001),ROCA,no screen before change (baseline not identified),2173,0.7276,0.4117
+every 3 months x12,African (Pauler 2001),ROCA,1 screen before change,572,0.8252,0.5915
+every 3 months x12,African (Pauler 2001),ROCA,2 screens before change,512,0.8398,0.6581
+every 3 months x12,African (Pauler 2001),ROCA,3+ screens before change,5750,0.6402,0.7613

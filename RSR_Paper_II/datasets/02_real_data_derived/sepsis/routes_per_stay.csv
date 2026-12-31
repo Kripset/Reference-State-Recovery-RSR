@@ -1,0 +1,84 @@
+subject_id,icustay_id,acute_sofa,has_record,call_baseline0,call_prior,call_M,blo_M,bhi_M,call_R1_cor810,blo_R1_cor810,bhi_R1_cor810,call_R1_onesided,blo_R1_onesided,bhi_R1_onesided,call_R2_kreg,blo_R2_kreg,bhi_R2_kreg,call_R3,blo_R3,bhi_R3,call_R1+R2,blo_R1+R2,bhi_R1+R2,call_R1+R3,blo_R1+R3,bhi_R1+R3,call_R2+R3,blo_R2+R3,bhi_R2+R3,call_pooled_strict,blo_pooled_strict,bhi_pooled_strict,call_pooled_prior,blo_pooled_prior,bhi_pooled_prior
+10000032,39553978.0,6.0,True,sepsis,sepsis,undetermined,0,6,undetermined,1,5,undetermined,0,5,undetermined,0,6,undetermined,0,5,undetermined,0,6,undetermined,0,5,sepsis,0,4,sepsis,0,4,sepsis,0,4
+10001217,37067082.0,0.0,False,not sepsis,not sepsis,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0
+10001217,34592300.0,1.0,True,not sepsis,not sepsis,not sepsis,0,1,not sepsis,0,0,not sepsis,0,0,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0
+10002428,33987268.0,2.0,True,sepsis,sepsis,undetermined,0,2,undetermined,0,1,undetermined,0,1,undetermined,0,2,sepsis,0,0,undetermined,0,2,sepsis,0,0,sepsis,0,0,sepsis,0,0,sepsis,0,0
+10002428,38875437.0,12.0,True,sepsis,sepsis,sepsis,0,9,sepsis,0,5,sepsis,0,0,sepsis,0,7,sepsis,0,4,sepsis,0,6,sepsis,0,4,sepsis,0,4,sepsis,0,4,sepsis,0,4
+10002428,34807493.0,5.0,True,sepsis,sepsis,undetermined,0,4,sepsis,0,3,sepsis,0,1,undetermined,0,4,sepsis,0,2,undetermined,0,4,sepsis,0,2,sepsis,0,2,sepsis,0,2,sepsis,0,2
+10002428,35479615.0,6.0,True,sepsis,sepsis,undetermined,0,6,sepsis,0,2,sepsis,0,0,sepsis,0,4,sepsis,0,1,sepsis,0,3,sepsis,0,1,sepsis,0,1,sepsis,0,1,sepsis,0,1
+10002495,36753294.0,5.0,True,sepsis,sepsis,undetermined,0,5,undetermined,0,4,sepsis,0,1,undetermined,0,5,undetermined,0,4,undetermined,0,5,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4
+10003046,35514836.0,3.0,True,sepsis,sepsis,undetermined,0,3,undetermined,0,2,sepsis,0,0,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3
+10003400,32128372.0,5.0,True,sepsis,sepsis,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,4,undetermined,0,4,undetermined,0,5,undetermined,0,4,sepsis,0,2,undetermined,0,4,sepsis,0,2
+10003400,34577403.0,8.0,True,sepsis,sepsis,undetermined,0,8,sepsis,2,6,sepsis,0,6,undetermined,0,8,sepsis,0,4,undetermined,1,8,sepsis,0,4,sepsis,0,3,sepsis,0,4,sepsis,0,4
+10003400,38383343.0,12.0,True,sepsis,sepsis,sepsis,0,10,sepsis,3,10,sepsis,0,8,sepsis,0,10,sepsis,0,8,sepsis,1,10,sepsis,0,8,sepsis,0,6,sepsis,0,8,sepsis,0,7
+10004235,34100191.0,19.0,False,sepsis,sepsis,sepsis,0,17,sepsis,0,10,sepsis,0,4,sepsis,0,13,sepsis,0,17,sepsis,0,14,sepsis,0,17,sepsis,0,17,sepsis,0,14,sepsis,0,12
+10004422,32155744.0,3.0,False,sepsis,sepsis,undetermined,0,3,sepsis,0,1,sepsis,0,1,undetermined,0,3,undetermined,0,3,undetermined,0,2,undetermined,0,3,undetermined,0,3,undetermined,0,2,sepsis,0,1
+10004720,35009126.0,11.0,True,sepsis,sepsis,sepsis,0,8,sepsis,0,4,sepsis,0,0,sepsis,0,7,sepsis,0,4,sepsis,0,4,sepsis,0,4,sepsis,0,3,sepsis,0,3,sepsis,0,3
+10004733,39635619.0,9.0,False,sepsis,sepsis,undetermined,0,8,undetermined,0,8,sepsis,0,7,undetermined,0,8,undetermined,0,8,undetermined,0,8,undetermined,0,8,undetermined,0,8,undetermined,0,8,undetermined,0,8
+10005348,34629895.0,4.0,False,sepsis,sepsis,undetermined,0,4,undetermined,0,4,sepsis,0,1,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,3
+10005817,32604416.0,5.0,False,sepsis,sepsis,undetermined,0,5,undetermined,0,5,sepsis,0,1,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5
+10005817,31316840.0,6.0,False,sepsis,sepsis,undetermined,0,6,undetermined,1,6,sepsis,0,3,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,1,5
+10005866,34170353.0,4.0,True,sepsis,not sepsis,undetermined,0,4,undetermined,0,4,sepsis,0,1,undetermined,0,4,undetermined,1,4,undetermined,0,4,undetermined,1,4,undetermined,1,4,undetermined,1,4,undetermined,1,4
+10006053,34617352.0,14.0,False,sepsis,sepsis,undetermined,0,14,sepsis,4,12,sepsis,0,7,sepsis,0,12,undetermined,0,14,undetermined,1,14,undetermined,0,14,undetermined,0,14,undetermined,1,14,sepsis,0,12
+10007795,31921355.0,0.0,False,not sepsis,not sepsis,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0
+10007818,32359580.0,17.0,True,sepsis,sepsis,sepsis,0,15,sepsis,6,15,sepsis,0,8,sepsis,0,14,sepsis,0,14,sepsis,2,15,sepsis,0,14,sepsis,1,14,sepsis,3,14,sepsis,3,12
+10007928,35128235.0,4.0,False,sepsis,sepsis,undetermined,0,4,sepsis,0,2,sepsis,0,0,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4
+10009628,35258379.0,7.0,False,sepsis,sepsis,undetermined,0,7,undetermined,0,6,sepsis,0,0,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,6
+10010471,32119961.0,10.0,True,sepsis,sepsis,sepsis,0,8,sepsis,2,8,sepsis,0,7,sepsis,0,8,sepsis,2,8,sepsis,1,8,sepsis,2,8,sepsis,2,8,sepsis,2,8,sepsis,2,8
+10010867,39880770.0,3.0,False,sepsis,sepsis,undetermined,0,3,undetermined,0,3,undetermined,0,2,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3
+10012552,33383124.0,5.0,False,sepsis,sepsis,undetermined,0,5,undetermined,0,4,sepsis,0,0,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5
+10014078,38907302.0,5.0,False,sepsis,sepsis,undetermined,0,5,sepsis,0,1,sepsis,0,0,sepsis,0,3,undetermined,0,5,sepsis,0,3,undetermined,0,5,undetermined,0,5,sepsis,0,3,sepsis,0,2
+10014354,34600477.0,1.0,True,not sepsis,not sepsis,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1
+10014354,38017367.0,6.0,True,sepsis,sepsis,undetermined,0,6,sepsis,0,3,sepsis,0,2,undetermined,0,5,sepsis,0,2,undetermined,0,5,sepsis,0,2,sepsis,0,2,sepsis,0,2,sepsis,0,2
+10014354,39864867.0,3.0,True,sepsis,sepsis,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,2,undetermined,0,3,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2
+10015860,32496174.0,1.0,False,not sepsis,not sepsis,not sepsis,0,1,not sepsis,0,1,not sepsis,0,0,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1
+10015860,36734659.0,5.0,True,sepsis,not sepsis,sepsis,0,3,undetermined,2,6,sepsis,0,3,sepsis,0,3,undetermined,2,6,sepsis,1,3,undetermined,2,6,undetermined,2,6,undetermined,2,6,undetermined,2,6
+10015931,39544395.0,5.0,True,sepsis,sepsis,undetermined,0,5,undetermined,1,8,sepsis,0,1,undetermined,0,5,undetermined,0,4,undetermined,0,5,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4
+10015931,38137964.0,7.0,True,sepsis,sepsis,undetermined,0,7,sepsis,0,5,sepsis,0,4,undetermined,0,7,undetermined,0,6,undetermined,0,7,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6
+10015931,37093652.0,11.0,True,sepsis,sepsis,undetermined,0,11,undetermined,3,11,sepsis,0,7,undetermined,0,11,sepsis,1,9,undetermined,1,11,sepsis,1,9,sepsis,1,9,sepsis,1,9,sepsis,1,9
+10017492,39543480.0,5.0,True,sepsis,sepsis,undetermined,0,4,undetermined,0,4,sepsis,0,3,undetermined,0,4,sepsis,0,3,undetermined,0,4,sepsis,0,3,sepsis,0,3,sepsis,0,3,sepsis,0,3
+10017492,36035031.0,5.0,True,sepsis,sepsis,undetermined,0,4,undetermined,0,4,sepsis,0,3,undetermined,0,4,sepsis,0,3,undetermined,0,4,sepsis,0,3,sepsis,0,3,sepsis,0,3,sepsis,0,3
+10018081,37293400.0,11.0,False,sepsis,sepsis,sepsis,0,9,sepsis,0,6,sepsis,0,4,sepsis,0,7,sepsis,0,9,sepsis,0,8,sepsis,0,9,sepsis,0,9,sepsis,0,8,sepsis,0,6
+10018081,38333427.0,4.0,True,sepsis,not sepsis,undetermined,0,4,undetermined,0,4,sepsis,0,2,undetermined,0,4,undetermined,2,6,undetermined,0,4,undetermined,2,6,undetermined,1,3,undetermined,2,6,undetermined,1,3
+10019003,34107647.0,5.0,True,sepsis,sepsis,undetermined,0,5,undetermined,1,5,sepsis,0,2,undetermined,0,4,sepsis,0,3,undetermined,0,5,sepsis,0,3,sepsis,0,3,sepsis,0,3,sepsis,0,3
+10019003,35214014.0,4.0,True,sepsis,sepsis,undetermined,0,4,sepsis,0,2,sepsis,0,0,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4
+10019003,35727289.0,7.0,True,sepsis,sepsis,undetermined,0,7,undetermined,3,6,sepsis,0,3,sepsis,0,4,sepsis,3,3,undetermined,2,7,sepsis,3,3,sepsis,2,3,sepsis,3,3,sepsis,2,3
+10020306,38540883.0,9.0,True,sepsis,sepsis,undetermined,0,8,sepsis,0,5,sepsis,0,1,sepsis,0,6,sepsis,0,4,sepsis,0,6,sepsis,0,4,sepsis,0,4,sepsis,0,4,sepsis,0,4
+10020640,30849778.0,3.0,False,sepsis,sepsis,undetermined,0,2,sepsis,0,1,sepsis,0,1,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2
+10020786,33683112.0,5.0,False,sepsis,sepsis,undetermined,0,5,sepsis,0,1,sepsis,0,1,sepsis,0,3,undetermined,0,5,sepsis,0,3,undetermined,0,5,undetermined,0,5,sepsis,0,3,sepsis,0,3
+10020944,30757476.0,7.0,False,sepsis,sepsis,undetermined,0,7,sepsis,0,5,sepsis,0,2,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,7,undetermined,0,7
+10021118,36558922.0,9.0,False,sepsis,sepsis,sepsis,0,6,sepsis,0,6,sepsis,0,0,sepsis,0,6,sepsis,0,6,sepsis,0,6,sepsis,0,6,sepsis,0,6,sepsis,0,6,sepsis,0,5
+10021312,37507305.0,2.0,False,sepsis,sepsis,undetermined,0,2,undetermined,0,2,undetermined,0,1,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2
+10021487,38197705.0,12.0,False,sepsis,sepsis,undetermined,0,12,sepsis,0,7,sepsis,0,1,sepsis,0,10,undetermined,0,12,sepsis,0,9,undetermined,0,12,undetermined,0,12,sepsis,0,9,sepsis,0,7
+10023117,38554095.0,12.0,True,sepsis,sepsis,undetermined,0,11,sepsis,2,10,sepsis,0,5,sepsis,0,10,sepsis,1,10,undetermined,0,11,sepsis,1,10,sepsis,1,10,sepsis,1,10,sepsis,1,10
+10023239,33846653.0,2.0,True,sepsis,sepsis,undetermined,0,2,undetermined,0,1,undetermined,0,1,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2
+10027445,34499716.0,7.0,True,sepsis,sepsis,undetermined,0,6,sepsis,0,4,sepsis,0,0,undetermined,0,6,sepsis,0,5,sepsis,0,5,sepsis,0,5,sepsis,0,5,sepsis,0,5,sepsis,0,5
+10027602,32391858.0,1.0,True,not sepsis,not sepsis,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1
+10029291,36059427.0,12.0,False,sepsis,sepsis,sepsis,0,10,sepsis,0,7,sepsis,0,6,sepsis,0,10,sepsis,0,10,sepsis,0,9,sepsis,0,10,sepsis,0,10,sepsis,0,9,sepsis,0,9
+10029291,35146796.0,16.0,False,sepsis,sepsis,sepsis,0,12,sepsis,0,9,sepsis,0,6,sepsis,0,11,sepsis,0,12,sepsis,0,11,sepsis,0,12,sepsis,0,12,sepsis,0,11,sepsis,0,10
+10031757,33244906.0,3.0,True,sepsis,sepsis,undetermined,0,3,undetermined,0,2,sepsis,0,0,undetermined,0,3,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2
+10035185,39084876.0,6.0,False,sepsis,sepsis,undetermined,0,6,undetermined,0,6,sepsis,0,3,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,5
+10035631,30932571.0,4.0,True,sepsis,sepsis,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,3,undetermined,1,3,undetermined,0,4,undetermined,1,3,undetermined,0,3,undetermined,1,3,undetermined,0,3
+10037861,34531557.0,4.0,False,sepsis,sepsis,undetermined,0,4,undetermined,1,3,sepsis,0,2,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,1,3
+10037975,39061571.0,14.0,False,sepsis,sepsis,undetermined,0,14,undetermined,4,13,sepsis,0,7,sepsis,0,12,undetermined,0,14,undetermined,2,13,undetermined,0,14,undetermined,0,14,undetermined,2,13,sepsis,1,12
+10038933,32166508.0,6.0,False,sepsis,sepsis,undetermined,0,5,sepsis,0,4,sepsis,0,1,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,undetermined,0,5,sepsis,0,4
+10038999,39711498.0,8.0,False,sepsis,sepsis,sepsis,0,6,sepsis,0,5,sepsis,0,3,sepsis,0,6,sepsis,0,6,sepsis,0,5,sepsis,0,6,sepsis,0,6,sepsis,0,5,sepsis,0,5
+10039708,33281088.0,9.0,False,sepsis,sepsis,undetermined,0,9,undetermined,2,8,sepsis,0,3,sepsis,0,7,undetermined,0,9,undetermined,1,9,undetermined,0,9,undetermined,0,9,undetermined,1,9,sepsis,0,6
+10039708,38559363.0,8.0,True,sepsis,sepsis,undetermined,0,8,sepsis,1,4,sepsis,0,3,undetermined,0,7,sepsis,1,6,undetermined,0,8,sepsis,1,6,sepsis,1,5,sepsis,1,6,sepsis,1,5
+10040025,36107367.0,4.0,True,sepsis,sepsis,undetermined,0,4,undetermined,1,4,undetermined,0,3,undetermined,0,4,undetermined,1,4,undetermined,0,4,undetermined,1,4,undetermined,1,4,undetermined,1,4,undetermined,1,3
+10009049,35636875.0,3.0,False,sepsis,sepsis,undetermined,0,3,undetermined,0,2,sepsis,0,1,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3
+10016810,35436337.0,1.0,False,not sepsis,not sepsis,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1,not sepsis,0,1
+10019777,34578020.0,3.0,False,sepsis,sepsis,undetermined,0,3,sepsis,0,1,sepsis,0,0,undetermined,0,3,undetermined,0,3,undetermined,0,2,undetermined,0,3,undetermined,0,3,undetermined,0,2,undetermined,0,2
+10020740,35026312.0,3.0,False,sepsis,sepsis,undetermined,0,3,undetermined,0,3,sepsis,0,0,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,2
+10020740,35044342.0,4.0,False,sepsis,sepsis,undetermined,0,3,undetermined,0,3,sepsis,0,1,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,sepsis,0,2
+10020740,35889503.0,6.0,False,sepsis,sepsis,sepsis,0,3,sepsis,0,3,sepsis,0,1,sepsis,0,3,sepsis,0,3,sepsis,0,3,sepsis,0,3,sepsis,0,3,sepsis,0,3,sepsis,0,2
+10020740,31077365.0,6.0,False,sepsis,sepsis,sepsis,0,4,sepsis,0,3,sepsis,0,1,sepsis,0,4,sepsis,0,4,sepsis,0,3,sepsis,0,4,sepsis,0,4,sepsis,0,3,sepsis,0,3
+10020740,32145159.0,3.0,True,sepsis,sepsis,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,3,undetermined,0,2,undetermined,0,3,undetermined,0,2
+10038081,38430513.0,22.0,False,sepsis,sepsis,sepsis,0,18,sepsis,8,18,sepsis,0,13,sepsis,0,16,sepsis,0,18,sepsis,4,18,sepsis,0,18,sepsis,0,18,sepsis,4,18,sepsis,2,18
+10039831,39142259.0,4.0,True,sepsis,sepsis,undetermined,0,4,sepsis,0,2,sepsis,0,0,undetermined,0,3,sepsis,0,2,undetermined,0,4,sepsis,0,2,sepsis,0,2,sepsis,0,2,sepsis,0,1
+10016742,37057036.0,2.0,False,sepsis,sepsis,undetermined,0,2,undetermined,0,2,sepsis,0,0,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2
+10016742,32314488.0,4.0,True,sepsis,sepsis,sepsis,0,2,sepsis,0,0,sepsis,0,0,sepsis,0,2,sepsis,0,1,sepsis,0,1,sepsis,0,1,sepsis,0,1,sepsis,0,0,sepsis,0,0
+10016742,30425410.0,1.0,True,not sepsis,not sepsis,not sepsis,0,1,not sepsis,0,0,not sepsis,0,0,not sepsis,0,1,not sepsis,0,0,not sepsis,0,1,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0,not sepsis,0,0
+10018423,30665396.0,4.0,False,sepsis,sepsis,undetermined,0,4,undetermined,0,4,sepsis,0,1,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4,undetermined,0,4
+10019385,39268883.0,7.0,False,sepsis,sepsis,undetermined,0,6,undetermined,0,6,sepsis,0,0,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,undetermined,0,6,sepsis,0,5
+10026354,36091287.0,2.0,False,sepsis,sepsis,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2,undetermined,0,2

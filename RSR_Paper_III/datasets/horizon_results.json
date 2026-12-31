@@ -1,0 +1,88 @@
+{
+  "horizon_sim": {
+    "rho_inf_over_sigma_min": 0.8,
+    "theta": 12.0,
+    "tau_over_norm_m0": 0.5,
+    "laws": {
+      "0.5": {
+        "s_guaranteed_numeric": 1.5,
+        "s_set_width_numeric": 27.5,
+        "s_formula": 0.9931316977218205,
+        "s_xi_reaches_1": null,
+        "xi_star": 0.19999999999999998,
+        "rho_star_over_sigma_min": 0.19999999999999998
+      },
+      "1.0": {
+        "s_guaranteed_numeric": 4.5,
+        "s_set_width_numeric": 18.5,
+        "s_formula": 3.452184869421371,
+        "s_xi_reaches_1": null,
+        "xi_star": 0.19999999999999998,
+        "rho_star_over_sigma_min": 0.19999999999999998
+      },
+      "2.0": {
+        "s_guaranteed_numeric": 7.5,
+        "s_set_width_numeric": 15.0,
+        "s_formula": 6.436320255631819,
+        "s_xi_reaches_1": null,
+        "xi_star": 0.19999999999999998,
+        "rho_star_over_sigma_min": 0.19999999999999998
+      },
+      "large_alteration": {
+        "rho_inf_over_sigma_min": 1.5,
+        "s_xi_reaches_1": 13.0
+      }
+    }
+  },
+  "horizon_est": {
+    "true": {
+      "rinf": 0.8,
+      "theta": 12.0,
+      "alpha": 1.0
+    },
+    "s_true": 5.6400435509488265,
+    "rho_star_over_sigma_min": 0.3,
+    "fitted": [
+      0.8469170595446188,
+      13.290913787882074,
+      0.9231540724171442
+    ],
+    "s_hat": 5.425475741403034,
+    "ci90": [
+      5.207662607241799,
+      5.634514766297707
+    ],
+    "by_n": {
+      "25": {
+        "median_abs_rel_error": 0.055594432995798415,
+        "q1": -0.060986545278951976,
+        "q3": 0.04846117442346315,
+        "fits": 200
+      },
+      "50": {
+        "median_abs_rel_error": 0.03903123044739337,
+        "q1": -0.030491669516555242,
+        "q3": 0.04403769462497581,
+        "fits": 200
+      },
+      "100": {
+        "median_abs_rel_error": 0.025170132021682667,
+        "q1": -0.02507595864949458,
+        "q3": 0.025241968509389145,
+        "fits": 200
+      },
+      "200": {
+        "median_abs_rel_error": 0.016565791187177548,
+        "q1": -0.013129728103814298,
+        "q3": 0.018101696436668646,
+        "fits": 200
+      },
+      "400": {
+        "median_abs_rel_error": 0.013162873489161897,
+        "q1": -0.009360863169711187,
+        "q3": 0.014483901031624669,
+        "fits": 200
+      }
+    }
+  }
+}
