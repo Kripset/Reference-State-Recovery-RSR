@@ -109,7 +109,7 @@
   "family_through_reference": "invariant rows equal preserved rows in 500 of 500 (invariant dim 3, preserved dim 3 in last draw)",
   "family_with_common_offset": "invariant rows equal preserved rows in 0 of 500 (invariant dim 3, preserved dim 2 in last draw)"
  },
- "inv_isochron_max_rel_err_r0_and_t": 1.1467440614274393e-14,
+ "inv_radiometric_max_rel_err_r0_and_t": 1.1467440614274393e-14,
  "draft5": {
   "gauge_a_construction": "1000/1000",
   "norm_a_m0_in_S": 400,

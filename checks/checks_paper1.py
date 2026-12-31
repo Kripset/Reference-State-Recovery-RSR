@@ -240,7 +240,7 @@ for trial in range(1000):
 out['inv_prop_leak_max_ratio_to_bound'] = float(max(ratios))
 
 
-# Theorem 7.1: element-resolved isochron with a flat post-alteration path
+# Theorem 7.1: element-resolved clocked accumulators with a flat post-alteration path
 def fit_kink(C, A):
     best = None
     for K in np.linspace(np.min(C), np.max(C), 241)[1:-1]:
@@ -319,7 +319,7 @@ for label, offset in [('family_through_reference', False), ('family_with_common_
     res[label] = f'invariant rows equal preserved rows in {agree} of 500 (invariant dim {inv}, preserved dim {pres} in last draw)'
 out['inv_prop_contexts'] = res
 
-# Proposition 7.2: geochronological isochron
+# Proposition 7.2: radiometric dating
 errs = []
 for trial in range(500):
     lam = rng.uniform(0.01, 1); t = rng.uniform(0.1, 5); r0 = rng.uniform(0.1, 2)
@@ -327,7 +327,7 @@ for trial in range(500):
     Pt = P0 * np.exp(-lam * t); Dt = D0 + P0 - Pt
     slope, icpt = np.polyfit(Pt / S_, Dt / S_, 1)
     errs.append(max(abs(icpt - r0) / r0, abs(np.log1p(slope) / lam - t) / t))
-out['inv_isochron_max_rel_err_r0_and_t'] = float(max(errs))
+out['inv_radiometric_max_rel_err_r0_and_t'] = float(max(errs))
 
 
 
