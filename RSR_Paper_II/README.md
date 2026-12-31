@@ -2,7 +2,7 @@
 
 Igbiriki, Nelson Dorbo. Reference State Recovery (RSR), Paper II.
 
-This folder reproduces the tables and figures of the paper: the four diagnosis tests on the open MIMIC-IV demo (sepsis, AKI, troponin, CA-125), the thyroid unit check, and the simulation checks in the Supplement. Paper 1 and its checks are at https://doi.org/10.5281/zenodo.25627839.
+This folder reproduces the tables and figures of the paper: the four diagnosis tests on the open MIMIC-IV demo (sepsis, AKI, troponin, CA-125), the thyroid unit check, and the simulation checks in the Supplement. Paper 1 and its checks are in [`../RSR_Paper_I`](../RSR_Paper_I) and at https://doi.org/10.5281/zenodo.25627839.
 
 ## Quick start
 

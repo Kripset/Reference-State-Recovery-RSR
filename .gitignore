@@ -8,11 +8,11 @@
 *.fdb_latexmk
 *.bbl
 *.blg
-paper/main.pdf
+RSR_Paper_I/paper/main.pdf
 # Python
 __pycache__/
 *.pyc
 .DS_Store
 # Zenodo upload files (built, not tracked)
-release/zenodo_v1_upload/
-release/zenodo_v2_upload/
+RSR_Paper_I/release/zenodo_v1_upload/
+RSR_Paper_I/release/zenodo_v*_upload/
