@@ -1,0 +1,7 @@
+floor,ceiling,stage_undetermined_pct,true_stage_in_set_pct,true_baseline_in_interval_pct,single_stage_correct_pct
+eGFR120,nadir,68.5,68.5,20.2,61.5
+eGFR120,admission,79.8,91.1,49.2,84.0
+eGFR120,peak,88.7,100.0,65.3,100.0
+eGFR90,nadir,28.2,66.9,16.1,65.2
+eGFR90,admission,40.3,87.9,38.7,83.8
+eGFR90,peak,54.0,95.2,50.0,91.2

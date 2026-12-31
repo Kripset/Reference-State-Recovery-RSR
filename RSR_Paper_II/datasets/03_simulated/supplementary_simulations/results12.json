@@ -1,0 +1,48 @@
+{
+ "n_prior": 1000000,
+ "n_test": 500,
+ "k_neighbours": 1500,
+ "plugin_median_abs_err_G": 0.11036391644915544,
+ "plugin_q90_abs_err_G": 0.22533886596521546,
+ "results": {
+  "equilibrium (G, I)": {
+   "coverage_G": 0.296,
+   "coverage_I": 1.0,
+   "median_rel_width_G": 0.10506393822428725,
+   "median_abs_err_G": 0.07554202893684525
+  },
+  "plus decay rate": {
+   "coverage_G": 0.278,
+   "coverage_I": 1.0,
+   "median_rel_width_G": 0.10332568653103609,
+   "median_abs_err_G": 0.07740699484638386
+  },
+  "plus decay rate and X": {
+   "coverage_G": 0.338,
+   "coverage_I": 0.986,
+   "median_rel_width_G": 0.09584553114759742,
+   "median_abs_err_G": 0.06787500938256932
+  }
+ },
+ "true_G0_median": 95.47381952640237,
+ "by_severity_tercile_decay": [
+  {
+   "coverage": 0.13170731707317074,
+   "median_width": 0.10473308061530838,
+   "plugin_err": 0.05869506717886438,
+   "channel_err": 0.08452912431823591
+  },
+  {
+   "coverage": 0.3469387755102041,
+   "median_width": 0.10336871715102526,
+   "plugin_err": 0.14394288511123882,
+   "channel_err": 0.0735947438965916
+  },
+  {
+   "coverage": 0.54,
+   "median_width": 0.09894096536139894,
+   "plugin_err": 0.24432594685750347,
+   "channel_err": 0.06942038917058052
+  }
+ ]
+}

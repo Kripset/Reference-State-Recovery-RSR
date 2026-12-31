@@ -1,0 +1,25 @@
+scenario,variant,sensitivity,mean_lead_years,fpr_per_screen,fpr_screen_after_shift,healthy_any_false_alarm_7y,sens_no pre-change screen,sens_1 pre-change screen,sens_2+ pre-change screens
+reference,R2 (=ST),0.455,0.5549,0.01,0.01,0.0346,0.5792,0.4805,0.4257
+reference,R3 alone,0.5651,0.6206,0.01,0.01,0.064,0.5792,0.4829,0.5776
+reference,R1 alone,0.5571,0.6426,0.01,0.01,0.0683,0.5818,0.6046,0.5434
+reference,R1+R3 pooled (data),0.591,0.6467,0.01,0.01,0.0684,0.5818,0.6066,0.59
+reference,R1+R2+R3 pooled (prior),0.5949,0.6375,0.01,0.01,0.0679,0.5856,0.6221,0.5918
+reference,ROCA-lite,0.5905,0.6349,0.01,0.01,0.0631,0.5859,0.6201,0.5859
+African (Pauler 2001),R2 (=ST),0.3277,0.3812,0.0006,0.0007,0.0027,0.4449,0.3536,0.3009
+African (Pauler 2001),R3 alone,0.5224,0.5359,0.0074,0.0099,0.0495,0.4449,0.3716,0.5646
+African (Pauler 2001),R1 alone,0.5347,0.5738,0.0086,0.0099,0.0588,0.4554,0.6097,0.5359
+African (Pauler 2001),R1+R3 pooled (data),0.5661,0.5824,0.0087,0.0093,0.0594,0.4554,0.6121,0.5786
+African (Pauler 2001),R1+R2+R3 pooled (prior),0.5544,0.5316,0.0058,0.0067,0.0402,0.4557,0.5921,0.5661
+African (Pauler 2001),ROCA-lite,0.5461,0.5215,0.0049,0.006,0.0314,0.4557,0.5857,0.556
+"reference + assay shift, uncorrected",R2 (=ST),0.4924,0.5975,0.0199,0.0275,0.0668,0.5792,0.4805,0.4775
+"reference + assay shift, uncorrected",R3 alone,0.6164,0.7522,0.0307,0.0524,0.188,0.5792,0.4829,0.6484
+"reference + assay shift, uncorrected",R1 alone,0.5748,0.7049,0.0149,0.044,0.1012,0.5818,0.6046,0.5679
+"reference + assay shift, uncorrected",R1+R3 pooled (data),0.6364,0.764,0.0268,0.057,0.1751,0.5818,0.6066,0.6527
+"reference + assay shift, uncorrected",R1+R2+R3 pooled (prior),0.6415,0.7599,0.0276,0.0591,0.1787,0.5856,0.6221,0.6562
+"reference + assay shift, uncorrected",ROCA-lite,0.6464,0.7679,0.0406,0.0576,0.2028,0.5859,0.6201,0.6632
+"reference + assay shift, cohort-calibrated (Thm 8.6a)",R2 (=ST),0.4548,0.5544,0.01,0.01,0.0346,0.5792,0.4805,0.4255
+"reference + assay shift, cohort-calibrated (Thm 8.6a)",R3 alone,0.565,0.6203,0.01,0.01,0.0639,0.5792,0.4829,0.5773
+"reference + assay shift, cohort-calibrated (Thm 8.6a)",R1 alone,0.557,0.6415,0.01,0.01,0.0682,0.5818,0.6042,0.5433
+"reference + assay shift, cohort-calibrated (Thm 8.6a)",R1+R3 pooled (data),0.5909,0.6459,0.01,0.01,0.0683,0.5818,0.6062,0.5899
+"reference + assay shift, cohort-calibrated (Thm 8.6a)",R1+R2+R3 pooled (prior),0.5948,0.6376,0.01,0.01,0.0679,0.5856,0.6217,0.5916
+"reference + assay shift, cohort-calibrated (Thm 8.6a)",ROCA-lite,0.5905,0.6349,0.01,0.01,0.063,0.5859,0.6201,0.5859

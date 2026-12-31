@@ -272,7 +272,7 @@ for T in [20, 40, 60, 80, 100]:
     mc[str(T)] = float(np.median(e))
 out['inv_thm_elements_mc_median_rel_err_by_T_days'] = mc
 
-# Corollary 9.1: stamp-and-calibrate as closure plus shared gain (triangular kernel, L = 120)
+# Corollary 9.1: closed sample (triangular kernel, L = 120)
 Lk = 120.; Kbar = lambda t: (1 - t / Lk) ** 2
 x0, x1, tc = 6.0, 9.0, 2.0
 errs = []
@@ -280,15 +280,15 @@ for trial in range(1000):
     kap = rng.uniform(0.1, 10); a1, b1 = Kbar(tc), x1 * (1 - Kbar(tc)); b2 = x1
     y1, y2 = kap * (a1 * x0 + b1), kap * b2
     errs.append(abs((b2 * y1 / y2 - b1) / a1 - x0))
-out['inv_stamp_exact_max_err'] = float(max(errs))
-out['inv_stamp_variance_factor_unfrozen_delay_days'] = {
+out['inv_cor91_exact_max_err'] = float(max(errs))
+out['inv_cor91_variance_factor_delay_days'] = {
     str(d): float((1 + x1 * (1 - Kbar(tc + d)) / (Kbar(tc + d) * x0)) ** 2) for d in [0, 14, 28, 56, 84]}
 bias = {}
 for delta in [-1, 1, 2, 5]:
     y1 = Kbar(tc) * x0 + x1 * (1 - Kbar(tc))                  # kappa = 1, y2 = b2
     a1, b1 = Kbar(tc + delta), x1 * (1 - Kbar(tc + delta))    # onset assumed delta days earlier
     bias[str(delta)] = float((y1 - b1) / a1 / x0 - 1)
-out['inv_stamp_rel_bias_onset_misspecified_days'] = bias
+out['inv_cor91_rel_bias_onset_misspecified_days'] = bias
 
 # Example 9.3: mass balance
 errs, kdev, fdev = [], [], []
@@ -521,7 +521,7 @@ for T0 in [0.0, 20.0]:
 a1, ap1, ap2, x0, v1, v2 = 0.8, 0.3, 0.5, 4.0, 0.01, 0.02; Rn = 400000; kap = 1.7
 e1 = rng.normal(0, v1, Rn); e2 = rng.normal(0, v2, Rn); y1 = kap * (a1 * x0 + ap1) * (1 + e1); y2 = kap * ap2 * (1 + e2)
 xh = (ap2 * y1 / y2 - ap1) / a1
-d5['stamp_relvar_mc_vs_first_order'] = [float(np.var(xh) / x0 ** 2), float((1 + ap1 / (a1 * x0)) ** 2 * (v1 ** 2 + v2 ** 2))]
+d5['thm91_relvar_mc_vs_first_order'] = [float(np.var(xh) / x0 ** 2), float((1 + ap1 / (a1 * x0)) ** 2 * (v1 ** 2 + v2 ** 2))]
 
 # Thm 6.1 identity and common-change exactness; A1 counterexample
 mx = 0; exact = 0

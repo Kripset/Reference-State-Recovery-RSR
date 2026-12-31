@@ -1,0 +1,73 @@
+{
+ "equilibrium (G, I)": {
+  "q_calibration_G": 6.489562428390265,
+  "coverage_G": 0.954,
+  "coverage_I": 0.966,
+  "median_rel_width_G": 0.2276094092571685,
+  "by_tercile": [
+   {
+    "coverage": 0.9414634146341463,
+    "median_width": 0.2360634839702117,
+    "plugin_median_err": 0.05869506717886438
+   },
+   {
+    "coverage": 0.9551020408163265,
+    "median_width": 0.22388150255066888,
+    "plugin_median_err": 0.14394288511123882
+   },
+   {
+    "coverage": 1.0,
+    "median_width": 0.2102046921498204,
+    "plugin_median_err": 0.24432594685750345
+   }
+  ]
+ },
+ "plus decay rate": {
+  "q_calibration_G": 6.881288786594883,
+  "coverage_G": 0.958,
+  "coverage_I": 0.958,
+  "median_rel_width_G": 0.23233618634725728,
+  "by_tercile": [
+   {
+    "coverage": 0.9512195121951219,
+    "median_width": 0.24012876533917007,
+    "plugin_median_err": 0.05869506717886438
+   },
+   {
+    "coverage": 0.9551020408163265,
+    "median_width": 0.2292077170518716,
+    "plugin_median_err": 0.14394288511123882
+   },
+   {
+    "coverage": 1.0,
+    "median_width": 0.2158386305821442,
+    "plugin_median_err": 0.24432594685750345
+   }
+  ]
+ },
+ "plus decay rate and X": {
+  "q_calibration_G": 5.7556808877901,
+  "coverage_G": 0.948,
+  "coverage_I": 0.982,
+  "median_rel_width_G": 0.20443774368846312,
+  "by_tercile": [
+   {
+    "coverage": 0.9414634146341463,
+    "median_width": 0.2094846834166056,
+    "plugin_median_err": 0.05869506717886438
+   },
+   {
+    "coverage": 0.9428571428571428,
+    "median_width": 0.20147745833684802,
+    "plugin_median_err": 0.14394288511123882
+   },
+   {
+    "coverage": 1.0,
+    "median_width": 0.18889152400565468,
+    "plugin_median_err": 0.24432594685750345
+   }
+  ]
+ },
+ "n_calibration": 400,
+ "n_test": 500
+}

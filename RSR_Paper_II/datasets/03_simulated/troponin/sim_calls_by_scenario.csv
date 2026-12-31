@@ -1,0 +1,2209 @@
+sigma,P,B,tau,call,share,rule
+0.025,0,20,1,observe,1.0,esc01
+0.025,0,20,2,observe,1.0,esc01
+0.025,0,20,3,observe,1.0,esc01
+0.025,0,20,6,observe,1.0,esc01
+0.025,0,20,12,observe,1.0,esc01
+0.025,0,20,24,observe,1.0,esc01
+0.025,0,20,48,observe,1.0,esc01
+0.025,0,20,72,observe,1.0,esc01
+0.025,0,40,1,observe,0.9995,esc01
+0.025,0,40,2,observe,1.0,esc01
+0.025,0,40,3,observe,0.9995,esc01
+0.025,0,40,6,observe,1.0,esc01
+0.025,0,40,12,observe,1.0,esc01
+0.025,0,40,24,observe,0.999,esc01
+0.025,0,40,48,observe,0.9995,esc01
+0.025,0,40,72,observe,1.0,esc01
+0.025,50,5,2,observe,0.0105,esc01
+0.025,50,5,3,observe,0.2445,esc01
+0.025,50,5,6,observe,0.9005,esc01
+0.025,50,5,12,observe,0.008,esc01
+0.025,50,5,24,observe,0.9925,esc01
+0.025,50,5,48,observe,1.0,esc01
+0.025,50,5,72,observe,1.0,esc01
+0.025,50,10,2,observe,0.0215,esc01
+0.025,50,10,3,observe,0.2585,esc01
+0.025,50,10,6,observe,0.2965,esc01
+0.025,50,10,24,observe,0.886,esc01
+0.025,50,10,48,observe,1.0,esc01
+0.025,50,10,72,observe,1.0,esc01
+0.025,50,20,1,observe,0.0005,esc01
+0.025,50,20,2,observe,0.0585,esc01
+0.025,50,20,3,observe,0.3045,esc01
+0.025,50,20,48,observe,1.0,esc01
+0.025,50,20,72,observe,1.0,esc01
+0.025,50,40,1,observe,0.0005,esc01
+0.025,50,40,72,observe,0.9785,esc01
+0.05,0,10,1,observe,0.001,esc01
+0.05,0,10,2,observe,0.0005,esc01
+0.05,0,10,6,observe,0.0005,esc01
+0.05,0,20,1,observe,1.0,esc01
+0.05,0,20,2,observe,0.999,esc01
+0.05,0,20,3,observe,0.9995,esc01
+0.05,0,20,6,observe,1.0,esc01
+0.05,0,20,12,observe,0.9995,esc01
+0.05,0,20,24,observe,0.9995,esc01
+0.05,0,20,48,observe,0.9995,esc01
+0.05,0,20,72,observe,1.0,esc01
+0.05,0,40,1,observe,0.921,esc01
+0.05,0,40,2,observe,0.9365,esc01
+0.05,0,40,3,observe,0.9155,esc01
+0.05,0,40,6,observe,0.9255,esc01
+0.05,0,40,12,observe,0.9225,esc01
+0.05,0,40,24,observe,0.9285,esc01
+0.05,0,40,48,observe,0.9165,esc01
+0.05,0,40,72,observe,0.9155,esc01
+0.05,50,5,1,observe,0.002,esc01
+0.05,50,5,2,observe,0.119,esc01
+0.05,50,5,3,observe,0.349,esc01
+0.05,50,5,6,observe,0.709,esc01
+0.05,50,5,12,observe,0.08,esc01
+0.05,50,5,24,observe,0.8615,esc01
+0.05,50,5,48,observe,0.995,esc01
+0.05,50,5,72,observe,1.0,esc01
+0.05,50,10,1,observe,0.01,esc01
+0.05,50,10,2,observe,0.1635,esc01
+0.05,50,10,3,observe,0.3605,esc01
+0.05,50,10,6,observe,0.23,esc01
+0.05,50,10,24,observe,0.648,esc01
+0.05,50,10,48,observe,0.979,esc01
+0.05,50,10,72,observe,0.9995,esc01
+0.05,50,20,1,observe,0.0575,esc01
+0.05,50,20,2,observe,0.215,esc01
+0.05,50,20,3,observe,0.335,esc01
+0.05,50,20,48,observe,0.9195,esc01
+0.05,50,20,72,observe,0.986,esc01
+0.05,50,40,1,observe,0.017,esc01
+0.05,50,40,48,observe,0.0005,esc01
+0.05,50,40,72,observe,0.739,esc01
+0.025,0,40,1,rule-in,0.0005,esc01
+0.025,0,40,3,rule-in,0.0005,esc01
+0.025,0,40,24,rule-in,0.001,esc01
+0.025,0,40,48,rule-in,0.0005,esc01
+0.025,0,80,1,rule-in,1.0,esc01
+0.025,0,80,2,rule-in,1.0,esc01
+0.025,0,80,3,rule-in,1.0,esc01
+0.025,0,80,6,rule-in,1.0,esc01
+0.025,0,80,12,rule-in,1.0,esc01
+0.025,0,80,24,rule-in,1.0,esc01
+0.025,0,80,48,rule-in,1.0,esc01
+0.025,0,80,72,rule-in,1.0,esc01
+0.025,0,160,1,rule-in,1.0,esc01
+0.025,0,160,2,rule-in,1.0,esc01
+0.025,0,160,3,rule-in,1.0,esc01
+0.025,0,160,6,rule-in,1.0,esc01
+0.025,0,160,12,rule-in,1.0,esc01
+0.025,0,160,24,rule-in,1.0,esc01
+0.025,0,160,48,rule-in,1.0,esc01
+0.025,0,160,72,rule-in,1.0,esc01
+0.025,50,5,1,rule-in,1.0,esc01
+0.025,50,5,2,rule-in,0.9895,esc01
+0.025,50,5,3,rule-in,0.7555,esc01
+0.025,50,5,6,rule-in,0.0995,esc01
+0.025,50,5,12,rule-in,0.992,esc01
+0.025,50,5,24,rule-in,0.0075,esc01
+0.025,50,10,1,rule-in,1.0,esc01
+0.025,50,10,2,rule-in,0.9785,esc01
+0.025,50,10,3,rule-in,0.7415,esc01
+0.025,50,10,6,rule-in,0.7035,esc01
+0.025,50,10,12,rule-in,1.0,esc01
+0.025,50,10,24,rule-in,0.114,esc01
+0.025,50,20,1,rule-in,0.9995,esc01
+0.025,50,20,2,rule-in,0.9415,esc01
+0.025,50,20,3,rule-in,0.6955,esc01
+0.025,50,20,6,rule-in,1.0,esc01
+0.025,50,20,12,rule-in,1.0,esc01
+0.025,50,20,24,rule-in,1.0,esc01
+0.025,50,40,1,rule-in,0.9995,esc01
+0.025,50,40,2,rule-in,1.0,esc01
+0.025,50,40,3,rule-in,1.0,esc01
+0.025,50,40,6,rule-in,1.0,esc01
+0.025,50,40,12,rule-in,1.0,esc01
+0.025,50,40,24,rule-in,1.0,esc01
+0.025,50,40,48,rule-in,1.0,esc01
+0.025,50,40,72,rule-in,0.0215,esc01
+0.025,50,80,1,rule-in,1.0,esc01
+0.025,50,80,2,rule-in,1.0,esc01
+0.025,50,80,3,rule-in,1.0,esc01
+0.025,50,80,6,rule-in,1.0,esc01
+0.025,50,80,12,rule-in,1.0,esc01
+0.025,50,80,24,rule-in,1.0,esc01
+0.025,50,80,48,rule-in,1.0,esc01
+0.025,50,80,72,rule-in,1.0,esc01
+0.025,50,160,1,rule-in,1.0,esc01
+0.025,50,160,2,rule-in,1.0,esc01
+0.025,50,160,3,rule-in,1.0,esc01
+0.025,50,160,6,rule-in,1.0,esc01
+0.025,50,160,12,rule-in,1.0,esc01
+0.025,50,160,24,rule-in,1.0,esc01
+0.025,50,160,48,rule-in,1.0,esc01
+0.025,50,160,72,rule-in,1.0,esc01
+0.025,300,5,1,rule-in,1.0,esc01
+0.025,300,5,2,rule-in,1.0,esc01
+0.025,300,5,3,rule-in,1.0,esc01
+0.025,300,5,6,rule-in,1.0,esc01
+0.025,300,5,12,rule-in,1.0,esc01
+0.025,300,5,24,rule-in,1.0,esc01
+0.025,300,5,48,rule-in,1.0,esc01
+0.025,300,5,72,rule-in,1.0,esc01
+0.025,300,10,1,rule-in,1.0,esc01
+0.025,300,10,2,rule-in,1.0,esc01
+0.025,300,10,3,rule-in,1.0,esc01
+0.025,300,10,6,rule-in,1.0,esc01
+0.025,300,10,12,rule-in,1.0,esc01
+0.025,300,10,24,rule-in,1.0,esc01
+0.025,300,10,48,rule-in,1.0,esc01
+0.025,300,10,72,rule-in,1.0,esc01
+0.025,300,20,1,rule-in,1.0,esc01
+0.025,300,20,2,rule-in,1.0,esc01
+0.025,300,20,3,rule-in,1.0,esc01
+0.025,300,20,6,rule-in,1.0,esc01
+0.025,300,20,12,rule-in,1.0,esc01
+0.025,300,20,24,rule-in,1.0,esc01
+0.025,300,20,48,rule-in,1.0,esc01
+0.025,300,20,72,rule-in,1.0,esc01
+0.025,300,40,1,rule-in,1.0,esc01
+0.025,300,40,2,rule-in,1.0,esc01
+0.025,300,40,3,rule-in,1.0,esc01
+0.025,300,40,6,rule-in,1.0,esc01
+0.025,300,40,12,rule-in,1.0,esc01
+0.025,300,40,24,rule-in,1.0,esc01
+0.025,300,40,48,rule-in,1.0,esc01
+0.025,300,40,72,rule-in,1.0,esc01
+0.025,300,80,1,rule-in,1.0,esc01
+0.025,300,80,2,rule-in,1.0,esc01
+0.025,300,80,3,rule-in,1.0,esc01
+0.025,300,80,6,rule-in,1.0,esc01
+0.025,300,80,12,rule-in,1.0,esc01
+0.025,300,80,24,rule-in,1.0,esc01
+0.025,300,80,48,rule-in,1.0,esc01
+0.025,300,80,72,rule-in,1.0,esc01
+0.025,300,160,1,rule-in,1.0,esc01
+0.025,300,160,2,rule-in,1.0,esc01
+0.025,300,160,3,rule-in,1.0,esc01
+0.025,300,160,6,rule-in,1.0,esc01
+0.025,300,160,12,rule-in,1.0,esc01
+0.025,300,160,24,rule-in,1.0,esc01
+0.025,300,160,48,rule-in,1.0,esc01
+0.025,300,160,72,rule-in,1.0,esc01
+0.05,0,20,2,rule-in,0.001,esc01
+0.05,0,20,3,rule-in,0.0005,esc01
+0.05,0,20,12,rule-in,0.0005,esc01
+0.05,0,20,24,rule-in,0.0005,esc01
+0.05,0,20,48,rule-in,0.0005,esc01
+0.05,0,40,1,rule-in,0.079,esc01
+0.05,0,40,2,rule-in,0.0635,esc01
+0.05,0,40,3,rule-in,0.0845,esc01
+0.05,0,40,6,rule-in,0.0745,esc01
+0.05,0,40,12,rule-in,0.0775,esc01
+0.05,0,40,24,rule-in,0.0715,esc01
+0.05,0,40,48,rule-in,0.0835,esc01
+0.05,0,40,72,rule-in,0.0845,esc01
+0.05,0,80,1,rule-in,1.0,esc01
+0.05,0,80,2,rule-in,1.0,esc01
+0.05,0,80,3,rule-in,1.0,esc01
+0.05,0,80,6,rule-in,1.0,esc01
+0.05,0,80,12,rule-in,1.0,esc01
+0.05,0,80,24,rule-in,1.0,esc01
+0.05,0,80,48,rule-in,1.0,esc01
+0.05,0,80,72,rule-in,1.0,esc01
+0.05,0,160,1,rule-in,1.0,esc01
+0.05,0,160,2,rule-in,1.0,esc01
+0.05,0,160,3,rule-in,1.0,esc01
+0.05,0,160,6,rule-in,1.0,esc01
+0.05,0,160,12,rule-in,1.0,esc01
+0.05,0,160,24,rule-in,1.0,esc01
+0.05,0,160,48,rule-in,1.0,esc01
+0.05,0,160,72,rule-in,1.0,esc01
+0.05,50,5,1,rule-in,0.998,esc01
+0.05,50,5,2,rule-in,0.881,esc01
+0.05,50,5,3,rule-in,0.651,esc01
+0.05,50,5,6,rule-in,0.291,esc01
+0.05,50,5,12,rule-in,0.92,esc01
+0.05,50,5,24,rule-in,0.1385,esc01
+0.05,50,5,48,rule-in,0.005,esc01
+0.05,50,10,1,rule-in,0.99,esc01
+0.05,50,10,2,rule-in,0.8365,esc01
+0.05,50,10,3,rule-in,0.6395,esc01
+0.05,50,10,6,rule-in,0.77,esc01
+0.05,50,10,12,rule-in,1.0,esc01
+0.05,50,10,24,rule-in,0.352,esc01
+0.05,50,10,48,rule-in,0.021,esc01
+0.05,50,10,72,rule-in,0.0005,esc01
+0.05,50,20,1,rule-in,0.9425,esc01
+0.05,50,20,2,rule-in,0.785,esc01
+0.05,50,20,3,rule-in,0.665,esc01
+0.05,50,20,6,rule-in,1.0,esc01
+0.05,50,20,12,rule-in,1.0,esc01
+0.05,50,20,24,rule-in,1.0,esc01
+0.05,50,20,48,rule-in,0.0805,esc01
+0.05,50,20,72,rule-in,0.014,esc01
+0.05,50,40,1,rule-in,0.983,esc01
+0.05,50,40,2,rule-in,1.0,esc01
+0.05,50,40,3,rule-in,1.0,esc01
+0.05,50,40,6,rule-in,1.0,esc01
+0.05,50,40,12,rule-in,1.0,esc01
+0.05,50,40,24,rule-in,1.0,esc01
+0.05,50,40,48,rule-in,0.9995,esc01
+0.05,50,40,72,rule-in,0.261,esc01
+0.05,50,80,1,rule-in,1.0,esc01
+0.05,50,80,2,rule-in,1.0,esc01
+0.05,50,80,3,rule-in,1.0,esc01
+0.05,50,80,6,rule-in,1.0,esc01
+0.05,50,80,12,rule-in,1.0,esc01
+0.05,50,80,24,rule-in,1.0,esc01
+0.05,50,80,48,rule-in,1.0,esc01
+0.05,50,80,72,rule-in,1.0,esc01
+0.05,50,160,1,rule-in,1.0,esc01
+0.05,50,160,2,rule-in,1.0,esc01
+0.05,50,160,3,rule-in,1.0,esc01
+0.05,50,160,6,rule-in,1.0,esc01
+0.05,50,160,12,rule-in,1.0,esc01
+0.05,50,160,24,rule-in,1.0,esc01
+0.05,50,160,48,rule-in,1.0,esc01
+0.05,50,160,72,rule-in,1.0,esc01
+0.05,300,5,1,rule-in,1.0,esc01
+0.05,300,5,2,rule-in,1.0,esc01
+0.05,300,5,3,rule-in,1.0,esc01
+0.05,300,5,6,rule-in,1.0,esc01
+0.05,300,5,12,rule-in,1.0,esc01
+0.05,300,5,24,rule-in,1.0,esc01
+0.05,300,5,48,rule-in,1.0,esc01
+0.05,300,5,72,rule-in,1.0,esc01
+0.05,300,10,1,rule-in,1.0,esc01
+0.05,300,10,2,rule-in,1.0,esc01
+0.05,300,10,3,rule-in,1.0,esc01
+0.05,300,10,6,rule-in,1.0,esc01
+0.05,300,10,12,rule-in,1.0,esc01
+0.05,300,10,24,rule-in,1.0,esc01
+0.05,300,10,48,rule-in,1.0,esc01
+0.05,300,10,72,rule-in,1.0,esc01
+0.05,300,20,1,rule-in,1.0,esc01
+0.05,300,20,2,rule-in,1.0,esc01
+0.05,300,20,3,rule-in,1.0,esc01
+0.05,300,20,6,rule-in,1.0,esc01
+0.05,300,20,12,rule-in,1.0,esc01
+0.05,300,20,24,rule-in,1.0,esc01
+0.05,300,20,48,rule-in,1.0,esc01
+0.05,300,20,72,rule-in,1.0,esc01
+0.05,300,40,1,rule-in,1.0,esc01
+0.05,300,40,2,rule-in,1.0,esc01
+0.05,300,40,3,rule-in,1.0,esc01
+0.05,300,40,6,rule-in,1.0,esc01
+0.05,300,40,12,rule-in,1.0,esc01
+0.05,300,40,24,rule-in,1.0,esc01
+0.05,300,40,48,rule-in,1.0,esc01
+0.05,300,40,72,rule-in,1.0,esc01
+0.05,300,80,1,rule-in,1.0,esc01
+0.05,300,80,2,rule-in,1.0,esc01
+0.05,300,80,3,rule-in,1.0,esc01
+0.05,300,80,6,rule-in,1.0,esc01
+0.05,300,80,12,rule-in,1.0,esc01
+0.05,300,80,24,rule-in,1.0,esc01
+0.05,300,80,48,rule-in,1.0,esc01
+0.05,300,80,72,rule-in,1.0,esc01
+0.05,300,160,1,rule-in,1.0,esc01
+0.05,300,160,2,rule-in,1.0,esc01
+0.05,300,160,3,rule-in,1.0,esc01
+0.05,300,160,6,rule-in,1.0,esc01
+0.05,300,160,12,rule-in,1.0,esc01
+0.05,300,160,24,rule-in,1.0,esc01
+0.05,300,160,48,rule-in,1.0,esc01
+0.05,300,160,72,rule-in,1.0,esc01
+0.025,0,5,1,rule-out,1.0,esc01
+0.025,0,5,2,rule-out,1.0,esc01
+0.025,0,5,3,rule-out,1.0,esc01
+0.025,0,5,6,rule-out,1.0,esc01
+0.025,0,5,12,rule-out,1.0,esc01
+0.025,0,5,24,rule-out,1.0,esc01
+0.025,0,5,48,rule-out,1.0,esc01
+0.025,0,5,72,rule-out,1.0,esc01
+0.025,0,10,1,rule-out,1.0,esc01
+0.025,0,10,2,rule-out,1.0,esc01
+0.025,0,10,3,rule-out,1.0,esc01
+0.025,0,10,6,rule-out,1.0,esc01
+0.025,0,10,12,rule-out,1.0,esc01
+0.025,0,10,24,rule-out,1.0,esc01
+0.025,0,10,48,rule-out,1.0,esc01
+0.025,0,10,72,rule-out,1.0,esc01
+0.05,0,5,1,rule-out,1.0,esc01
+0.05,0,5,2,rule-out,1.0,esc01
+0.05,0,5,3,rule-out,1.0,esc01
+0.05,0,5,6,rule-out,1.0,esc01
+0.05,0,5,12,rule-out,1.0,esc01
+0.05,0,5,24,rule-out,1.0,esc01
+0.05,0,5,48,rule-out,1.0,esc01
+0.05,0,5,72,rule-out,1.0,esc01
+0.05,0,10,1,rule-out,0.999,esc01
+0.05,0,10,2,rule-out,0.9995,esc01
+0.05,0,10,3,rule-out,1.0,esc01
+0.05,0,10,6,rule-out,0.9995,esc01
+0.05,0,10,12,rule-out,1.0,esc01
+0.05,0,10,24,rule-out,1.0,esc01
+0.05,0,10,48,rule-out,1.0,esc01
+0.05,0,10,72,rule-out,1.0,esc01
+0.025,0,20,1,observe,1.0,esc02
+0.025,0,20,2,observe,1.0,esc02
+0.025,0,20,3,observe,1.0,esc02
+0.025,0,20,6,observe,1.0,esc02
+0.025,0,20,12,observe,1.0,esc02
+0.025,0,20,24,observe,1.0,esc02
+0.025,0,20,48,observe,1.0,esc02
+0.025,0,20,72,observe,1.0,esc02
+0.025,0,40,1,observe,1.0,esc02
+0.025,0,40,2,observe,1.0,esc02
+0.025,0,40,3,observe,1.0,esc02
+0.025,0,40,6,observe,1.0,esc02
+0.025,0,40,12,observe,1.0,esc02
+0.025,0,40,24,observe,1.0,esc02
+0.025,0,40,48,observe,1.0,esc02
+0.025,0,40,72,observe,1.0,esc02
+0.025,50,5,2,observe,0.002,esc02
+0.025,50,5,3,observe,0.3365,esc02
+0.025,50,5,6,observe,0.9995,esc02
+0.025,50,5,12,observe,0.0105,esc02
+0.025,50,5,24,observe,1.0,esc02
+0.025,50,5,48,observe,1.0,esc02
+0.025,50,5,72,observe,0.7325,esc02
+0.025,50,10,2,observe,0.0055,esc02
+0.025,50,10,3,observe,0.3585,esc02
+0.025,50,10,6,observe,0.4,esc02
+0.025,50,10,24,observe,0.889,esc02
+0.025,50,10,48,observe,1.0,esc02
+0.025,50,10,72,observe,1.0,esc02
+0.025,50,20,2,observe,0.018,esc02
+0.025,50,20,3,observe,0.384,esc02
+0.025,50,20,48,observe,1.0,esc02
+0.025,50,20,72,observe,1.0,esc02
+0.025,50,40,72,observe,0.9835,esc02
+0.05,0,20,1,observe,1.0,esc02
+0.05,0,20,2,observe,1.0,esc02
+0.05,0,20,3,observe,1.0,esc02
+0.05,0,20,6,observe,1.0,esc02
+0.05,0,20,12,observe,1.0,esc02
+0.05,0,20,24,observe,1.0,esc02
+0.05,0,20,48,observe,1.0,esc02
+0.05,0,20,72,observe,1.0,esc02
+0.05,0,40,1,observe,0.9995,esc02
+0.05,0,40,2,observe,1.0,esc02
+0.05,0,40,3,observe,1.0,esc02
+0.05,0,40,6,observe,0.999,esc02
+0.05,0,40,12,observe,0.9995,esc02
+0.05,0,40,24,observe,1.0,esc02
+0.05,0,40,48,observe,0.9995,esc02
+0.05,0,40,72,observe,1.0,esc02
+0.05,50,5,2,observe,0.0735,esc02
+0.05,50,5,3,observe,0.4265,esc02
+0.05,50,5,6,observe,0.8995,esc02
+0.05,50,5,12,observe,0.1375,esc02
+0.05,50,5,24,observe,0.9935,esc02
+0.05,50,5,48,observe,1.0,esc02
+0.05,50,5,72,observe,0.6285,esc02
+0.05,50,10,1,observe,0.0005,esc02
+0.05,50,10,2,observe,0.1125,esc02
+0.05,50,10,3,observe,0.4085,esc02
+0.05,50,10,6,observe,0.378,esc02
+0.05,50,10,12,observe,0.001,esc02
+0.05,50,10,24,observe,0.719,esc02
+0.05,50,10,48,observe,1.0,esc02
+0.05,50,10,72,observe,1.0,esc02
+0.05,50,20,1,observe,0.0075,esc02
+0.05,50,20,2,observe,0.1545,esc02
+0.05,50,20,3,observe,0.3815,esc02
+0.05,50,20,48,observe,1.0,esc02
+0.05,50,20,72,observe,1.0,esc02
+0.05,50,40,1,observe,0.005,esc02
+0.05,50,40,48,observe,0.002,esc02
+0.05,50,40,72,observe,0.839,esc02
+0.05,300,5,72,observe,0.001,esc02
+0.025,0,80,1,rule-in,1.0,esc02
+0.025,0,80,2,rule-in,1.0,esc02
+0.025,0,80,3,rule-in,1.0,esc02
+0.025,0,80,6,rule-in,1.0,esc02
+0.025,0,80,12,rule-in,1.0,esc02
+0.025,0,80,24,rule-in,1.0,esc02
+0.025,0,80,48,rule-in,1.0,esc02
+0.025,0,80,72,rule-in,1.0,esc02
+0.025,0,160,1,rule-in,1.0,esc02
+0.025,0,160,2,rule-in,1.0,esc02
+0.025,0,160,3,rule-in,1.0,esc02
+0.025,0,160,6,rule-in,1.0,esc02
+0.025,0,160,12,rule-in,1.0,esc02
+0.025,0,160,24,rule-in,1.0,esc02
+0.025,0,160,48,rule-in,1.0,esc02
+0.025,0,160,72,rule-in,1.0,esc02
+0.025,50,5,1,rule-in,1.0,esc02
+0.025,50,5,2,rule-in,0.998,esc02
+0.025,50,5,3,rule-in,0.6635,esc02
+0.025,50,5,6,rule-in,0.0005,esc02
+0.025,50,5,12,rule-in,0.9895,esc02
+0.025,50,10,1,rule-in,1.0,esc02
+0.025,50,10,2,rule-in,0.9945,esc02
+0.025,50,10,3,rule-in,0.6415,esc02
+0.025,50,10,6,rule-in,0.6,esc02
+0.025,50,10,12,rule-in,1.0,esc02
+0.025,50,10,24,rule-in,0.111,esc02
+0.025,50,20,1,rule-in,1.0,esc02
+0.025,50,20,2,rule-in,0.982,esc02
+0.025,50,20,3,rule-in,0.616,esc02
+0.025,50,20,6,rule-in,1.0,esc02
+0.025,50,20,12,rule-in,1.0,esc02
+0.025,50,20,24,rule-in,1.0,esc02
+0.025,50,40,1,rule-in,1.0,esc02
+0.025,50,40,2,rule-in,1.0,esc02
+0.025,50,40,3,rule-in,1.0,esc02
+0.025,50,40,6,rule-in,1.0,esc02
+0.025,50,40,12,rule-in,1.0,esc02
+0.025,50,40,24,rule-in,1.0,esc02
+0.025,50,40,48,rule-in,1.0,esc02
+0.025,50,40,72,rule-in,0.0165,esc02
+0.025,50,80,1,rule-in,1.0,esc02
+0.025,50,80,2,rule-in,1.0,esc02
+0.025,50,80,3,rule-in,1.0,esc02
+0.025,50,80,6,rule-in,1.0,esc02
+0.025,50,80,12,rule-in,1.0,esc02
+0.025,50,80,24,rule-in,1.0,esc02
+0.025,50,80,48,rule-in,1.0,esc02
+0.025,50,80,72,rule-in,1.0,esc02
+0.025,50,160,1,rule-in,1.0,esc02
+0.025,50,160,2,rule-in,1.0,esc02
+0.025,50,160,3,rule-in,1.0,esc02
+0.025,50,160,6,rule-in,1.0,esc02
+0.025,50,160,12,rule-in,1.0,esc02
+0.025,50,160,24,rule-in,1.0,esc02
+0.025,50,160,48,rule-in,1.0,esc02
+0.025,50,160,72,rule-in,1.0,esc02
+0.025,300,5,1,rule-in,1.0,esc02
+0.025,300,5,2,rule-in,1.0,esc02
+0.025,300,5,3,rule-in,1.0,esc02
+0.025,300,5,6,rule-in,1.0,esc02
+0.025,300,5,12,rule-in,1.0,esc02
+0.025,300,5,24,rule-in,1.0,esc02
+0.025,300,5,48,rule-in,1.0,esc02
+0.025,300,5,72,rule-in,1.0,esc02
+0.025,300,10,1,rule-in,1.0,esc02
+0.025,300,10,2,rule-in,1.0,esc02
+0.025,300,10,3,rule-in,1.0,esc02
+0.025,300,10,6,rule-in,1.0,esc02
+0.025,300,10,12,rule-in,1.0,esc02
+0.025,300,10,24,rule-in,1.0,esc02
+0.025,300,10,48,rule-in,1.0,esc02
+0.025,300,10,72,rule-in,1.0,esc02
+0.025,300,20,1,rule-in,1.0,esc02
+0.025,300,20,2,rule-in,1.0,esc02
+0.025,300,20,3,rule-in,1.0,esc02
+0.025,300,20,6,rule-in,1.0,esc02
+0.025,300,20,12,rule-in,1.0,esc02
+0.025,300,20,24,rule-in,1.0,esc02
+0.025,300,20,48,rule-in,1.0,esc02
+0.025,300,20,72,rule-in,1.0,esc02
+0.025,300,40,1,rule-in,1.0,esc02
+0.025,300,40,2,rule-in,1.0,esc02
+0.025,300,40,3,rule-in,1.0,esc02
+0.025,300,40,6,rule-in,1.0,esc02
+0.025,300,40,12,rule-in,1.0,esc02
+0.025,300,40,24,rule-in,1.0,esc02
+0.025,300,40,48,rule-in,1.0,esc02
+0.025,300,40,72,rule-in,1.0,esc02
+0.025,300,80,1,rule-in,1.0,esc02
+0.025,300,80,2,rule-in,1.0,esc02
+0.025,300,80,3,rule-in,1.0,esc02
+0.025,300,80,6,rule-in,1.0,esc02
+0.025,300,80,12,rule-in,1.0,esc02
+0.025,300,80,24,rule-in,1.0,esc02
+0.025,300,80,48,rule-in,1.0,esc02
+0.025,300,80,72,rule-in,1.0,esc02
+0.025,300,160,1,rule-in,1.0,esc02
+0.025,300,160,2,rule-in,1.0,esc02
+0.025,300,160,3,rule-in,1.0,esc02
+0.025,300,160,6,rule-in,1.0,esc02
+0.025,300,160,12,rule-in,1.0,esc02
+0.025,300,160,24,rule-in,1.0,esc02
+0.025,300,160,48,rule-in,1.0,esc02
+0.025,300,160,72,rule-in,1.0,esc02
+0.05,0,40,1,rule-in,0.0005,esc02
+0.05,0,40,6,rule-in,0.001,esc02
+0.05,0,40,12,rule-in,0.0005,esc02
+0.05,0,40,48,rule-in,0.0005,esc02
+0.05,0,80,1,rule-in,1.0,esc02
+0.05,0,80,2,rule-in,1.0,esc02
+0.05,0,80,3,rule-in,1.0,esc02
+0.05,0,80,6,rule-in,1.0,esc02
+0.05,0,80,12,rule-in,1.0,esc02
+0.05,0,80,24,rule-in,1.0,esc02
+0.05,0,80,48,rule-in,1.0,esc02
+0.05,0,80,72,rule-in,1.0,esc02
+0.05,0,160,1,rule-in,1.0,esc02
+0.05,0,160,2,rule-in,1.0,esc02
+0.05,0,160,3,rule-in,1.0,esc02
+0.05,0,160,6,rule-in,1.0,esc02
+0.05,0,160,12,rule-in,1.0,esc02
+0.05,0,160,24,rule-in,1.0,esc02
+0.05,0,160,48,rule-in,1.0,esc02
+0.05,0,160,72,rule-in,1.0,esc02
+0.05,50,5,1,rule-in,1.0,esc02
+0.05,50,5,2,rule-in,0.9265,esc02
+0.05,50,5,3,rule-in,0.5735,esc02
+0.05,50,5,6,rule-in,0.1005,esc02
+0.05,50,5,12,rule-in,0.8625,esc02
+0.05,50,5,24,rule-in,0.0065,esc02
+0.05,50,10,1,rule-in,0.9995,esc02
+0.05,50,10,2,rule-in,0.8875,esc02
+0.05,50,10,3,rule-in,0.5915,esc02
+0.05,50,10,6,rule-in,0.622,esc02
+0.05,50,10,12,rule-in,0.999,esc02
+0.05,50,10,24,rule-in,0.281,esc02
+0.05,50,20,1,rule-in,0.9925,esc02
+0.05,50,20,2,rule-in,0.8455,esc02
+0.05,50,20,3,rule-in,0.6185,esc02
+0.05,50,20,6,rule-in,1.0,esc02
+0.05,50,20,12,rule-in,1.0,esc02
+0.05,50,20,24,rule-in,1.0,esc02
+0.05,50,40,1,rule-in,0.995,esc02
+0.05,50,40,2,rule-in,1.0,esc02
+0.05,50,40,3,rule-in,1.0,esc02
+0.05,50,40,6,rule-in,1.0,esc02
+0.05,50,40,12,rule-in,1.0,esc02
+0.05,50,40,24,rule-in,1.0,esc02
+0.05,50,40,48,rule-in,0.998,esc02
+0.05,50,40,72,rule-in,0.161,esc02
+0.05,50,80,1,rule-in,1.0,esc02
+0.05,50,80,2,rule-in,1.0,esc02
+0.05,50,80,3,rule-in,1.0,esc02
+0.05,50,80,6,rule-in,1.0,esc02
+0.05,50,80,12,rule-in,1.0,esc02
+0.05,50,80,24,rule-in,1.0,esc02
+0.05,50,80,48,rule-in,1.0,esc02
+0.05,50,80,72,rule-in,1.0,esc02
+0.05,50,160,1,rule-in,1.0,esc02
+0.05,50,160,2,rule-in,1.0,esc02
+0.05,50,160,3,rule-in,1.0,esc02
+0.05,50,160,6,rule-in,1.0,esc02
+0.05,50,160,12,rule-in,1.0,esc02
+0.05,50,160,24,rule-in,1.0,esc02
+0.05,50,160,48,rule-in,1.0,esc02
+0.05,50,160,72,rule-in,1.0,esc02
+0.05,300,5,1,rule-in,1.0,esc02
+0.05,300,5,2,rule-in,1.0,esc02
+0.05,300,5,3,rule-in,1.0,esc02
+0.05,300,5,6,rule-in,1.0,esc02
+0.05,300,5,12,rule-in,1.0,esc02
+0.05,300,5,24,rule-in,1.0,esc02
+0.05,300,5,48,rule-in,1.0,esc02
+0.05,300,5,72,rule-in,0.999,esc02
+0.05,300,10,1,rule-in,1.0,esc02
+0.05,300,10,2,rule-in,1.0,esc02
+0.05,300,10,3,rule-in,1.0,esc02
+0.05,300,10,6,rule-in,1.0,esc02
+0.05,300,10,12,rule-in,1.0,esc02
+0.05,300,10,24,rule-in,1.0,esc02
+0.05,300,10,48,rule-in,1.0,esc02
+0.05,300,10,72,rule-in,1.0,esc02
+0.05,300,20,1,rule-in,1.0,esc02
+0.05,300,20,2,rule-in,1.0,esc02
+0.05,300,20,3,rule-in,1.0,esc02
+0.05,300,20,6,rule-in,1.0,esc02
+0.05,300,20,12,rule-in,1.0,esc02
+0.05,300,20,24,rule-in,1.0,esc02
+0.05,300,20,48,rule-in,1.0,esc02
+0.05,300,20,72,rule-in,1.0,esc02
+0.05,300,40,1,rule-in,1.0,esc02
+0.05,300,40,2,rule-in,1.0,esc02
+0.05,300,40,3,rule-in,1.0,esc02
+0.05,300,40,6,rule-in,1.0,esc02
+0.05,300,40,12,rule-in,1.0,esc02
+0.05,300,40,24,rule-in,1.0,esc02
+0.05,300,40,48,rule-in,1.0,esc02
+0.05,300,40,72,rule-in,1.0,esc02
+0.05,300,80,1,rule-in,1.0,esc02
+0.05,300,80,2,rule-in,1.0,esc02
+0.05,300,80,3,rule-in,1.0,esc02
+0.05,300,80,6,rule-in,1.0,esc02
+0.05,300,80,12,rule-in,1.0,esc02
+0.05,300,80,24,rule-in,1.0,esc02
+0.05,300,80,48,rule-in,1.0,esc02
+0.05,300,80,72,rule-in,1.0,esc02
+0.05,300,160,1,rule-in,1.0,esc02
+0.05,300,160,2,rule-in,1.0,esc02
+0.05,300,160,3,rule-in,1.0,esc02
+0.05,300,160,6,rule-in,1.0,esc02
+0.05,300,160,12,rule-in,1.0,esc02
+0.05,300,160,24,rule-in,1.0,esc02
+0.05,300,160,48,rule-in,1.0,esc02
+0.05,300,160,72,rule-in,1.0,esc02
+0.025,0,5,1,rule-out,1.0,esc02
+0.025,0,5,2,rule-out,1.0,esc02
+0.025,0,5,3,rule-out,1.0,esc02
+0.025,0,5,6,rule-out,1.0,esc02
+0.025,0,5,12,rule-out,1.0,esc02
+0.025,0,5,24,rule-out,1.0,esc02
+0.025,0,5,48,rule-out,1.0,esc02
+0.025,0,5,72,rule-out,1.0,esc02
+0.025,0,10,1,rule-out,1.0,esc02
+0.025,0,10,2,rule-out,1.0,esc02
+0.025,0,10,3,rule-out,1.0,esc02
+0.025,0,10,6,rule-out,1.0,esc02
+0.025,0,10,12,rule-out,1.0,esc02
+0.025,0,10,24,rule-out,1.0,esc02
+0.025,0,10,48,rule-out,1.0,esc02
+0.025,0,10,72,rule-out,1.0,esc02
+0.025,50,5,72,rule-out,0.2675,esc02
+0.05,0,5,1,rule-out,1.0,esc02
+0.05,0,5,2,rule-out,1.0,esc02
+0.05,0,5,3,rule-out,1.0,esc02
+0.05,0,5,6,rule-out,1.0,esc02
+0.05,0,5,12,rule-out,1.0,esc02
+0.05,0,5,24,rule-out,1.0,esc02
+0.05,0,5,48,rule-out,1.0,esc02
+0.05,0,5,72,rule-out,1.0,esc02
+0.05,0,10,1,rule-out,1.0,esc02
+0.05,0,10,2,rule-out,1.0,esc02
+0.05,0,10,3,rule-out,1.0,esc02
+0.05,0,10,6,rule-out,1.0,esc02
+0.05,0,10,12,rule-out,1.0,esc02
+0.05,0,10,24,rule-out,1.0,esc02
+0.05,0,10,48,rule-out,1.0,esc02
+0.05,0,10,72,rule-out,1.0,esc02
+0.05,50,5,72,rule-out,0.3715,esc02
+0.025,0,5,1,acute change identified,0.0465,rsr01
+0.025,0,5,2,acute change identified,0.05,rsr01
+0.025,0,5,3,acute change identified,0.0435,rsr01
+0.025,0,5,6,acute change identified,0.047,rsr01
+0.025,0,5,12,acute change identified,0.0535,rsr01
+0.025,0,5,24,acute change identified,0.0495,rsr01
+0.025,0,5,48,acute change identified,0.051,rsr01
+0.025,0,5,72,acute change identified,0.05,rsr01
+0.025,0,10,1,acute change identified,0.0505,rsr01
+0.025,0,10,2,acute change identified,0.052,rsr01
+0.025,0,10,3,acute change identified,0.0455,rsr01
+0.025,0,10,6,acute change identified,0.046,rsr01
+0.025,0,10,12,acute change identified,0.041,rsr01
+0.025,0,10,24,acute change identified,0.0465,rsr01
+0.025,0,10,48,acute change identified,0.0435,rsr01
+0.025,0,10,72,acute change identified,0.0535,rsr01
+0.025,0,20,1,acute change identified,0.05,rsr01
+0.025,0,20,2,acute change identified,0.0475,rsr01
+0.025,0,20,3,acute change identified,0.0525,rsr01
+0.025,0,20,6,acute change identified,0.053,rsr01
+0.025,0,20,12,acute change identified,0.052,rsr01
+0.025,0,20,24,acute change identified,0.048,rsr01
+0.025,0,20,48,acute change identified,0.048,rsr01
+0.025,0,20,72,acute change identified,0.0505,rsr01
+0.025,0,40,1,acute change identified,0.0485,rsr01
+0.025,0,40,2,acute change identified,0.0505,rsr01
+0.025,0,40,3,acute change identified,0.048,rsr01
+0.025,0,40,6,acute change identified,0.0545,rsr01
+0.025,0,40,12,acute change identified,0.056,rsr01
+0.025,0,40,24,acute change identified,0.0465,rsr01
+0.025,0,40,48,acute change identified,0.052,rsr01
+0.025,0,40,72,acute change identified,0.045,rsr01
+0.025,0,80,1,acute change identified,0.0415,rsr01
+0.025,0,80,2,acute change identified,0.0495,rsr01
+0.025,0,80,3,acute change identified,0.0475,rsr01
+0.025,0,80,6,acute change identified,0.0455,rsr01
+0.025,0,80,12,acute change identified,0.0535,rsr01
+0.025,0,80,24,acute change identified,0.0545,rsr01
+0.025,0,80,48,acute change identified,0.058,rsr01
+0.025,0,80,72,acute change identified,0.055,rsr01
+0.025,0,160,1,acute change identified,0.0545,rsr01
+0.025,0,160,2,acute change identified,0.0485,rsr01
+0.025,0,160,3,acute change identified,0.0425,rsr01
+0.025,0,160,6,acute change identified,0.054,rsr01
+0.025,0,160,12,acute change identified,0.0585,rsr01
+0.025,0,160,24,acute change identified,0.05,rsr01
+0.025,0,160,48,acute change identified,0.0505,rsr01
+0.025,0,160,72,acute change identified,0.0535,rsr01
+0.025,50,5,1,acute change identified,1.0,rsr01
+0.025,50,5,2,acute change identified,1.0,rsr01
+0.025,50,5,3,acute change identified,0.9965,rsr01
+0.025,50,5,6,acute change identified,0.3595,rsr01
+0.025,50,5,12,acute change identified,0.053,rsr01
+0.025,50,5,24,acute change identified,0.107,rsr01
+0.025,50,5,48,acute change identified,0.1005,rsr01
+0.025,50,5,72,acute change identified,0.0955,rsr01
+0.025,50,10,1,acute change identified,1.0,rsr01
+0.025,50,10,2,acute change identified,1.0,rsr01
+0.025,50,10,3,acute change identified,0.9865,rsr01
+0.025,50,10,6,acute change identified,0.307,rsr01
+0.025,50,10,12,acute change identified,0.0515,rsr01
+0.025,50,10,24,acute change identified,0.091,rsr01
+0.025,50,10,48,acute change identified,0.095,rsr01
+0.025,50,10,72,acute change identified,0.071,rsr01
+0.025,50,20,1,acute change identified,1.0,rsr01
+0.025,50,20,2,acute change identified,0.997,rsr01
+0.025,50,20,3,acute change identified,0.906,rsr01
+0.025,50,20,6,acute change identified,0.234,rsr01
+0.025,50,20,12,acute change identified,0.053,rsr01
+0.025,50,20,24,acute change identified,0.0835,rsr01
+0.025,50,20,48,acute change identified,0.075,rsr01
+0.025,50,20,72,acute change identified,0.052,rsr01
+0.025,50,40,1,acute change identified,0.996,rsr01
+0.025,50,40,2,acute change identified,0.9175,rsr01
+0.025,50,40,3,acute change identified,0.6505,rsr01
+0.025,50,40,6,acute change identified,0.143,rsr01
+0.025,50,40,12,acute change identified,0.061,rsr01
+0.025,50,40,24,acute change identified,0.0705,rsr01
+0.025,50,40,48,acute change identified,0.0635,rsr01
+0.025,50,40,72,acute change identified,0.055,rsr01
+0.025,50,80,1,acute change identified,0.801,rsr01
+0.025,50,80,2,acute change identified,0.5315,rsr01
+0.025,50,80,3,acute change identified,0.348,rsr01
+0.025,50,80,6,acute change identified,0.098,rsr01
+0.025,50,80,12,acute change identified,0.049,rsr01
+0.025,50,80,24,acute change identified,0.057,rsr01
+0.025,50,80,48,acute change identified,0.045,rsr01
+0.025,50,80,72,acute change identified,0.0485,rsr01
+0.025,50,160,1,acute change identified,0.329,rsr01
+0.025,50,160,2,acute change identified,0.212,rsr01
+0.025,50,160,3,acute change identified,0.136,rsr01
+0.025,50,160,6,acute change identified,0.056,rsr01
+0.025,50,160,12,acute change identified,0.0405,rsr01
+0.025,50,160,24,acute change identified,0.059,rsr01
+0.025,50,160,48,acute change identified,0.0535,rsr01
+0.025,50,160,72,acute change identified,0.048,rsr01
+0.025,300,5,1,acute change identified,1.0,rsr01
+0.025,300,5,2,acute change identified,1.0,rsr01
+0.025,300,5,3,acute change identified,1.0,rsr01
+0.025,300,5,6,acute change identified,0.413,rsr01
+0.025,300,5,12,acute change identified,0.054,rsr01
+0.025,300,5,24,acute change identified,0.1055,rsr01
+0.025,300,5,48,acute change identified,0.121,rsr01
+0.025,300,5,72,acute change identified,0.12,rsr01
+0.025,300,10,1,acute change identified,1.0,rsr01
+0.025,300,10,2,acute change identified,1.0,rsr01
+0.025,300,10,3,acute change identified,0.999,rsr01
+0.025,300,10,6,acute change identified,0.402,rsr01
+0.025,300,10,12,acute change identified,0.0585,rsr01
+0.025,300,10,24,acute change identified,0.112,rsr01
+0.025,300,10,48,acute change identified,0.131,rsr01
+0.025,300,10,72,acute change identified,0.1185,rsr01
+0.025,300,20,1,acute change identified,1.0,rsr01
+0.025,300,20,2,acute change identified,1.0,rsr01
+0.025,300,20,3,acute change identified,0.998,rsr01
+0.025,300,20,6,acute change identified,0.362,rsr01
+0.025,300,20,12,acute change identified,0.055,rsr01
+0.025,300,20,24,acute change identified,0.105,rsr01
+0.025,300,20,48,acute change identified,0.105,rsr01
+0.025,300,20,72,acute change identified,0.096,rsr01
+0.025,300,40,1,acute change identified,1.0,rsr01
+0.025,300,40,2,acute change identified,1.0,rsr01
+0.025,300,40,3,acute change identified,0.994,rsr01
+0.025,300,40,6,acute change identified,0.3315,rsr01
+0.025,300,40,12,acute change identified,0.048,rsr01
+0.025,300,40,24,acute change identified,0.0945,rsr01
+0.025,300,40,48,acute change identified,0.1095,rsr01
+0.025,300,40,72,acute change identified,0.0735,rsr01
+0.025,300,80,1,acute change identified,1.0,rsr01
+0.025,300,80,2,acute change identified,1.0,rsr01
+0.025,300,80,3,acute change identified,0.9595,rsr01
+0.025,300,80,6,acute change identified,0.2495,rsr01
+0.025,300,80,12,acute change identified,0.0495,rsr01
+0.025,300,80,24,acute change identified,0.0815,rsr01
+0.025,300,80,48,acute change identified,0.091,rsr01
+0.025,300,80,72,acute change identified,0.0675,rsr01
+0.025,300,160,1,acute change identified,1.0,rsr01
+0.025,300,160,2,acute change identified,0.9835,rsr01
+0.025,300,160,3,acute change identified,0.8145,rsr01
+0.025,300,160,6,acute change identified,0.1835,rsr01
+0.025,300,160,12,acute change identified,0.05,rsr01
+0.025,300,160,24,acute change identified,0.073,rsr01
+0.025,300,160,48,acute change identified,0.062,rsr01
+0.025,300,160,72,acute change identified,0.053,rsr01
+0.05,0,5,1,acute change identified,0.043,rsr01
+0.05,0,5,2,acute change identified,0.0535,rsr01
+0.05,0,5,3,acute change identified,0.047,rsr01
+0.05,0,5,6,acute change identified,0.0515,rsr01
+0.05,0,5,12,acute change identified,0.0475,rsr01
+0.05,0,5,24,acute change identified,0.05,rsr01
+0.05,0,5,48,acute change identified,0.046,rsr01
+0.05,0,5,72,acute change identified,0.0575,rsr01
+0.05,0,10,1,acute change identified,0.049,rsr01
+0.05,0,10,2,acute change identified,0.0545,rsr01
+0.05,0,10,3,acute change identified,0.047,rsr01
+0.05,0,10,6,acute change identified,0.044,rsr01
+0.05,0,10,12,acute change identified,0.051,rsr01
+0.05,0,10,24,acute change identified,0.047,rsr01
+0.05,0,10,48,acute change identified,0.0485,rsr01
+0.05,0,10,72,acute change identified,0.043,rsr01
+0.05,0,20,1,acute change identified,0.0565,rsr01
+0.05,0,20,2,acute change identified,0.0485,rsr01
+0.05,0,20,3,acute change identified,0.0485,rsr01
+0.05,0,20,6,acute change identified,0.0395,rsr01
+0.05,0,20,12,acute change identified,0.055,rsr01
+0.05,0,20,24,acute change identified,0.055,rsr01
+0.05,0,20,48,acute change identified,0.0515,rsr01
+0.05,0,20,72,acute change identified,0.047,rsr01
+0.05,0,40,1,acute change identified,0.0545,rsr01
+0.05,0,40,2,acute change identified,0.04,rsr01
+0.05,0,40,3,acute change identified,0.0505,rsr01
+0.05,0,40,6,acute change identified,0.051,rsr01
+0.05,0,40,12,acute change identified,0.0535,rsr01
+0.05,0,40,24,acute change identified,0.0475,rsr01
+0.05,0,40,48,acute change identified,0.056,rsr01
+0.05,0,40,72,acute change identified,0.0545,rsr01
+0.05,0,80,1,acute change identified,0.059,rsr01
+0.05,0,80,2,acute change identified,0.0485,rsr01
+0.05,0,80,3,acute change identified,0.051,rsr01
+0.05,0,80,6,acute change identified,0.0495,rsr01
+0.05,0,80,12,acute change identified,0.048,rsr01
+0.05,0,80,24,acute change identified,0.0465,rsr01
+0.05,0,80,48,acute change identified,0.051,rsr01
+0.05,0,80,72,acute change identified,0.061,rsr01
+0.05,0,160,1,acute change identified,0.0515,rsr01
+0.05,0,160,2,acute change identified,0.0495,rsr01
+0.05,0,160,3,acute change identified,0.06,rsr01
+0.05,0,160,6,acute change identified,0.051,rsr01
+0.05,0,160,12,acute change identified,0.046,rsr01
+0.05,0,160,24,acute change identified,0.0485,rsr01
+0.05,0,160,48,acute change identified,0.0505,rsr01
+0.05,0,160,72,acute change identified,0.0485,rsr01
+0.05,50,5,1,acute change identified,1.0,rsr01
+0.05,50,5,2,acute change identified,0.951,rsr01
+0.05,50,5,3,acute change identified,0.655,rsr01
+0.05,50,5,6,acute change identified,0.13,rsr01
+0.05,50,5,12,acute change identified,0.052,rsr01
+0.05,50,5,24,acute change identified,0.063,rsr01
+0.05,50,5,48,acute change identified,0.052,rsr01
+0.05,50,5,72,acute change identified,0.0615,rsr01
+0.05,50,10,1,acute change identified,0.9995,rsr01
+0.05,50,10,2,acute change identified,0.8595,rsr01
+0.05,50,10,3,acute change identified,0.5485,rsr01
+0.05,50,10,6,acute change identified,0.1155,rsr01
+0.05,50,10,12,acute change identified,0.0485,rsr01
+0.05,50,10,24,acute change identified,0.068,rsr01
+0.05,50,10,48,acute change identified,0.0675,rsr01
+0.05,50,10,72,acute change identified,0.0555,rsr01
+0.05,50,20,1,acute change identified,0.943,rsr01
+0.05,50,20,2,acute change identified,0.662,rsr01
+0.05,50,20,3,acute change identified,0.3755,rsr01
+0.05,50,20,6,acute change identified,0.0875,rsr01
+0.05,50,20,12,acute change identified,0.046,rsr01
+0.05,50,20,24,acute change identified,0.0565,rsr01
+0.05,50,20,48,acute change identified,0.059,rsr01
+0.05,50,20,72,acute change identified,0.048,rsr01
+0.05,50,40,1,acute change identified,0.636,rsr01
+0.05,50,40,2,acute change identified,0.3655,rsr01
+0.05,50,40,3,acute change identified,0.2205,rsr01
+0.05,50,40,6,acute change identified,0.077,rsr01
+0.05,50,40,12,acute change identified,0.0505,rsr01
+0.05,50,40,24,acute change identified,0.0525,rsr01
+0.05,50,40,48,acute change identified,0.0505,rsr01
+0.05,50,40,72,acute change identified,0.06,rsr01
+0.05,50,80,1,acute change identified,0.272,rsr01
+0.05,50,80,2,acute change identified,0.1755,rsr01
+0.05,50,80,3,acute change identified,0.121,rsr01
+0.05,50,80,6,acute change identified,0.0685,rsr01
+0.05,50,80,12,acute change identified,0.049,rsr01
+0.05,50,80,24,acute change identified,0.05,rsr01
+0.05,50,80,48,acute change identified,0.055,rsr01
+0.05,50,80,72,acute change identified,0.0515,rsr01
+0.05,50,160,1,acute change identified,0.119,rsr01
+0.05,50,160,2,acute change identified,0.083,rsr01
+0.05,50,160,3,acute change identified,0.071,rsr01
+0.05,50,160,6,acute change identified,0.048,rsr01
+0.05,50,160,12,acute change identified,0.048,rsr01
+0.05,50,160,24,acute change identified,0.0475,rsr01
+0.05,50,160,48,acute change identified,0.051,rsr01
+0.05,50,160,72,acute change identified,0.0505,rsr01
+0.05,300,5,1,acute change identified,1.0,rsr01
+0.05,300,5,2,acute change identified,0.9875,rsr01
+0.05,300,5,3,acute change identified,0.744,rsr01
+0.05,300,5,6,acute change identified,0.1435,rsr01
+0.05,300,5,12,acute change identified,0.061,rsr01
+0.05,300,5,24,acute change identified,0.0665,rsr01
+0.05,300,5,48,acute change identified,0.0735,rsr01
+0.05,300,5,72,acute change identified,0.0775,rsr01
+0.05,300,10,1,acute change identified,1.0,rsr01
+0.05,300,10,2,acute change identified,0.9885,rsr01
+0.05,300,10,3,acute change identified,0.721,rsr01
+0.05,300,10,6,acute change identified,0.1355,rsr01
+0.05,300,10,12,acute change identified,0.0565,rsr01
+0.05,300,10,24,acute change identified,0.0585,rsr01
+0.05,300,10,48,acute change identified,0.0745,rsr01
+0.05,300,10,72,acute change identified,0.067,rsr01
+0.05,300,20,1,acute change identified,1.0,rsr01
+0.05,300,20,2,acute change identified,0.9705,rsr01
+0.05,300,20,3,acute change identified,0.6875,rsr01
+0.05,300,20,6,acute change identified,0.129,rsr01
+0.05,300,20,12,acute change identified,0.0515,rsr01
+0.05,300,20,24,acute change identified,0.0695,rsr01
+0.05,300,20,48,acute change identified,0.064,rsr01
+0.05,300,20,72,acute change identified,0.064,rsr01
+0.05,300,40,1,acute change identified,1.0,rsr01
+0.05,300,40,2,acute change identified,0.9275,rsr01
+0.05,300,40,3,acute change identified,0.59,rsr01
+0.05,300,40,6,acute change identified,0.119,rsr01
+0.05,300,40,12,acute change identified,0.0495,rsr01
+0.05,300,40,24,acute change identified,0.063,rsr01
+0.05,300,40,48,acute change identified,0.0595,rsr01
+0.05,300,40,72,acute change identified,0.0575,rsr01
+0.05,300,80,1,acute change identified,0.993,rsr01
+0.05,300,80,2,acute change identified,0.8005,rsr01
+0.05,300,80,3,acute change identified,0.4745,rsr01
+0.05,300,80,6,acute change identified,0.117,rsr01
+0.05,300,80,12,acute change identified,0.0435,rsr01
+0.05,300,80,24,acute change identified,0.0525,rsr01
+0.05,300,80,48,acute change identified,0.0545,rsr01
+0.05,300,80,72,acute change identified,0.055,rsr01
+0.05,300,160,1,acute change identified,0.87,rsr01
+0.05,300,160,2,acute change identified,0.5255,rsr01
+0.05,300,160,3,acute change identified,0.299,rsr01
+0.05,300,160,6,acute change identified,0.0815,rsr01
+0.05,300,160,12,acute change identified,0.0455,rsr01
+0.05,300,160,24,acute change identified,0.0565,rsr01
+0.05,300,160,48,acute change identified,0.0565,rsr01
+0.05,300,160,72,acute change identified,0.0475,rsr01
+0.025,0,5,1,no injury (below URL),0.9535,rsr01
+0.025,0,5,2,no injury (below URL),0.95,rsr01
+0.025,0,5,3,no injury (below URL),0.9565,rsr01
+0.025,0,5,6,no injury (below URL),0.953,rsr01
+0.025,0,5,12,no injury (below URL),0.9465,rsr01
+0.025,0,5,24,no injury (below URL),0.9505,rsr01
+0.025,0,5,48,no injury (below URL),0.949,rsr01
+0.025,0,5,72,no injury (below URL),0.95,rsr01
+0.025,0,10,1,no injury (below URL),0.9495,rsr01
+0.025,0,10,2,no injury (below URL),0.948,rsr01
+0.025,0,10,3,no injury (below URL),0.9545,rsr01
+0.025,0,10,6,no injury (below URL),0.954,rsr01
+0.025,0,10,12,no injury (below URL),0.959,rsr01
+0.025,0,10,24,no injury (below URL),0.9535,rsr01
+0.025,0,10,48,no injury (below URL),0.9565,rsr01
+0.025,0,10,72,no injury (below URL),0.9465,rsr01
+0.025,50,5,72,no injury (below URL),0.142,rsr01
+0.05,0,5,1,no injury (below URL),0.957,rsr01
+0.05,0,5,2,no injury (below URL),0.9465,rsr01
+0.05,0,5,3,no injury (below URL),0.953,rsr01
+0.05,0,5,6,no injury (below URL),0.9485,rsr01
+0.05,0,5,12,no injury (below URL),0.9525,rsr01
+0.05,0,5,24,no injury (below URL),0.95,rsr01
+0.05,0,5,48,no injury (below URL),0.954,rsr01
+0.05,0,5,72,no injury (below URL),0.9425,rsr01
+0.05,0,10,1,no injury (below URL),0.951,rsr01
+0.05,0,10,2,no injury (below URL),0.9455,rsr01
+0.05,0,10,3,no injury (below URL),0.953,rsr01
+0.05,0,10,6,no injury (below URL),0.956,rsr01
+0.05,0,10,12,no injury (below URL),0.949,rsr01
+0.05,0,10,24,no injury (below URL),0.953,rsr01
+0.05,0,10,48,no injury (below URL),0.9515,rsr01
+0.05,0,10,72,no injury (below URL),0.957,rsr01
+0.05,50,5,72,no injury (below URL),0.19,rsr01
+0.025,0,20,1,not identified,0.95,rsr01
+0.025,0,20,2,not identified,0.9525,rsr01
+0.025,0,20,3,not identified,0.9475,rsr01
+0.025,0,20,6,not identified,0.947,rsr01
+0.025,0,20,12,not identified,0.948,rsr01
+0.025,0,20,24,not identified,0.952,rsr01
+0.025,0,20,48,not identified,0.952,rsr01
+0.025,0,20,72,not identified,0.9495,rsr01
+0.025,0,40,1,not identified,0.9515,rsr01
+0.025,0,40,2,not identified,0.9495,rsr01
+0.025,0,40,3,not identified,0.952,rsr01
+0.025,0,40,6,not identified,0.9455,rsr01
+0.025,0,40,12,not identified,0.944,rsr01
+0.025,0,40,24,not identified,0.9535,rsr01
+0.025,0,40,48,not identified,0.948,rsr01
+0.025,0,40,72,not identified,0.955,rsr01
+0.025,0,80,1,not identified,0.9585,rsr01
+0.025,0,80,2,not identified,0.9505,rsr01
+0.025,0,80,3,not identified,0.9525,rsr01
+0.025,0,80,6,not identified,0.9545,rsr01
+0.025,0,80,12,not identified,0.9465,rsr01
+0.025,0,80,24,not identified,0.9455,rsr01
+0.025,0,80,48,not identified,0.942,rsr01
+0.025,0,80,72,not identified,0.945,rsr01
+0.025,0,160,1,not identified,0.9455,rsr01
+0.025,0,160,2,not identified,0.9515,rsr01
+0.025,0,160,3,not identified,0.9575,rsr01
+0.025,0,160,6,not identified,0.946,rsr01
+0.025,0,160,12,not identified,0.9415,rsr01
+0.025,0,160,24,not identified,0.95,rsr01
+0.025,0,160,48,not identified,0.9495,rsr01
+0.025,0,160,72,not identified,0.9465,rsr01
+0.025,50,5,3,not identified,0.0035,rsr01
+0.025,50,5,6,not identified,0.6405,rsr01
+0.025,50,5,12,not identified,0.947,rsr01
+0.025,50,5,24,not identified,0.893,rsr01
+0.025,50,5,48,not identified,0.8995,rsr01
+0.025,50,5,72,not identified,0.7625,rsr01
+0.025,50,10,3,not identified,0.0135,rsr01
+0.025,50,10,6,not identified,0.693,rsr01
+0.025,50,10,12,not identified,0.9485,rsr01
+0.025,50,10,24,not identified,0.909,rsr01
+0.025,50,10,48,not identified,0.905,rsr01
+0.025,50,10,72,not identified,0.929,rsr01
+0.025,50,20,2,not identified,0.003,rsr01
+0.025,50,20,3,not identified,0.094,rsr01
+0.025,50,20,6,not identified,0.766,rsr01
+0.025,50,20,12,not identified,0.947,rsr01
+0.025,50,20,24,not identified,0.9165,rsr01
+0.025,50,20,48,not identified,0.925,rsr01
+0.025,50,20,72,not identified,0.948,rsr01
+0.025,50,40,1,not identified,0.004,rsr01
+0.025,50,40,2,not identified,0.0825,rsr01
+0.025,50,40,3,not identified,0.3495,rsr01
+0.025,50,40,6,not identified,0.857,rsr01
+0.025,50,40,12,not identified,0.939,rsr01
+0.025,50,40,24,not identified,0.9295,rsr01
+0.025,50,40,48,not identified,0.9365,rsr01
+0.025,50,40,72,not identified,0.945,rsr01
+0.025,50,80,1,not identified,0.199,rsr01
+0.025,50,80,2,not identified,0.4685,rsr01
+0.025,50,80,3,not identified,0.652,rsr01
+0.025,50,80,6,not identified,0.902,rsr01
+0.025,50,80,12,not identified,0.951,rsr01
+0.025,50,80,24,not identified,0.943,rsr01
+0.025,50,80,48,not identified,0.955,rsr01
+0.025,50,80,72,not identified,0.9515,rsr01
+0.025,50,160,1,not identified,0.671,rsr01
+0.025,50,160,2,not identified,0.788,rsr01
+0.025,50,160,3,not identified,0.864,rsr01
+0.025,50,160,6,not identified,0.944,rsr01
+0.025,50,160,12,not identified,0.9595,rsr01
+0.025,50,160,24,not identified,0.941,rsr01
+0.025,50,160,48,not identified,0.9465,rsr01
+0.025,50,160,72,not identified,0.952,rsr01
+0.025,300,5,6,not identified,0.587,rsr01
+0.025,300,5,12,not identified,0.946,rsr01
+0.025,300,5,24,not identified,0.8945,rsr01
+0.025,300,5,48,not identified,0.879,rsr01
+0.025,300,5,72,not identified,0.88,rsr01
+0.025,300,10,3,not identified,0.001,rsr01
+0.025,300,10,6,not identified,0.598,rsr01
+0.025,300,10,12,not identified,0.9415,rsr01
+0.025,300,10,24,not identified,0.888,rsr01
+0.025,300,10,48,not identified,0.869,rsr01
+0.025,300,10,72,not identified,0.8815,rsr01
+0.025,300,20,3,not identified,0.002,rsr01
+0.025,300,20,6,not identified,0.638,rsr01
+0.025,300,20,12,not identified,0.945,rsr01
+0.025,300,20,24,not identified,0.895,rsr01
+0.025,300,20,48,not identified,0.895,rsr01
+0.025,300,20,72,not identified,0.904,rsr01
+0.025,300,40,3,not identified,0.006,rsr01
+0.025,300,40,6,not identified,0.6685,rsr01
+0.025,300,40,12,not identified,0.952,rsr01
+0.025,300,40,24,not identified,0.9055,rsr01
+0.025,300,40,48,not identified,0.8905,rsr01
+0.025,300,40,72,not identified,0.9265,rsr01
+0.025,300,80,3,not identified,0.0405,rsr01
+0.025,300,80,6,not identified,0.7505,rsr01
+0.025,300,80,12,not identified,0.9505,rsr01
+0.025,300,80,24,not identified,0.9185,rsr01
+0.025,300,80,48,not identified,0.909,rsr01
+0.025,300,80,72,not identified,0.9325,rsr01
+0.025,300,160,2,not identified,0.0165,rsr01
+0.025,300,160,3,not identified,0.1855,rsr01
+0.025,300,160,6,not identified,0.8165,rsr01
+0.025,300,160,12,not identified,0.95,rsr01
+0.025,300,160,24,not identified,0.927,rsr01
+0.025,300,160,48,not identified,0.938,rsr01
+0.025,300,160,72,not identified,0.947,rsr01
+0.05,0,20,1,not identified,0.9435,rsr01
+0.05,0,20,2,not identified,0.9515,rsr01
+0.05,0,20,3,not identified,0.9515,rsr01
+0.05,0,20,6,not identified,0.9605,rsr01
+0.05,0,20,12,not identified,0.945,rsr01
+0.05,0,20,24,not identified,0.945,rsr01
+0.05,0,20,48,not identified,0.9485,rsr01
+0.05,0,20,72,not identified,0.953,rsr01
+0.05,0,40,1,not identified,0.9455,rsr01
+0.05,0,40,2,not identified,0.96,rsr01
+0.05,0,40,3,not identified,0.9495,rsr01
+0.05,0,40,6,not identified,0.949,rsr01
+0.05,0,40,12,not identified,0.9465,rsr01
+0.05,0,40,24,not identified,0.9525,rsr01
+0.05,0,40,48,not identified,0.944,rsr01
+0.05,0,40,72,not identified,0.9455,rsr01
+0.05,0,80,1,not identified,0.941,rsr01
+0.05,0,80,2,not identified,0.9515,rsr01
+0.05,0,80,3,not identified,0.949,rsr01
+0.05,0,80,6,not identified,0.9505,rsr01
+0.05,0,80,12,not identified,0.952,rsr01
+0.05,0,80,24,not identified,0.9535,rsr01
+0.05,0,80,48,not identified,0.949,rsr01
+0.05,0,80,72,not identified,0.939,rsr01
+0.05,0,160,1,not identified,0.9485,rsr01
+0.05,0,160,2,not identified,0.9505,rsr01
+0.05,0,160,3,not identified,0.94,rsr01
+0.05,0,160,6,not identified,0.949,rsr01
+0.05,0,160,12,not identified,0.954,rsr01
+0.05,0,160,24,not identified,0.9515,rsr01
+0.05,0,160,48,not identified,0.9495,rsr01
+0.05,0,160,72,not identified,0.9515,rsr01
+0.05,50,5,2,not identified,0.049,rsr01
+0.05,50,5,3,not identified,0.345,rsr01
+0.05,50,5,6,not identified,0.87,rsr01
+0.05,50,5,12,not identified,0.948,rsr01
+0.05,50,5,24,not identified,0.937,rsr01
+0.05,50,5,48,not identified,0.948,rsr01
+0.05,50,5,72,not identified,0.7485,rsr01
+0.05,50,10,1,not identified,0.0005,rsr01
+0.05,50,10,2,not identified,0.1405,rsr01
+0.05,50,10,3,not identified,0.4515,rsr01
+0.05,50,10,6,not identified,0.8845,rsr01
+0.05,50,10,12,not identified,0.9515,rsr01
+0.05,50,10,24,not identified,0.932,rsr01
+0.05,50,10,48,not identified,0.9325,rsr01
+0.05,50,10,72,not identified,0.9445,rsr01
+0.05,50,20,1,not identified,0.057,rsr01
+0.05,50,20,2,not identified,0.338,rsr01
+0.05,50,20,3,not identified,0.6245,rsr01
+0.05,50,20,6,not identified,0.9125,rsr01
+0.05,50,20,12,not identified,0.954,rsr01
+0.05,50,20,24,not identified,0.9435,rsr01
+0.05,50,20,48,not identified,0.941,rsr01
+0.05,50,20,72,not identified,0.952,rsr01
+0.05,50,40,1,not identified,0.364,rsr01
+0.05,50,40,2,not identified,0.6345,rsr01
+0.05,50,40,3,not identified,0.7795,rsr01
+0.05,50,40,6,not identified,0.923,rsr01
+0.05,50,40,12,not identified,0.9495,rsr01
+0.05,50,40,24,not identified,0.9475,rsr01
+0.05,50,40,48,not identified,0.9495,rsr01
+0.05,50,40,72,not identified,0.94,rsr01
+0.05,50,80,1,not identified,0.728,rsr01
+0.05,50,80,2,not identified,0.8245,rsr01
+0.05,50,80,3,not identified,0.879,rsr01
+0.05,50,80,6,not identified,0.9315,rsr01
+0.05,50,80,12,not identified,0.951,rsr01
+0.05,50,80,24,not identified,0.95,rsr01
+0.05,50,80,48,not identified,0.945,rsr01
+0.05,50,80,72,not identified,0.9485,rsr01
+0.05,50,160,1,not identified,0.881,rsr01
+0.05,50,160,2,not identified,0.917,rsr01
+0.05,50,160,3,not identified,0.929,rsr01
+0.05,50,160,6,not identified,0.952,rsr01
+0.05,50,160,12,not identified,0.952,rsr01
+0.05,50,160,24,not identified,0.9525,rsr01
+0.05,50,160,48,not identified,0.949,rsr01
+0.05,50,160,72,not identified,0.9495,rsr01
+0.05,300,5,2,not identified,0.0125,rsr01
+0.05,300,5,3,not identified,0.256,rsr01
+0.05,300,5,6,not identified,0.8565,rsr01
+0.05,300,5,12,not identified,0.939,rsr01
+0.05,300,5,24,not identified,0.9335,rsr01
+0.05,300,5,48,not identified,0.9265,rsr01
+0.05,300,5,72,not identified,0.9225,rsr01
+0.05,300,10,2,not identified,0.0115,rsr01
+0.05,300,10,3,not identified,0.279,rsr01
+0.05,300,10,6,not identified,0.8645,rsr01
+0.05,300,10,12,not identified,0.9435,rsr01
+0.05,300,10,24,not identified,0.9415,rsr01
+0.05,300,10,48,not identified,0.9255,rsr01
+0.05,300,10,72,not identified,0.933,rsr01
+0.05,300,20,2,not identified,0.0295,rsr01
+0.05,300,20,3,not identified,0.3125,rsr01
+0.05,300,20,6,not identified,0.871,rsr01
+0.05,300,20,12,not identified,0.9485,rsr01
+0.05,300,20,24,not identified,0.9305,rsr01
+0.05,300,20,48,not identified,0.936,rsr01
+0.05,300,20,72,not identified,0.936,rsr01
+0.05,300,40,2,not identified,0.0725,rsr01
+0.05,300,40,3,not identified,0.41,rsr01
+0.05,300,40,6,not identified,0.881,rsr01
+0.05,300,40,12,not identified,0.9505,rsr01
+0.05,300,40,24,not identified,0.937,rsr01
+0.05,300,40,48,not identified,0.9405,rsr01
+0.05,300,40,72,not identified,0.9425,rsr01
+0.05,300,80,1,not identified,0.007,rsr01
+0.05,300,80,2,not identified,0.1995,rsr01
+0.05,300,80,3,not identified,0.5255,rsr01
+0.05,300,80,6,not identified,0.883,rsr01
+0.05,300,80,12,not identified,0.9565,rsr01
+0.05,300,80,24,not identified,0.9475,rsr01
+0.05,300,80,48,not identified,0.9455,rsr01
+0.05,300,80,72,not identified,0.945,rsr01
+0.05,300,160,1,not identified,0.13,rsr01
+0.05,300,160,2,not identified,0.4745,rsr01
+0.05,300,160,3,not identified,0.701,rsr01
+0.05,300,160,6,not identified,0.9185,rsr01
+0.05,300,160,12,not identified,0.9545,rsr01
+0.05,300,160,24,not identified,0.9435,rsr01
+0.05,300,160,48,not identified,0.9435,rsr01
+0.05,300,160,72,not identified,0.9525,rsr01
+0.025,0,5,1,acute change identified,0.048,rsr02
+0.025,0,5,2,acute change identified,0.0475,rsr02
+0.025,0,5,3,acute change identified,0.0535,rsr02
+0.025,0,5,6,acute change identified,0.0465,rsr02
+0.025,0,5,12,acute change identified,0.0465,rsr02
+0.025,0,5,24,acute change identified,0.0575,rsr02
+0.025,0,5,48,acute change identified,0.058,rsr02
+0.025,0,5,72,acute change identified,0.0435,rsr02
+0.025,0,10,1,acute change identified,0.042,rsr02
+0.025,0,10,2,acute change identified,0.05,rsr02
+0.025,0,10,3,acute change identified,0.04,rsr02
+0.025,0,10,6,acute change identified,0.0555,rsr02
+0.025,0,10,12,acute change identified,0.0565,rsr02
+0.025,0,10,24,acute change identified,0.0515,rsr02
+0.025,0,10,48,acute change identified,0.047,rsr02
+0.025,0,10,72,acute change identified,0.0475,rsr02
+0.025,0,20,1,acute change identified,0.0445,rsr02
+0.025,0,20,2,acute change identified,0.0465,rsr02
+0.025,0,20,3,acute change identified,0.053,rsr02
+0.025,0,20,6,acute change identified,0.0505,rsr02
+0.025,0,20,12,acute change identified,0.0465,rsr02
+0.025,0,20,24,acute change identified,0.051,rsr02
+0.025,0,20,48,acute change identified,0.0405,rsr02
+0.025,0,20,72,acute change identified,0.052,rsr02
+0.025,0,40,1,acute change identified,0.052,rsr02
+0.025,0,40,2,acute change identified,0.0465,rsr02
+0.025,0,40,3,acute change identified,0.0535,rsr02
+0.025,0,40,6,acute change identified,0.048,rsr02
+0.025,0,40,12,acute change identified,0.052,rsr02
+0.025,0,40,24,acute change identified,0.0455,rsr02
+0.025,0,40,48,acute change identified,0.0465,rsr02
+0.025,0,40,72,acute change identified,0.055,rsr02
+0.025,0,80,1,acute change identified,0.041,rsr02
+0.025,0,80,2,acute change identified,0.0625,rsr02
+0.025,0,80,3,acute change identified,0.0435,rsr02
+0.025,0,80,6,acute change identified,0.0605,rsr02
+0.025,0,80,12,acute change identified,0.0545,rsr02
+0.025,0,80,24,acute change identified,0.054,rsr02
+0.025,0,80,48,acute change identified,0.041,rsr02
+0.025,0,80,72,acute change identified,0.0565,rsr02
+0.025,0,160,1,acute change identified,0.051,rsr02
+0.025,0,160,2,acute change identified,0.057,rsr02
+0.025,0,160,3,acute change identified,0.0525,rsr02
+0.025,0,160,6,acute change identified,0.047,rsr02
+0.025,0,160,12,acute change identified,0.055,rsr02
+0.025,0,160,24,acute change identified,0.0515,rsr02
+0.025,0,160,48,acute change identified,0.055,rsr02
+0.025,0,160,72,acute change identified,0.042,rsr02
+0.025,50,5,1,acute change identified,1.0,rsr02
+0.025,50,5,2,acute change identified,1.0,rsr02
+0.025,50,5,3,acute change identified,1.0,rsr02
+0.025,50,5,6,acute change identified,0.776,rsr02
+0.025,50,5,12,acute change identified,0.05,rsr02
+0.025,50,5,24,acute change identified,0.283,rsr02
+0.025,50,5,48,acute change identified,0.2855,rsr02
+0.025,50,5,72,acute change identified,0.2145,rsr02
+0.025,50,10,1,acute change identified,1.0,rsr02
+0.025,50,10,2,acute change identified,1.0,rsr02
+0.025,50,10,3,acute change identified,1.0,rsr02
+0.025,50,10,6,acute change identified,0.6885,rsr02
+0.025,50,10,12,acute change identified,0.0625,rsr02
+0.025,50,10,24,acute change identified,0.226,rsr02
+0.025,50,10,48,acute change identified,0.2145,rsr02
+0.025,50,10,72,acute change identified,0.128,rsr02
+0.025,50,20,1,acute change identified,1.0,rsr02
+0.025,50,20,2,acute change identified,1.0,rsr02
+0.025,50,20,3,acute change identified,1.0,rsr02
+0.025,50,20,6,acute change identified,0.5455,rsr02
+0.025,50,20,12,acute change identified,0.057,rsr02
+0.025,50,20,24,acute change identified,0.182,rsr02
+0.025,50,20,48,acute change identified,0.149,rsr02
+0.025,50,20,72,acute change identified,0.0825,rsr02
+0.025,50,40,1,acute change identified,1.0,rsr02
+0.025,50,40,2,acute change identified,1.0,rsr02
+0.025,50,40,3,acute change identified,0.983,rsr02
+0.025,50,40,6,acute change identified,0.3215,rsr02
+0.025,50,40,12,acute change identified,0.051,rsr02
+0.025,50,40,24,acute change identified,0.143,rsr02
+0.025,50,40,48,acute change identified,0.086,rsr02
+0.025,50,40,72,acute change identified,0.06,rsr02
+0.025,50,80,1,acute change identified,0.9985,rsr02
+0.025,50,80,2,acute change identified,0.9385,rsr02
+0.025,50,80,3,acute change identified,0.7565,rsr02
+0.025,50,80,6,acute change identified,0.1935,rsr02
+0.025,50,80,12,acute change identified,0.057,rsr02
+0.025,50,80,24,acute change identified,0.0865,rsr02
+0.025,50,80,48,acute change identified,0.0655,rsr02
+0.025,50,80,72,acute change identified,0.06,rsr02
+0.025,50,160,1,acute change identified,0.746,rsr02
+0.025,50,160,2,acute change identified,0.523,rsr02
+0.025,50,160,3,acute change identified,0.341,rsr02
+0.025,50,160,6,acute change identified,0.085,rsr02
+0.025,50,160,12,acute change identified,0.054,rsr02
+0.025,50,160,24,acute change identified,0.058,rsr02
+0.025,50,160,48,acute change identified,0.0445,rsr02
+0.025,50,160,72,acute change identified,0.0555,rsr02
+0.025,300,5,1,acute change identified,1.0,rsr02
+0.025,300,5,2,acute change identified,1.0,rsr02
+0.025,300,5,3,acute change identified,1.0,rsr02
+0.025,300,5,6,acute change identified,0.843,rsr02
+0.025,300,5,12,acute change identified,0.047,rsr02
+0.025,300,5,24,acute change identified,0.324,rsr02
+0.025,300,5,48,acute change identified,0.4015,rsr02
+0.025,300,5,72,acute change identified,0.363,rsr02
+0.025,300,10,1,acute change identified,1.0,rsr02
+0.025,300,10,2,acute change identified,1.0,rsr02
+0.025,300,10,3,acute change identified,1.0,rsr02
+0.025,300,10,6,acute change identified,0.8285,rsr02
+0.025,300,10,12,acute change identified,0.0615,rsr02
+0.025,300,10,24,acute change identified,0.312,rsr02
+0.025,300,10,48,acute change identified,0.382,rsr02
+0.025,300,10,72,acute change identified,0.333,rsr02
+0.025,300,20,1,acute change identified,1.0,rsr02
+0.025,300,20,2,acute change identified,1.0,rsr02
+0.025,300,20,3,acute change identified,1.0,rsr02
+0.025,300,20,6,acute change identified,0.787,rsr02
+0.025,300,20,12,acute change identified,0.0575,rsr02
+0.025,300,20,24,acute change identified,0.2875,rsr02
+0.025,300,20,48,acute change identified,0.327,rsr02
+0.025,300,20,72,acute change identified,0.2525,rsr02
+0.025,300,40,1,acute change identified,1.0,rsr02
+0.025,300,40,2,acute change identified,1.0,rsr02
+0.025,300,40,3,acute change identified,1.0,rsr02
+0.025,300,40,6,acute change identified,0.737,rsr02
+0.025,300,40,12,acute change identified,0.058,rsr02
+0.025,300,40,24,acute change identified,0.265,rsr02
+0.025,300,40,48,acute change identified,0.2695,rsr02
+0.025,300,40,72,acute change identified,0.1675,rsr02
+0.025,300,80,1,acute change identified,1.0,rsr02
+0.025,300,80,2,acute change identified,1.0,rsr02
+0.025,300,80,3,acute change identified,1.0,rsr02
+0.025,300,80,6,acute change identified,0.631,rsr02
+0.025,300,80,12,acute change identified,0.0555,rsr02
+0.025,300,80,24,acute change identified,0.214,rsr02
+0.025,300,80,48,acute change identified,0.182,rsr02
+0.025,300,80,72,acute change identified,0.111,rsr02
+0.025,300,160,1,acute change identified,1.0,rsr02
+0.025,300,160,2,acute change identified,1.0,rsr02
+0.025,300,160,3,acute change identified,0.999,rsr02
+0.025,300,160,6,acute change identified,0.446,rsr02
+0.025,300,160,12,acute change identified,0.0565,rsr02
+0.025,300,160,24,acute change identified,0.1415,rsr02
+0.025,300,160,48,acute change identified,0.111,rsr02
+0.025,300,160,72,acute change identified,0.0725,rsr02
+0.05,0,5,1,acute change identified,0.05,rsr02
+0.05,0,5,2,acute change identified,0.0495,rsr02
+0.05,0,5,3,acute change identified,0.0475,rsr02
+0.05,0,5,6,acute change identified,0.0425,rsr02
+0.05,0,5,12,acute change identified,0.0565,rsr02
+0.05,0,5,24,acute change identified,0.05,rsr02
+0.05,0,5,48,acute change identified,0.059,rsr02
+0.05,0,5,72,acute change identified,0.065,rsr02
+0.05,0,10,1,acute change identified,0.0475,rsr02
+0.05,0,10,2,acute change identified,0.0525,rsr02
+0.05,0,10,3,acute change identified,0.0435,rsr02
+0.05,0,10,6,acute change identified,0.052,rsr02
+0.05,0,10,12,acute change identified,0.0555,rsr02
+0.05,0,10,24,acute change identified,0.0545,rsr02
+0.05,0,10,48,acute change identified,0.0465,rsr02
+0.05,0,10,72,acute change identified,0.0515,rsr02
+0.05,0,20,1,acute change identified,0.0445,rsr02
+0.05,0,20,2,acute change identified,0.039,rsr02
+0.05,0,20,3,acute change identified,0.0445,rsr02
+0.05,0,20,6,acute change identified,0.045,rsr02
+0.05,0,20,12,acute change identified,0.046,rsr02
+0.05,0,20,24,acute change identified,0.0565,rsr02
+0.05,0,20,48,acute change identified,0.0565,rsr02
+0.05,0,20,72,acute change identified,0.045,rsr02
+0.05,0,40,1,acute change identified,0.0515,rsr02
+0.05,0,40,2,acute change identified,0.0455,rsr02
+0.05,0,40,3,acute change identified,0.049,rsr02
+0.05,0,40,6,acute change identified,0.048,rsr02
+0.05,0,40,12,acute change identified,0.055,rsr02
+0.05,0,40,24,acute change identified,0.057,rsr02
+0.05,0,40,48,acute change identified,0.056,rsr02
+0.05,0,40,72,acute change identified,0.0495,rsr02
+0.05,0,80,1,acute change identified,0.0445,rsr02
+0.05,0,80,2,acute change identified,0.043,rsr02
+0.05,0,80,3,acute change identified,0.044,rsr02
+0.05,0,80,6,acute change identified,0.0585,rsr02
+0.05,0,80,12,acute change identified,0.0545,rsr02
+0.05,0,80,24,acute change identified,0.0495,rsr02
+0.05,0,80,48,acute change identified,0.061,rsr02
+0.05,0,80,72,acute change identified,0.054,rsr02
+0.05,0,160,1,acute change identified,0.0505,rsr02
+0.05,0,160,2,acute change identified,0.0495,rsr02
+0.05,0,160,3,acute change identified,0.0495,rsr02
+0.05,0,160,6,acute change identified,0.0485,rsr02
+0.05,0,160,12,acute change identified,0.0465,rsr02
+0.05,0,160,24,acute change identified,0.046,rsr02
+0.05,0,160,48,acute change identified,0.0505,rsr02
+0.05,0,160,72,acute change identified,0.046,rsr02
+0.05,50,5,1,acute change identified,1.0,rsr02
+0.05,50,5,2,acute change identified,1.0,rsr02
+0.05,50,5,3,acute change identified,0.9765,rsr02
+0.05,50,5,6,acute change identified,0.2815,rsr02
+0.05,50,5,12,acute change identified,0.0525,rsr02
+0.05,50,5,24,acute change identified,0.1085,rsr02
+0.05,50,5,48,acute change identified,0.0985,rsr02
+0.05,50,5,72,acute change identified,0.081,rsr02
+0.05,50,10,1,acute change identified,1.0,rsr02
+0.05,50,10,2,acute change identified,0.9995,rsr02
+0.05,50,10,3,acute change identified,0.9265,rsr02
+0.05,50,10,6,acute change identified,0.2295,rsr02
+0.05,50,10,12,acute change identified,0.0515,rsr02
+0.05,50,10,24,acute change identified,0.0975,rsr02
+0.05,50,10,48,acute change identified,0.097,rsr02
+0.05,50,10,72,acute change identified,0.0775,rsr02
+0.05,50,20,1,acute change identified,1.0,rsr02
+0.05,50,20,2,acute change identified,0.981,rsr02
+0.05,50,20,3,acute change identified,0.805,rsr02
+0.05,50,20,6,acute change identified,0.1885,rsr02
+0.05,50,20,12,acute change identified,0.047,rsr02
+0.05,50,20,24,acute change identified,0.079,rsr02
+0.05,50,20,48,acute change identified,0.077,rsr02
+0.05,50,20,72,acute change identified,0.057,rsr02
+0.05,50,40,1,acute change identified,0.9785,rsr02
+0.05,50,40,2,acute change identified,0.8085,rsr02
+0.05,50,40,3,acute change identified,0.5465,rsr02
+0.05,50,40,6,acute change identified,0.1225,rsr02
+0.05,50,40,12,acute change identified,0.059,rsr02
+0.05,50,40,24,acute change identified,0.075,rsr02
+0.05,50,40,48,acute change identified,0.0565,rsr02
+0.05,50,40,72,acute change identified,0.0605,rsr02
+0.05,50,80,1,acute change identified,0.6695,rsr02
+0.05,50,80,2,acute change identified,0.4285,rsr02
+0.05,50,80,3,acute change identified,0.277,rsr02
+0.05,50,80,6,acute change identified,0.0855,rsr02
+0.05,50,80,12,acute change identified,0.0525,rsr02
+0.05,50,80,24,acute change identified,0.055,rsr02
+0.05,50,80,48,acute change identified,0.0485,rsr02
+0.05,50,80,72,acute change identified,0.053,rsr02
+0.05,50,160,1,acute change identified,0.2545,rsr02
+0.05,50,160,2,acute change identified,0.1715,rsr02
+0.05,50,160,3,acute change identified,0.103,rsr02
+0.05,50,160,6,acute change identified,0.072,rsr02
+0.05,50,160,12,acute change identified,0.0545,rsr02
+0.05,50,160,24,acute change identified,0.044,rsr02
+0.05,50,160,48,acute change identified,0.0595,rsr02
+0.05,50,160,72,acute change identified,0.0505,rsr02
+0.05,300,5,1,acute change identified,1.0,rsr02
+0.05,300,5,2,acute change identified,1.0,rsr02
+0.05,300,5,3,acute change identified,0.991,rsr02
+0.05,300,5,6,acute change identified,0.316,rsr02
+0.05,300,5,12,acute change identified,0.05,rsr02
+0.05,300,5,24,acute change identified,0.112,rsr02
+0.05,300,5,48,acute change identified,0.1435,rsr02
+0.05,300,5,72,acute change identified,0.137,rsr02
+0.05,300,10,1,acute change identified,1.0,rsr02
+0.05,300,10,2,acute change identified,1.0,rsr02
+0.05,300,10,3,acute change identified,0.9875,rsr02
+0.05,300,10,6,acute change identified,0.2965,rsr02
+0.05,300,10,12,acute change identified,0.051,rsr02
+0.05,300,10,24,acute change identified,0.115,rsr02
+0.05,300,10,48,acute change identified,0.136,rsr02
+0.05,300,10,72,acute change identified,0.114,rsr02
+0.05,300,20,1,acute change identified,1.0,rsr02
+0.05,300,20,2,acute change identified,1.0,rsr02
+0.05,300,20,3,acute change identified,0.9855,rsr02
+0.05,300,20,6,acute change identified,0.277,rsr02
+0.05,300,20,12,acute change identified,0.047,rsr02
+0.05,300,20,24,acute change identified,0.1065,rsr02
+0.05,300,20,48,acute change identified,0.121,rsr02
+0.05,300,20,72,acute change identified,0.096,rsr02
+0.05,300,40,1,acute change identified,1.0,rsr02
+0.05,300,40,2,acute change identified,0.9995,rsr02
+0.05,300,40,3,acute change identified,0.96,rsr02
+0.05,300,40,6,acute change identified,0.261,rsr02
+0.05,300,40,12,acute change identified,0.058,rsr02
+0.05,300,40,24,acute change identified,0.095,rsr02
+0.05,300,40,48,acute change identified,0.103,rsr02
+0.05,300,40,72,acute change identified,0.0895,rsr02
+0.05,300,80,1,acute change identified,1.0,rsr02
+0.05,300,80,2,acute change identified,0.997,rsr02
+0.05,300,80,3,acute change identified,0.903,rsr02
+0.05,300,80,6,acute change identified,0.2155,rsr02
+0.05,300,80,12,acute change identified,0.056,rsr02
+0.05,300,80,24,acute change identified,0.098,rsr02
+0.05,300,80,48,acute change identified,0.077,rsr02
+0.05,300,80,72,acute change identified,0.0725,rsr02
+0.05,300,160,1,acute change identified,1.0,rsr02
+0.05,300,160,2,acute change identified,0.9355,rsr02
+0.05,300,160,3,acute change identified,0.709,rsr02
+0.05,300,160,6,acute change identified,0.152,rsr02
+0.05,300,160,12,acute change identified,0.0495,rsr02
+0.05,300,160,24,acute change identified,0.068,rsr02
+0.05,300,160,48,acute change identified,0.0685,rsr02
+0.05,300,160,72,acute change identified,0.0445,rsr02
+0.025,0,5,1,no injury (below URL),0.952,rsr02
+0.025,0,5,2,no injury (below URL),0.9525,rsr02
+0.025,0,5,3,no injury (below URL),0.9465,rsr02
+0.025,0,5,6,no injury (below URL),0.9535,rsr02
+0.025,0,5,12,no injury (below URL),0.9535,rsr02
+0.025,0,5,24,no injury (below URL),0.9425,rsr02
+0.025,0,5,48,no injury (below URL),0.942,rsr02
+0.025,0,5,72,no injury (below URL),0.9565,rsr02
+0.025,0,10,1,no injury (below URL),0.958,rsr02
+0.025,0,10,2,no injury (below URL),0.95,rsr02
+0.025,0,10,3,no injury (below URL),0.96,rsr02
+0.025,0,10,6,no injury (below URL),0.9445,rsr02
+0.025,0,10,12,no injury (below URL),0.9435,rsr02
+0.025,0,10,24,no injury (below URL),0.9485,rsr02
+0.025,0,10,48,no injury (below URL),0.953,rsr02
+0.025,0,10,72,no injury (below URL),0.9525,rsr02
+0.025,50,5,72,no injury (below URL),0.219,rsr02
+0.05,0,5,1,no injury (below URL),0.95,rsr02
+0.05,0,5,2,no injury (below URL),0.9505,rsr02
+0.05,0,5,3,no injury (below URL),0.9525,rsr02
+0.05,0,5,6,no injury (below URL),0.9575,rsr02
+0.05,0,5,12,no injury (below URL),0.9435,rsr02
+0.05,0,5,24,no injury (below URL),0.95,rsr02
+0.05,0,5,48,no injury (below URL),0.941,rsr02
+0.05,0,5,72,no injury (below URL),0.935,rsr02
+0.05,0,10,1,no injury (below URL),0.9525,rsr02
+0.05,0,10,2,no injury (below URL),0.9475,rsr02
+0.05,0,10,3,no injury (below URL),0.9565,rsr02
+0.05,0,10,6,no injury (below URL),0.948,rsr02
+0.05,0,10,12,no injury (below URL),0.9445,rsr02
+0.05,0,10,24,no injury (below URL),0.9455,rsr02
+0.05,0,10,48,no injury (below URL),0.9535,rsr02
+0.05,0,10,72,no injury (below URL),0.9485,rsr02
+0.05,50,5,72,no injury (below URL),0.2595,rsr02
+0.025,0,20,1,not identified,0.9555,rsr02
+0.025,0,20,2,not identified,0.9535,rsr02
+0.025,0,20,3,not identified,0.947,rsr02
+0.025,0,20,6,not identified,0.9495,rsr02
+0.025,0,20,12,not identified,0.9535,rsr02
+0.025,0,20,24,not identified,0.949,rsr02
+0.025,0,20,48,not identified,0.9595,rsr02
+0.025,0,20,72,not identified,0.948,rsr02
+0.025,0,40,1,not identified,0.948,rsr02
+0.025,0,40,2,not identified,0.9535,rsr02
+0.025,0,40,3,not identified,0.9465,rsr02
+0.025,0,40,6,not identified,0.952,rsr02
+0.025,0,40,12,not identified,0.948,rsr02
+0.025,0,40,24,not identified,0.9545,rsr02
+0.025,0,40,48,not identified,0.9535,rsr02
+0.025,0,40,72,not identified,0.945,rsr02
+0.025,0,80,1,not identified,0.959,rsr02
+0.025,0,80,2,not identified,0.9375,rsr02
+0.025,0,80,3,not identified,0.9565,rsr02
+0.025,0,80,6,not identified,0.9395,rsr02
+0.025,0,80,12,not identified,0.9455,rsr02
+0.025,0,80,24,not identified,0.946,rsr02
+0.025,0,80,48,not identified,0.959,rsr02
+0.025,0,80,72,not identified,0.9435,rsr02
+0.025,0,160,1,not identified,0.949,rsr02
+0.025,0,160,2,not identified,0.943,rsr02
+0.025,0,160,3,not identified,0.9475,rsr02
+0.025,0,160,6,not identified,0.953,rsr02
+0.025,0,160,12,not identified,0.945,rsr02
+0.025,0,160,24,not identified,0.9485,rsr02
+0.025,0,160,48,not identified,0.945,rsr02
+0.025,0,160,72,not identified,0.958,rsr02
+0.025,50,5,6,not identified,0.224,rsr02
+0.025,50,5,12,not identified,0.95,rsr02
+0.025,50,5,24,not identified,0.717,rsr02
+0.025,50,5,48,not identified,0.7145,rsr02
+0.025,50,5,72,not identified,0.5665,rsr02
+0.025,50,10,6,not identified,0.3115,rsr02
+0.025,50,10,12,not identified,0.9375,rsr02
+0.025,50,10,24,not identified,0.774,rsr02
+0.025,50,10,48,not identified,0.7855,rsr02
+0.025,50,10,72,not identified,0.872,rsr02
+0.025,50,20,6,not identified,0.4545,rsr02
+0.025,50,20,12,not identified,0.943,rsr02
+0.025,50,20,24,not identified,0.818,rsr02
+0.025,50,20,48,not identified,0.851,rsr02
+0.025,50,20,72,not identified,0.9175,rsr02
+0.025,50,40,3,not identified,0.017,rsr02
+0.025,50,40,6,not identified,0.6785,rsr02
+0.025,50,40,12,not identified,0.949,rsr02
+0.025,50,40,24,not identified,0.857,rsr02
+0.025,50,40,48,not identified,0.914,rsr02
+0.025,50,40,72,not identified,0.94,rsr02
+0.025,50,80,1,not identified,0.0015,rsr02
+0.025,50,80,2,not identified,0.0615,rsr02
+0.025,50,80,3,not identified,0.2435,rsr02
+0.025,50,80,6,not identified,0.8065,rsr02
+0.025,50,80,12,not identified,0.943,rsr02
+0.025,50,80,24,not identified,0.9135,rsr02
+0.025,50,80,48,not identified,0.9345,rsr02
+0.025,50,80,72,not identified,0.94,rsr02
+0.025,50,160,1,not identified,0.254,rsr02
+0.025,50,160,2,not identified,0.477,rsr02
+0.025,50,160,3,not identified,0.659,rsr02
+0.025,50,160,6,not identified,0.915,rsr02
+0.025,50,160,12,not identified,0.946,rsr02
+0.025,50,160,24,not identified,0.942,rsr02
+0.025,50,160,48,not identified,0.9555,rsr02
+0.025,50,160,72,not identified,0.9445,rsr02
+0.025,300,5,6,not identified,0.157,rsr02
+0.025,300,5,12,not identified,0.953,rsr02
+0.025,300,5,24,not identified,0.676,rsr02
+0.025,300,5,48,not identified,0.5985,rsr02
+0.025,300,5,72,not identified,0.637,rsr02
+0.025,300,10,6,not identified,0.1715,rsr02
+0.025,300,10,12,not identified,0.9385,rsr02
+0.025,300,10,24,not identified,0.688,rsr02
+0.025,300,10,48,not identified,0.618,rsr02
+0.025,300,10,72,not identified,0.667,rsr02
+0.025,300,20,6,not identified,0.213,rsr02
+0.025,300,20,12,not identified,0.9425,rsr02
+0.025,300,20,24,not identified,0.7125,rsr02
+0.025,300,20,48,not identified,0.673,rsr02
+0.025,300,20,72,not identified,0.7475,rsr02
+0.025,300,40,6,not identified,0.263,rsr02
+0.025,300,40,12,not identified,0.942,rsr02
+0.025,300,40,24,not identified,0.735,rsr02
+0.025,300,40,48,not identified,0.7305,rsr02
+0.025,300,40,72,not identified,0.8325,rsr02
+0.025,300,80,6,not identified,0.369,rsr02
+0.025,300,80,12,not identified,0.9445,rsr02
+0.025,300,80,24,not identified,0.786,rsr02
+0.025,300,80,48,not identified,0.818,rsr02
+0.025,300,80,72,not identified,0.889,rsr02
+0.025,300,160,3,not identified,0.001,rsr02
+0.025,300,160,6,not identified,0.554,rsr02
+0.025,300,160,12,not identified,0.9435,rsr02
+0.025,300,160,24,not identified,0.8585,rsr02
+0.025,300,160,48,not identified,0.889,rsr02
+0.025,300,160,72,not identified,0.9275,rsr02
+0.05,0,20,1,not identified,0.9555,rsr02
+0.05,0,20,2,not identified,0.961,rsr02
+0.05,0,20,3,not identified,0.9555,rsr02
+0.05,0,20,6,not identified,0.955,rsr02
+0.05,0,20,12,not identified,0.954,rsr02
+0.05,0,20,24,not identified,0.9435,rsr02
+0.05,0,20,48,not identified,0.9435,rsr02
+0.05,0,20,72,not identified,0.955,rsr02
+0.05,0,40,1,not identified,0.9485,rsr02
+0.05,0,40,2,not identified,0.9545,rsr02
+0.05,0,40,3,not identified,0.951,rsr02
+0.05,0,40,6,not identified,0.952,rsr02
+0.05,0,40,12,not identified,0.945,rsr02
+0.05,0,40,24,not identified,0.943,rsr02
+0.05,0,40,48,not identified,0.944,rsr02
+0.05,0,40,72,not identified,0.9505,rsr02
+0.05,0,80,1,not identified,0.9555,rsr02
+0.05,0,80,2,not identified,0.957,rsr02
+0.05,0,80,3,not identified,0.956,rsr02
+0.05,0,80,6,not identified,0.9415,rsr02
+0.05,0,80,12,not identified,0.9455,rsr02
+0.05,0,80,24,not identified,0.9505,rsr02
+0.05,0,80,48,not identified,0.939,rsr02
+0.05,0,80,72,not identified,0.946,rsr02
+0.05,0,160,1,not identified,0.9495,rsr02
+0.05,0,160,2,not identified,0.9505,rsr02
+0.05,0,160,3,not identified,0.9505,rsr02
+0.05,0,160,6,not identified,0.9515,rsr02
+0.05,0,160,12,not identified,0.9535,rsr02
+0.05,0,160,24,not identified,0.954,rsr02
+0.05,0,160,48,not identified,0.9495,rsr02
+0.05,0,160,72,not identified,0.954,rsr02
+0.05,50,5,3,not identified,0.0235,rsr02
+0.05,50,5,6,not identified,0.7185,rsr02
+0.05,50,5,12,not identified,0.9475,rsr02
+0.05,50,5,24,not identified,0.8915,rsr02
+0.05,50,5,48,not identified,0.9015,rsr02
+0.05,50,5,72,not identified,0.6595,rsr02
+0.05,50,10,2,not identified,0.0005,rsr02
+0.05,50,10,3,not identified,0.0735,rsr02
+0.05,50,10,6,not identified,0.7705,rsr02
+0.05,50,10,12,not identified,0.9485,rsr02
+0.05,50,10,24,not identified,0.9025,rsr02
+0.05,50,10,48,not identified,0.903,rsr02
+0.05,50,10,72,not identified,0.9225,rsr02
+0.05,50,20,2,not identified,0.019,rsr02
+0.05,50,20,3,not identified,0.195,rsr02
+0.05,50,20,6,not identified,0.8115,rsr02
+0.05,50,20,12,not identified,0.953,rsr02
+0.05,50,20,24,not identified,0.921,rsr02
+0.05,50,20,48,not identified,0.923,rsr02
+0.05,50,20,72,not identified,0.943,rsr02
+0.05,50,40,1,not identified,0.0215,rsr02
+0.05,50,40,2,not identified,0.1915,rsr02
+0.05,50,40,3,not identified,0.4535,rsr02
+0.05,50,40,6,not identified,0.8775,rsr02
+0.05,50,40,12,not identified,0.941,rsr02
+0.05,50,40,24,not identified,0.925,rsr02
+0.05,50,40,48,not identified,0.9435,rsr02
+0.05,50,40,72,not identified,0.9395,rsr02
+0.05,50,80,1,not identified,0.3305,rsr02
+0.05,50,80,2,not identified,0.5715,rsr02
+0.05,50,80,3,not identified,0.723,rsr02
+0.05,50,80,6,not identified,0.9145,rsr02
+0.05,50,80,12,not identified,0.9475,rsr02
+0.05,50,80,24,not identified,0.945,rsr02
+0.05,50,80,48,not identified,0.9515,rsr02
+0.05,50,80,72,not identified,0.947,rsr02
+0.05,50,160,1,not identified,0.7455,rsr02
+0.05,50,160,2,not identified,0.8285,rsr02
+0.05,50,160,3,not identified,0.897,rsr02
+0.05,50,160,6,not identified,0.928,rsr02
+0.05,50,160,12,not identified,0.9455,rsr02
+0.05,50,160,24,not identified,0.956,rsr02
+0.05,50,160,48,not identified,0.9405,rsr02
+0.05,50,160,72,not identified,0.9495,rsr02
+0.05,300,5,3,not identified,0.009,rsr02
+0.05,300,5,6,not identified,0.684,rsr02
+0.05,300,5,12,not identified,0.95,rsr02
+0.05,300,5,24,not identified,0.888,rsr02
+0.05,300,5,48,not identified,0.8565,rsr02
+0.05,300,5,72,not identified,0.863,rsr02
+0.05,300,10,3,not identified,0.0125,rsr02
+0.05,300,10,6,not identified,0.7035,rsr02
+0.05,300,10,12,not identified,0.949,rsr02
+0.05,300,10,24,not identified,0.885,rsr02
+0.05,300,10,48,not identified,0.864,rsr02
+0.05,300,10,72,not identified,0.886,rsr02
+0.05,300,20,3,not identified,0.0145,rsr02
+0.05,300,20,6,not identified,0.723,rsr02
+0.05,300,20,12,not identified,0.953,rsr02
+0.05,300,20,24,not identified,0.8935,rsr02
+0.05,300,20,48,not identified,0.879,rsr02
+0.05,300,20,72,not identified,0.904,rsr02
+0.05,300,40,2,not identified,0.0005,rsr02
+0.05,300,40,3,not identified,0.04,rsr02
+0.05,300,40,6,not identified,0.739,rsr02
+0.05,300,40,12,not identified,0.942,rsr02
+0.05,300,40,24,not identified,0.905,rsr02
+0.05,300,40,48,not identified,0.897,rsr02
+0.05,300,40,72,not identified,0.9105,rsr02
+0.05,300,80,2,not identified,0.003,rsr02
+0.05,300,80,3,not identified,0.097,rsr02
+0.05,300,80,6,not identified,0.7845,rsr02
+0.05,300,80,12,not identified,0.944,rsr02
+0.05,300,80,24,not identified,0.902,rsr02
+0.05,300,80,48,not identified,0.923,rsr02
+0.05,300,80,72,not identified,0.9275,rsr02
+0.05,300,160,2,not identified,0.0645,rsr02
+0.05,300,160,3,not identified,0.291,rsr02
+0.05,300,160,6,not identified,0.848,rsr02
+0.05,300,160,12,not identified,0.9505,rsr02
+0.05,300,160,24,not identified,0.932,rsr02
+0.05,300,160,48,not identified,0.9315,rsr02
+0.05,300,160,72,not identified,0.9555,rsr02
+0.025,0,5,1,acute rise identified,0.0525,rsr_record
+0.025,0,5,2,acute rise identified,0.042,rsr_record
+0.025,0,5,3,acute rise identified,0.047,rsr_record
+0.025,0,5,6,acute rise identified,0.0465,rsr_record
+0.025,0,5,12,acute rise identified,0.04,rsr_record
+0.025,0,5,24,acute rise identified,0.05,rsr_record
+0.025,0,5,48,acute rise identified,0.042,rsr_record
+0.025,0,5,72,acute rise identified,0.0365,rsr_record
+0.025,0,10,1,acute rise identified,0.051,rsr_record
+0.025,0,10,2,acute rise identified,0.0455,rsr_record
+0.025,0,10,3,acute rise identified,0.0425,rsr_record
+0.025,0,10,6,acute rise identified,0.046,rsr_record
+0.025,0,10,12,acute rise identified,0.046,rsr_record
+0.025,0,10,24,acute rise identified,0.051,rsr_record
+0.025,0,10,48,acute rise identified,0.058,rsr_record
+0.025,0,10,72,acute rise identified,0.0485,rsr_record
+0.025,0,20,1,acute rise identified,0.0485,rsr_record
+0.025,0,20,2,acute rise identified,0.052,rsr_record
+0.025,0,20,3,acute rise identified,0.0395,rsr_record
+0.025,0,20,6,acute rise identified,0.0435,rsr_record
+0.025,0,20,12,acute rise identified,0.044,rsr_record
+0.025,0,20,24,acute rise identified,0.0455,rsr_record
+0.025,0,20,48,acute rise identified,0.0455,rsr_record
+0.025,0,20,72,acute rise identified,0.0425,rsr_record
+0.025,0,40,1,acute rise identified,0.0455,rsr_record
+0.025,0,40,2,acute rise identified,0.057,rsr_record
+0.025,0,40,3,acute rise identified,0.045,rsr_record
+0.025,0,40,6,acute rise identified,0.0445,rsr_record
+0.025,0,40,12,acute rise identified,0.051,rsr_record
+0.025,0,40,24,acute rise identified,0.051,rsr_record
+0.025,0,40,48,acute rise identified,0.051,rsr_record
+0.025,0,40,72,acute rise identified,0.047,rsr_record
+0.025,0,80,1,acute rise identified,0.048,rsr_record
+0.025,0,80,2,acute rise identified,0.0425,rsr_record
+0.025,0,80,3,acute rise identified,0.049,rsr_record
+0.025,0,80,6,acute rise identified,0.044,rsr_record
+0.025,0,80,12,acute rise identified,0.0385,rsr_record
+0.025,0,80,24,acute rise identified,0.055,rsr_record
+0.025,0,80,48,acute rise identified,0.057,rsr_record
+0.025,0,80,72,acute rise identified,0.0505,rsr_record
+0.025,0,160,1,acute rise identified,0.0405,rsr_record
+0.025,0,160,2,acute rise identified,0.051,rsr_record
+0.025,0,160,3,acute rise identified,0.0435,rsr_record
+0.025,0,160,6,acute rise identified,0.0445,rsr_record
+0.025,0,160,12,acute rise identified,0.0375,rsr_record
+0.025,0,160,24,acute rise identified,0.047,rsr_record
+0.025,0,160,48,acute rise identified,0.0475,rsr_record
+0.025,0,160,72,acute rise identified,0.051,rsr_record
+0.025,50,5,1,acute rise identified,1.0,rsr_record
+0.025,50,5,2,acute rise identified,1.0,rsr_record
+0.025,50,5,3,acute rise identified,1.0,rsr_record
+0.025,50,5,6,acute rise identified,1.0,rsr_record
+0.025,50,5,12,acute rise identified,1.0,rsr_record
+0.025,50,5,24,acute rise identified,1.0,rsr_record
+0.025,50,5,48,acute rise identified,1.0,rsr_record
+0.025,50,5,72,acute rise identified,1.0,rsr_record
+0.025,50,10,1,acute rise identified,1.0,rsr_record
+0.025,50,10,2,acute rise identified,1.0,rsr_record
+0.025,50,10,3,acute rise identified,1.0,rsr_record
+0.025,50,10,6,acute rise identified,1.0,rsr_record
+0.025,50,10,12,acute rise identified,1.0,rsr_record
+0.025,50,10,24,acute rise identified,1.0,rsr_record
+0.025,50,10,48,acute rise identified,1.0,rsr_record
+0.025,50,10,72,acute rise identified,1.0,rsr_record
+0.025,50,20,1,acute rise identified,0.9735,rsr_record
+0.025,50,20,2,acute rise identified,0.9995,rsr_record
+0.025,50,20,3,acute rise identified,1.0,rsr_record
+0.025,50,20,6,acute rise identified,1.0,rsr_record
+0.025,50,20,12,acute rise identified,1.0,rsr_record
+0.025,50,20,24,acute rise identified,1.0,rsr_record
+0.025,50,20,48,acute rise identified,1.0,rsr_record
+0.025,50,20,72,acute rise identified,0.9105,rsr_record
+0.025,50,40,1,acute rise identified,0.61,rsr_record
+0.025,50,40,2,acute rise identified,0.945,rsr_record
+0.025,50,40,3,acute rise identified,0.9905,rsr_record
+0.025,50,40,6,acute rise identified,1.0,rsr_record
+0.025,50,40,12,acute rise identified,1.0,rsr_record
+0.025,50,40,24,acute rise identified,1.0,rsr_record
+0.025,50,40,48,acute rise identified,0.9145,rsr_record
+0.025,50,40,72,acute rise identified,0.4545,rsr_record
+0.025,50,80,1,acute rise identified,0.2445,rsr_record
+0.025,50,80,2,acute rise identified,0.5495,rsr_record
+0.025,50,80,3,acute rise identified,0.7425,rsr_record
+0.025,50,80,6,acute rise identified,0.9565,rsr_record
+0.025,50,80,12,acute rise identified,0.9815,rsr_record
+0.025,50,80,24,acute rise identified,0.944,rsr_record
+0.025,50,80,48,acute rise identified,0.526,rsr_record
+0.025,50,80,72,acute rise identified,0.1905,rsr_record
+0.025,50,160,1,acute rise identified,0.1345,rsr_record
+0.025,50,160,2,acute rise identified,0.242,rsr_record
+0.025,50,160,3,acute rise identified,0.349,rsr_record
+0.025,50,160,6,acute rise identified,0.5715,rsr_record
+0.025,50,160,12,acute rise identified,0.679,rsr_record
+0.025,50,160,24,acute rise identified,0.5385,rsr_record
+0.025,50,160,48,acute rise identified,0.2135,rsr_record
+0.025,50,160,72,acute rise identified,0.1115,rsr_record
+0.025,300,5,1,acute rise identified,1.0,rsr_record
+0.025,300,5,2,acute rise identified,1.0,rsr_record
+0.025,300,5,3,acute rise identified,1.0,rsr_record
+0.025,300,5,6,acute rise identified,1.0,rsr_record
+0.025,300,5,12,acute rise identified,1.0,rsr_record
+0.025,300,5,24,acute rise identified,1.0,rsr_record
+0.025,300,5,48,acute rise identified,1.0,rsr_record
+0.025,300,5,72,acute rise identified,1.0,rsr_record
+0.025,300,10,1,acute rise identified,1.0,rsr_record
+0.025,300,10,2,acute rise identified,1.0,rsr_record
+0.025,300,10,3,acute rise identified,1.0,rsr_record
+0.025,300,10,6,acute rise identified,1.0,rsr_record
+0.025,300,10,12,acute rise identified,1.0,rsr_record
+0.025,300,10,24,acute rise identified,1.0,rsr_record
+0.025,300,10,48,acute rise identified,1.0,rsr_record
+0.025,300,10,72,acute rise identified,1.0,rsr_record
+0.025,300,20,1,acute rise identified,1.0,rsr_record
+0.025,300,20,2,acute rise identified,1.0,rsr_record
+0.025,300,20,3,acute rise identified,1.0,rsr_record
+0.025,300,20,6,acute rise identified,1.0,rsr_record
+0.025,300,20,12,acute rise identified,1.0,rsr_record
+0.025,300,20,24,acute rise identified,1.0,rsr_record
+0.025,300,20,48,acute rise identified,1.0,rsr_record
+0.025,300,20,72,acute rise identified,1.0,rsr_record
+0.025,300,40,1,acute rise identified,1.0,rsr_record
+0.025,300,40,2,acute rise identified,1.0,rsr_record
+0.025,300,40,3,acute rise identified,1.0,rsr_record
+0.025,300,40,6,acute rise identified,1.0,rsr_record
+0.025,300,40,12,acute rise identified,1.0,rsr_record
+0.025,300,40,24,acute rise identified,1.0,rsr_record
+0.025,300,40,48,acute rise identified,1.0,rsr_record
+0.025,300,40,72,acute rise identified,1.0,rsr_record
+0.025,300,80,1,acute rise identified,0.9995,rsr_record
+0.025,300,80,2,acute rise identified,1.0,rsr_record
+0.025,300,80,3,acute rise identified,1.0,rsr_record
+0.025,300,80,6,acute rise identified,1.0,rsr_record
+0.025,300,80,12,acute rise identified,1.0,rsr_record
+0.025,300,80,24,acute rise identified,1.0,rsr_record
+0.025,300,80,48,acute rise identified,1.0,rsr_record
+0.025,300,80,72,acute rise identified,0.991,rsr_record
+0.025,300,160,1,acute rise identified,0.861,rsr_record
+0.025,300,160,2,acute rise identified,0.9955,rsr_record
+0.025,300,160,3,acute rise identified,1.0,rsr_record
+0.025,300,160,6,acute rise identified,1.0,rsr_record
+0.025,300,160,12,acute rise identified,1.0,rsr_record
+0.025,300,160,24,acute rise identified,1.0,rsr_record
+0.025,300,160,48,acute rise identified,0.9955,rsr_record
+0.025,300,160,72,acute rise identified,0.7425,rsr_record
+0.05,0,5,1,acute rise identified,0.0375,rsr_record
+0.05,0,5,2,acute rise identified,0.0375,rsr_record
+0.05,0,5,3,acute rise identified,0.039,rsr_record
+0.05,0,5,6,acute rise identified,0.043,rsr_record
+0.05,0,5,12,acute rise identified,0.049,rsr_record
+0.05,0,5,24,acute rise identified,0.035,rsr_record
+0.05,0,5,48,acute rise identified,0.044,rsr_record
+0.05,0,5,72,acute rise identified,0.0425,rsr_record
+0.05,0,10,1,acute rise identified,0.0435,rsr_record
+0.05,0,10,2,acute rise identified,0.0365,rsr_record
+0.05,0,10,3,acute rise identified,0.0415,rsr_record
+0.05,0,10,6,acute rise identified,0.0385,rsr_record
+0.05,0,10,12,acute rise identified,0.0455,rsr_record
+0.05,0,10,24,acute rise identified,0.0355,rsr_record
+0.05,0,10,48,acute rise identified,0.0385,rsr_record
+0.05,0,10,72,acute rise identified,0.038,rsr_record
+0.05,0,20,1,acute rise identified,0.0405,rsr_record
+0.05,0,20,2,acute rise identified,0.043,rsr_record
+0.05,0,20,3,acute rise identified,0.0445,rsr_record
+0.05,0,20,6,acute rise identified,0.0385,rsr_record
+0.05,0,20,12,acute rise identified,0.036,rsr_record
+0.05,0,20,24,acute rise identified,0.0435,rsr_record
+0.05,0,20,48,acute rise identified,0.04,rsr_record
+0.05,0,20,72,acute rise identified,0.043,rsr_record
+0.05,0,40,1,acute rise identified,0.046,rsr_record
+0.05,0,40,2,acute rise identified,0.04,rsr_record
+0.05,0,40,3,acute rise identified,0.0405,rsr_record
+0.05,0,40,6,acute rise identified,0.0395,rsr_record
+0.05,0,40,12,acute rise identified,0.0365,rsr_record
+0.05,0,40,24,acute rise identified,0.039,rsr_record
+0.05,0,40,48,acute rise identified,0.0455,rsr_record
+0.05,0,40,72,acute rise identified,0.0475,rsr_record
+0.05,0,80,1,acute rise identified,0.045,rsr_record
+0.05,0,80,2,acute rise identified,0.0465,rsr_record
+0.05,0,80,3,acute rise identified,0.038,rsr_record
+0.05,0,80,6,acute rise identified,0.0405,rsr_record
+0.05,0,80,12,acute rise identified,0.046,rsr_record
+0.05,0,80,24,acute rise identified,0.0365,rsr_record
+0.05,0,80,48,acute rise identified,0.043,rsr_record
+0.05,0,80,72,acute rise identified,0.032,rsr_record
+0.05,0,160,1,acute rise identified,0.0345,rsr_record
+0.05,0,160,2,acute rise identified,0.0475,rsr_record
+0.05,0,160,3,acute rise identified,0.04,rsr_record
+0.05,0,160,6,acute rise identified,0.0355,rsr_record
+0.05,0,160,12,acute rise identified,0.039,rsr_record
+0.05,0,160,24,acute rise identified,0.0435,rsr_record
+0.05,0,160,48,acute rise identified,0.0485,rsr_record
+0.05,0,160,72,acute rise identified,0.0415,rsr_record
+0.05,50,5,1,acute rise identified,1.0,rsr_record
+0.05,50,5,2,acute rise identified,1.0,rsr_record
+0.05,50,5,3,acute rise identified,1.0,rsr_record
+0.05,50,5,6,acute rise identified,1.0,rsr_record
+0.05,50,5,12,acute rise identified,1.0,rsr_record
+0.05,50,5,24,acute rise identified,1.0,rsr_record
+0.05,50,5,48,acute rise identified,1.0,rsr_record
+0.05,50,5,72,acute rise identified,1.0,rsr_record
+0.05,50,10,1,acute rise identified,1.0,rsr_record
+0.05,50,10,2,acute rise identified,1.0,rsr_record
+0.05,50,10,3,acute rise identified,1.0,rsr_record
+0.05,50,10,6,acute rise identified,1.0,rsr_record
+0.05,50,10,12,acute rise identified,1.0,rsr_record
+0.05,50,10,24,acute rise identified,1.0,rsr_record
+0.05,50,10,48,acute rise identified,1.0,rsr_record
+0.05,50,10,72,acute rise identified,1.0,rsr_record
+0.05,50,20,1,acute rise identified,0.941,rsr_record
+0.05,50,20,2,acute rise identified,0.9985,rsr_record
+0.05,50,20,3,acute rise identified,1.0,rsr_record
+0.05,50,20,6,acute rise identified,1.0,rsr_record
+0.05,50,20,12,acute rise identified,1.0,rsr_record
+0.05,50,20,24,acute rise identified,1.0,rsr_record
+0.05,50,20,48,acute rise identified,0.9995,rsr_record
+0.05,50,20,72,acute rise identified,0.8455,rsr_record
+0.05,50,40,1,acute rise identified,0.5415,rsr_record
+0.05,50,40,2,acute rise identified,0.901,rsr_record
+0.05,50,40,3,acute rise identified,0.984,rsr_record
+0.05,50,40,6,acute rise identified,1.0,rsr_record
+0.05,50,40,12,acute rise identified,0.9995,rsr_record
+0.05,50,40,24,acute rise identified,0.9985,rsr_record
+0.05,50,40,48,acute rise identified,0.879,rsr_record
+0.05,50,40,72,acute rise identified,0.408,rsr_record
+0.05,50,80,1,acute rise identified,0.2085,rsr_record
+0.05,50,80,2,acute rise identified,0.47,rsr_record
+0.05,50,80,3,acute rise identified,0.68,rsr_record
+0.05,50,80,6,acute rise identified,0.91,rsr_record
+0.05,50,80,12,acute rise identified,0.965,rsr_record
+0.05,50,80,24,acute rise identified,0.888,rsr_record
+0.05,50,80,48,acute rise identified,0.4525,rsr_record
+0.05,50,80,72,acute rise identified,0.167,rsr_record
+0.05,50,160,1,acute rise identified,0.1125,rsr_record
+0.05,50,160,2,acute rise identified,0.201,rsr_record
+0.05,50,160,3,acute rise identified,0.2845,rsr_record
+0.05,50,160,6,acute rise identified,0.4825,rsr_record
+0.05,50,160,12,acute rise identified,0.5975,rsr_record
+0.05,50,160,24,acute rise identified,0.4675,rsr_record
+0.05,50,160,48,acute rise identified,0.1805,rsr_record
+0.05,50,160,72,acute rise identified,0.0835,rsr_record
+0.05,300,5,1,acute rise identified,1.0,rsr_record
+0.05,300,5,2,acute rise identified,1.0,rsr_record
+0.05,300,5,3,acute rise identified,1.0,rsr_record
+0.05,300,5,6,acute rise identified,1.0,rsr_record
+0.05,300,5,12,acute rise identified,1.0,rsr_record
+0.05,300,5,24,acute rise identified,1.0,rsr_record
+0.05,300,5,48,acute rise identified,1.0,rsr_record
+0.05,300,5,72,acute rise identified,1.0,rsr_record
+0.05,300,10,1,acute rise identified,1.0,rsr_record
+0.05,300,10,2,acute rise identified,1.0,rsr_record
+0.05,300,10,3,acute rise identified,1.0,rsr_record
+0.05,300,10,6,acute rise identified,1.0,rsr_record
+0.05,300,10,12,acute rise identified,1.0,rsr_record
+0.05,300,10,24,acute rise identified,1.0,rsr_record
+0.05,300,10,48,acute rise identified,1.0,rsr_record
+0.05,300,10,72,acute rise identified,1.0,rsr_record
+0.05,300,20,1,acute rise identified,1.0,rsr_record
+0.05,300,20,2,acute rise identified,1.0,rsr_record
+0.05,300,20,3,acute rise identified,1.0,rsr_record
+0.05,300,20,6,acute rise identified,1.0,rsr_record
+0.05,300,20,12,acute rise identified,1.0,rsr_record
+0.05,300,20,24,acute rise identified,1.0,rsr_record
+0.05,300,20,48,acute rise identified,1.0,rsr_record
+0.05,300,20,72,acute rise identified,1.0,rsr_record
+0.05,300,40,1,acute rise identified,1.0,rsr_record
+0.05,300,40,2,acute rise identified,1.0,rsr_record
+0.05,300,40,3,acute rise identified,1.0,rsr_record
+0.05,300,40,6,acute rise identified,1.0,rsr_record
+0.05,300,40,12,acute rise identified,1.0,rsr_record
+0.05,300,40,24,acute rise identified,1.0,rsr_record
+0.05,300,40,48,acute rise identified,1.0,rsr_record
+0.05,300,40,72,acute rise identified,1.0,rsr_record
+0.05,300,80,1,acute rise identified,0.9975,rsr_record
+0.05,300,80,2,acute rise identified,1.0,rsr_record
+0.05,300,80,3,acute rise identified,1.0,rsr_record
+0.05,300,80,6,acute rise identified,1.0,rsr_record
+0.05,300,80,12,acute rise identified,1.0,rsr_record
+0.05,300,80,24,acute rise identified,1.0,rsr_record
+0.05,300,80,48,acute rise identified,1.0,rsr_record
+0.05,300,80,72,acute rise identified,0.981,rsr_record
+0.05,300,160,1,acute rise identified,0.8035,rsr_record
+0.05,300,160,2,acute rise identified,0.993,rsr_record
+0.05,300,160,3,acute rise identified,0.9995,rsr_record
+0.05,300,160,6,acute rise identified,1.0,rsr_record
+0.05,300,160,12,acute rise identified,1.0,rsr_record
+0.05,300,160,24,acute rise identified,1.0,rsr_record
+0.05,300,160,48,acute rise identified,0.986,rsr_record
+0.05,300,160,72,acute rise identified,0.666,rsr_record
+0.025,0,5,1,no injury (below URL),0.9475,rsr_record
+0.025,0,5,2,no injury (below URL),0.958,rsr_record
+0.025,0,5,3,no injury (below URL),0.953,rsr_record
+0.025,0,5,6,no injury (below URL),0.9535,rsr_record
+0.025,0,5,12,no injury (below URL),0.96,rsr_record
+0.025,0,5,24,no injury (below URL),0.95,rsr_record
+0.025,0,5,48,no injury (below URL),0.958,rsr_record
+0.025,0,5,72,no injury (below URL),0.9635,rsr_record
+0.025,0,10,1,no injury (below URL),0.949,rsr_record
+0.025,0,10,2,no injury (below URL),0.9545,rsr_record
+0.025,0,10,3,no injury (below URL),0.9575,rsr_record
+0.025,0,10,6,no injury (below URL),0.954,rsr_record
+0.025,0,10,12,no injury (below URL),0.954,rsr_record
+0.025,0,10,24,no injury (below URL),0.949,rsr_record
+0.025,0,10,48,no injury (below URL),0.942,rsr_record
+0.025,0,10,72,no injury (below URL),0.9515,rsr_record
+0.05,0,5,1,no injury (below URL),0.9625,rsr_record
+0.05,0,5,2,no injury (below URL),0.9625,rsr_record
+0.05,0,5,3,no injury (below URL),0.961,rsr_record
+0.05,0,5,6,no injury (below URL),0.957,rsr_record
+0.05,0,5,12,no injury (below URL),0.951,rsr_record
+0.05,0,5,24,no injury (below URL),0.965,rsr_record
+0.05,0,5,48,no injury (below URL),0.956,rsr_record
+0.05,0,5,72,no injury (below URL),0.9575,rsr_record
+0.05,0,10,1,no injury (below URL),0.9565,rsr_record
+0.05,0,10,2,no injury (below URL),0.9635,rsr_record
+0.05,0,10,3,no injury (below URL),0.9585,rsr_record
+0.05,0,10,6,no injury (below URL),0.9615,rsr_record
+0.05,0,10,12,no injury (below URL),0.9545,rsr_record
+0.05,0,10,24,no injury (below URL),0.9645,rsr_record
+0.05,0,10,48,no injury (below URL),0.9615,rsr_record
+0.05,0,10,72,no injury (below URL),0.962,rsr_record
+0.025,0,20,1,not identified,0.9515,rsr_record
+0.025,0,20,2,not identified,0.948,rsr_record
+0.025,0,20,3,not identified,0.9605,rsr_record
+0.025,0,20,6,not identified,0.9565,rsr_record
+0.025,0,20,12,not identified,0.956,rsr_record
+0.025,0,20,24,not identified,0.9545,rsr_record
+0.025,0,20,48,not identified,0.9545,rsr_record
+0.025,0,20,72,not identified,0.9575,rsr_record
+0.025,0,40,1,not identified,0.9545,rsr_record
+0.025,0,40,2,not identified,0.943,rsr_record
+0.025,0,40,3,not identified,0.955,rsr_record
+0.025,0,40,6,not identified,0.9555,rsr_record
+0.025,0,40,12,not identified,0.949,rsr_record
+0.025,0,40,24,not identified,0.949,rsr_record
+0.025,0,40,48,not identified,0.949,rsr_record
+0.025,0,40,72,not identified,0.953,rsr_record
+0.025,0,80,1,not identified,0.952,rsr_record
+0.025,0,80,2,not identified,0.9575,rsr_record
+0.025,0,80,3,not identified,0.951,rsr_record
+0.025,0,80,6,not identified,0.956,rsr_record
+0.025,0,80,12,not identified,0.9615,rsr_record
+0.025,0,80,24,not identified,0.945,rsr_record
+0.025,0,80,48,not identified,0.943,rsr_record
+0.025,0,80,72,not identified,0.9495,rsr_record
+0.025,0,160,1,not identified,0.9595,rsr_record
+0.025,0,160,2,not identified,0.949,rsr_record
+0.025,0,160,3,not identified,0.9565,rsr_record
+0.025,0,160,6,not identified,0.9555,rsr_record
+0.025,0,160,12,not identified,0.9625,rsr_record
+0.025,0,160,24,not identified,0.953,rsr_record
+0.025,0,160,48,not identified,0.9525,rsr_record
+0.025,0,160,72,not identified,0.949,rsr_record
+0.025,50,20,1,not identified,0.0265,rsr_record
+0.025,50,20,2,not identified,0.0005,rsr_record
+0.025,50,20,72,not identified,0.0895,rsr_record
+0.025,50,40,1,not identified,0.39,rsr_record
+0.025,50,40,2,not identified,0.055,rsr_record
+0.025,50,40,3,not identified,0.0095,rsr_record
+0.025,50,40,48,not identified,0.0855,rsr_record
+0.025,50,40,72,not identified,0.5455,rsr_record
+0.025,50,80,1,not identified,0.7555,rsr_record
+0.025,50,80,2,not identified,0.4505,rsr_record
+0.025,50,80,3,not identified,0.2575,rsr_record
+0.025,50,80,6,not identified,0.0435,rsr_record
+0.025,50,80,12,not identified,0.0185,rsr_record
+0.025,50,80,24,not identified,0.056,rsr_record
+0.025,50,80,48,not identified,0.474,rsr_record
+0.025,50,80,72,not identified,0.8095,rsr_record
+0.025,50,160,1,not identified,0.8655,rsr_record
+0.025,50,160,2,not identified,0.758,rsr_record
+0.025,50,160,3,not identified,0.651,rsr_record
+0.025,50,160,6,not identified,0.4285,rsr_record
+0.025,50,160,12,not identified,0.321,rsr_record
+0.025,50,160,24,not identified,0.4615,rsr_record
+0.025,50,160,48,not identified,0.7865,rsr_record
+0.025,50,160,72,not identified,0.8885,rsr_record
+0.025,300,80,1,not identified,0.0005,rsr_record
+0.025,300,80,72,not identified,0.009,rsr_record
+0.025,300,160,1,not identified,0.139,rsr_record
+0.025,300,160,2,not identified,0.0045,rsr_record
+0.025,300,160,48,not identified,0.0045,rsr_record
+0.025,300,160,72,not identified,0.2575,rsr_record
+0.05,0,20,1,not identified,0.9595,rsr_record
+0.05,0,20,2,not identified,0.957,rsr_record
+0.05,0,20,3,not identified,0.9555,rsr_record
+0.05,0,20,6,not identified,0.9615,rsr_record
+0.05,0,20,12,not identified,0.964,rsr_record
+0.05,0,20,24,not identified,0.9565,rsr_record
+0.05,0,20,48,not identified,0.96,rsr_record
+0.05,0,20,72,not identified,0.957,rsr_record
+0.05,0,40,1,not identified,0.954,rsr_record
+0.05,0,40,2,not identified,0.96,rsr_record
+0.05,0,40,3,not identified,0.9595,rsr_record
+0.05,0,40,6,not identified,0.9605,rsr_record
+0.05,0,40,12,not identified,0.9635,rsr_record
+0.05,0,40,24,not identified,0.961,rsr_record
+0.05,0,40,48,not identified,0.9545,rsr_record
+0.05,0,40,72,not identified,0.9525,rsr_record
+0.05,0,80,1,not identified,0.955,rsr_record
+0.05,0,80,2,not identified,0.9535,rsr_record
+0.05,0,80,3,not identified,0.962,rsr_record
+0.05,0,80,6,not identified,0.9595,rsr_record
+0.05,0,80,12,not identified,0.954,rsr_record
+0.05,0,80,24,not identified,0.9635,rsr_record
+0.05,0,80,48,not identified,0.957,rsr_record
+0.05,0,80,72,not identified,0.968,rsr_record
+0.05,0,160,1,not identified,0.9655,rsr_record
+0.05,0,160,2,not identified,0.9525,rsr_record
+0.05,0,160,3,not identified,0.96,rsr_record
+0.05,0,160,6,not identified,0.9645,rsr_record
+0.05,0,160,12,not identified,0.961,rsr_record
+0.05,0,160,24,not identified,0.9565,rsr_record
+0.05,0,160,48,not identified,0.9515,rsr_record
+0.05,0,160,72,not identified,0.9585,rsr_record
+0.05,50,20,1,not identified,0.059,rsr_record
+0.05,50,20,2,not identified,0.0015,rsr_record
+0.05,50,20,48,not identified,0.0005,rsr_record
+0.05,50,20,72,not identified,0.1545,rsr_record
+0.05,50,40,1,not identified,0.4585,rsr_record
+0.05,50,40,2,not identified,0.099,rsr_record
+0.05,50,40,3,not identified,0.016,rsr_record
+0.05,50,40,12,not identified,0.0005,rsr_record
+0.05,50,40,24,not identified,0.0015,rsr_record
+0.05,50,40,48,not identified,0.121,rsr_record
+0.05,50,40,72,not identified,0.592,rsr_record
+0.05,50,80,1,not identified,0.7915,rsr_record
+0.05,50,80,2,not identified,0.53,rsr_record
+0.05,50,80,3,not identified,0.32,rsr_record
+0.05,50,80,6,not identified,0.09,rsr_record
+0.05,50,80,12,not identified,0.035,rsr_record
+0.05,50,80,24,not identified,0.112,rsr_record
+0.05,50,80,48,not identified,0.5475,rsr_record
+0.05,50,80,72,not identified,0.833,rsr_record
+0.05,50,160,1,not identified,0.8875,rsr_record
+0.05,50,160,2,not identified,0.799,rsr_record
+0.05,50,160,3,not identified,0.7155,rsr_record
+0.05,50,160,6,not identified,0.5175,rsr_record
+0.05,50,160,12,not identified,0.4025,rsr_record
+0.05,50,160,24,not identified,0.5325,rsr_record
+0.05,50,160,48,not identified,0.8195,rsr_record
+0.05,50,160,72,not identified,0.9165,rsr_record
+0.05,300,80,1,not identified,0.0025,rsr_record
+0.05,300,80,72,not identified,0.019,rsr_record
+0.05,300,160,1,not identified,0.1965,rsr_record
+0.05,300,160,2,not identified,0.007,rsr_record
+0.05,300,160,3,not identified,0.0005,rsr_record
+0.05,300,160,48,not identified,0.014,rsr_record
+0.05,300,160,72,not identified,0.334,rsr_record

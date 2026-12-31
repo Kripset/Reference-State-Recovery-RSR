@@ -1,0 +1,58 @@
+{
+ "0.0_0.0": {
+  "r2_covariates_in_reference": 1.0,
+  "median_rel_err": {
+   "plug_in": 0.15326299338564464,
+   "cohort_mean": 0.546494618341238,
+   "covariate_matched": 3.407835945329852e-16,
+   "rsr_centre": 0.16370774395736426,
+   "rsr_plus_covariates": 3.407835945329852e-16
+  },
+  "coverage_true_rho": 1.0,
+  "coverage_rho_0.8": 0.524,
+  "frac_rsr_centre_beats_covariate": 0.0,
+  "frac_combined_beats_covariate": 0.0
+ },
+ "0.05_0.1": {
+  "r2_covariates_in_reference": 0.985721808020201,
+  "median_rel_err": {
+   "plug_in": 0.15503280750696047,
+   "cohort_mean": 0.5465280720024777,
+   "covariate_matched": 0.0703965379727497,
+   "rsr_centre": 0.16694755775450876,
+   "rsr_plus_covariates": 0.06125506848350215
+  },
+  "coverage_true_rho": 1.0,
+  "coverage_rho_0.8": 0.5296666666666666,
+  "frac_rsr_centre_beats_covariate": 0.18166666666666667,
+  "frac_combined_beats_covariate": 0.26366666666666666
+ },
+ "0.15_0.3": {
+  "r2_covariates_in_reference": 0.8739013083842376,
+  "median_rel_err": {
+   "plug_in": 0.1467562977504398,
+   "cohort_mean": 0.5763699384161616,
+   "covariate_matched": 0.21012772918847178,
+   "rsr_centre": 0.15725060570939445,
+   "rsr_plus_covariates": 0.1333676507928566
+  },
+  "coverage_true_rho": 1.0,
+  "coverage_rho_0.8": 0.534,
+  "frac_rsr_centre_beats_covariate": 0.5916666666666667,
+  "frac_combined_beats_covariate": 0.614
+ },
+ "0.3_0.6": {
+  "r2_covariates_in_reference": 0.5780939255196953,
+  "median_rel_err": {
+   "plug_in": 0.13697660715621474,
+   "cohort_mean": 0.6492417270805643,
+   "covariate_matched": 0.4286506909384632,
+   "rsr_centre": 0.14745801595478963,
+   "rsr_plus_covariates": 0.17130289474076138
+  },
+  "coverage_true_rho": 1.0,
+  "coverage_rho_0.8": 0.529,
+  "frac_rsr_centre_beats_covariate": 0.8366666666666667,
+  "frac_combined_beats_covariate": 0.8343333333333334
+ }
+}

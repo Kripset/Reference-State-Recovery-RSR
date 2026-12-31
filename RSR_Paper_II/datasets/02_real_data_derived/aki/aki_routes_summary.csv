@@ -1,0 +1,17 @@
+variant,tier,n,present,absent,undetermined,wrong_calls,baseline_in_set_pct,median_abs_log_error,point_dx_wrong
+Route 1 alone (data),strict,124,45,13,66,14,42.7,0.308,31
+Route 1 bias-aware B=0.10 (Cor 8.10),strict,124,30,5,89,4,54.8,0.308,31
+Route 1 bias-aware B=0.25 (Cor 8.10),strict,124,27,1,96,3,72.6,0.308,31
+"Route 3 raw record, no drift",strict,71,18,15,38,1,80.3,0.134,11
+Routes 2+3: record + cohort drift (Thm 8.6),strict,71,18,18,35,1,80.3,0.128,9
+STRICT pooled 1+2+3 (Lemma 8.1),strict,71,34,20,17,8,36.6,0.204,13
+Route 2 cohort alone (Thm 6.1),prior,124,12,4,108,2,87.9,0.41,17
+PRIOR: Route 1 + cohort prior (Prop 6.3),prior,124,48,11,65,16,41.9,0.413,38
+PRIOR: all routes (Prop 6.3),prior,71,35,17,19,9,38.0,0.218,13
+"Routes 2+3, simulated record where none",strict-sim,124,22,35,67,1,86.3,0.164,17
+"STRICT pooled, simulated record where none",strict-sim,124,49,34,41,15,37.9,0.226,26
+"PRIOR all, simulated record where none",prior-sim,124,50,30,44,16,41.1,0.252,26
+Route 1 corrected for in-hospital offset (Thm 8.6 shared nuisance),strict,124,7,0,117,0,91.9,0.262,27
+"STRICT pooled, corrected Route 1 + 2 + 3",strict,71,18,18,35,1,78.9,0.113,8
+"Validated pool: corrected pool if Q passes, else Routes 2+3 (Thm 8.4)",strict,71,18,18,35,1,80.3,0.113,8
+PRIOR: corrected Route 1 + record + cohort prior,prior,71,21,18,32,2,78.9,0.115,9

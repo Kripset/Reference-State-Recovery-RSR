@@ -1,0 +1,21 @@
+{
+ "looseness_median_ratio_actual_to_bound": 0.1323552106471748,
+ "sigma_min_median": 0.0352411649525633,
+ "xi_median_unscaled": 4.320665643536463,
+ "xi_median_best_scaling": 1.4628489180078645,
+ "learned_class": {
+  "beta_0": {
+   "beta": 0.0,
+   "coverage": 0.0,
+   "median_sampled_width": 0.07159808659343085,
+   "frac_width_below_1": 1.0
+  },
+  "beta_q95": {
+   "beta": 1.1484038952961653,
+   "coverage": 1.0,
+   "median_sampled_width": 5.592628376869172,
+   "frac_width_below_1": 0.0
+  }
+ },
+ "median_rel_distance_m0_to_ma": 0.10490479249773244
+}

@@ -1,0 +1,9 @@
+,0
+Q_size_healthy,0.049844
+Q_mean_healthy,0.997955402001933
+Q_power_rule_failure,0.6748184852826986
+max_abs_Q_minus_z2,7.105427357601002e-15
+info_d_own_only,0.0
+info_d_cohort_only,0.0
+info_d_pooled,14.280366220562941
+info_d_if_c_known,14.301786769893786

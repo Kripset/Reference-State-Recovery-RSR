@@ -1,0 +1,11 @@
+variant,tier,sepsis,undetermined,not,b0_sepsis_to_not,rec_det,rec_det_wrong,rec_point_wrong,scored_vs_truth
+M,assumption M only,16,59,8,0,11,1,3,yes
+R1_cor810,judgement bound,36,39,8,0,21,0,5,yes
+R1_onesided,assumption (exit no better than baseline),64,11,8,0,33,3,7,yes
+R2_kreg,PRIOR,26,49,8,0,15,1,3,yes
+R3,STRICT,30,45,8,0,25,0,1,circular
+R1+R2,STRICT (cohort-calibrated),22,53,8,0,14,1,2,yes
+R1+R3,STRICT,30,45,8,0,25,0,1,circular
+R2+R3,PRIOR,32,43,8,0,27,0,2,circular
+pooled_strict,STRICT (cohort-calibrated),34,41,8,0,26,0,1,circular
+pooled_prior,PRIOR,42,33,8,0,27,0,3,circular

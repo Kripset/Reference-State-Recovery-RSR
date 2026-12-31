@@ -1,0 +1,10 @@
+cohort,record_window,stays,subjects,sepsis_baseline0,stays_with_record,flips_prior_vs_baseline0,rsr_sepsis,rsr_not,rsr_undetermined,rsr_undetermined_pct,rsr_noassump_undetermined
+"primary: antibacterial, no cefazolin",7-365 d before admission,83,59,75,41,3,33,10,40,48.2,69
+"primary: antibacterial, no cefazolin",7-730 d before admission,83,59,75,43,3,34,10,39,47.0,68
+"primary: antibacterial, no cefazolin",1-365 d before admission,83,59,75,42,3,33,10,40,48.2,69
+antibacterial on >=2 days,7-365 d before admission,73,52,67,34,2,30,7,36,49.3,62
+antibacterial on >=2 days,7-730 d before admission,73,52,67,36,2,31,7,35,47.9,61
+antibacterial on >=2 days,1-365 d before admission,73,52,67,35,2,30,7,36,49.3,62
+any antibacterial incl. cefazolin,7-365 d before admission,97,72,89,51,3,39,10,48,49.5,82
+any antibacterial incl. cefazolin,7-730 d before admission,97,72,89,53,3,40,10,47,48.5,81
+any antibacterial incl. cefazolin,1-365 d before admission,97,72,89,54,3,42,10,45,46.4,82

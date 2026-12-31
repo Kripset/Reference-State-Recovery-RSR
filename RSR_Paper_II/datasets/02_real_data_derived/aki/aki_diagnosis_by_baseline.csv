@@ -1,0 +1,10 @@
+baseline,present,absent,undetermined,false_pos,false_neg,wrong
+eGFR75,57,67,0,18,5,23
+first,34,90,0,10,20,30
+nadir,75,49,0,34,3,37
+set eGFR120/nadir,75,10,39,34,0,34
+set eGFR120/admission,34,12,78,10,0,10
+set eGFR120/peak,0,14,110,0,0,0
+set eGFR90/nadir,75,40,9,34,2,36
+set eGFR90/admission,34,52,38,10,3,13
+set eGFR90/peak,0,57,67,0,5,5

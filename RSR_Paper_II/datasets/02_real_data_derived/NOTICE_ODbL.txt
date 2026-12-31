@@ -1,0 +1,1 @@
+These tables are derived from the MIMIC-IV Clinical Database Demo v2.2 (MEDS form v0.0.1) and are made available under the Open Database License v1.0, the same terms as the source. See ../01_source_mimic_iv_demo_meds/LICENSE.txt and ../README.md for the full licence and citations.

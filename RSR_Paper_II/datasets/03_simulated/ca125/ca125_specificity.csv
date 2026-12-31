@@ -1,0 +1,25 @@
+schedule,group,rule,fpr_first_screen,fpr_second,fpr_last,women_with_any_false_alarm
+annual x7,reference,ST,0.01,0.01,0.01,0.0345
+annual x7,reference,PEB,0.01,0.01,0.01,0.068
+annual x7,reference,OWN,0.01,0.01,0.01,0.0684
+annual x7,reference,ROCA,0.01,0.01,0.01,0.0631
+annual x7,Black (UK primary care),ST,0.0035,0.0038,0.0036,0.0134
+annual x7,Black (UK primary care),PEB,0.0035,0.0071,0.0097,0.0545
+annual x7,Black (UK primary care),OWN,0.0035,0.0095,0.0106,0.0631
+annual x7,Black (UK primary care),ROCA,0.0035,0.0066,0.0085,0.0471
+annual x7,African (Pauler 2001),ST,0.0008,0.0006,0.0006,0.0027
+annual x7,African (Pauler 2001),PEB,0.0008,0.0041,0.0076,0.0408
+annual x7,African (Pauler 2001),OWN,0.0008,0.01,0.0096,0.0601
+annual x7,African (Pauler 2001),ROCA,0.0008,0.0036,0.0061,0.0324
+annual x7,prior other cancer,ST,0.0182,0.0185,0.0179,0.0573
+annual x7,prior other cancer,PEB,0.0182,0.0127,0.0109,0.0823
+annual x7,prior other cancer,OWN,0.0182,0.0101,0.0103,0.0762
+annual x7,prior other cancer,ROCA,0.0182,0.0133,0.0121,0.0791
+every 3 months x12,reference,ST,0.01,0.01,0.01,0.044
+every 3 months x12,reference,PEB,0.01,0.01,0.01,0.1136
+every 3 months x12,reference,OWN,0.01,0.01,0.01,0.114
+every 3 months x12,reference,ROCA,0.01,0.01,0.01,0.0982
+every 3 months x12,African (Pauler 2001),ST,0.0007,0.0006,0.0006,0.0038
+every 3 months x12,African (Pauler 2001),PEB,0.0007,0.0035,0.0103,0.0839
+every 3 months x12,African (Pauler 2001),OWN,0.0007,0.0087,0.0118,0.1082
+every 3 months x12,African (Pauler 2001),ROCA,0.0007,0.0014,0.0085,0.0602
