@@ -2,7 +2,7 @@
 
 Igbiriki, Nelson Dorbo. Reference State Recovery (RSR), the reconstruction horizon note.
 
-This folder reproduces the six figures and the simulation numbers of the note. No patient data are used; every simulation is seeded. Paper 1 and its checks are at https://doi.org/10.5281/zenodo.25627839.
+This folder reproduces the six figures and the simulation numbers of the note. No patient data are used; every simulation is seeded. Paper 1 and its checks are in [`../RSR_Paper_I`](../RSR_Paper_I) and at https://doi.org/10.5281/zenodo.25627839.
 
 ## Quick start
 

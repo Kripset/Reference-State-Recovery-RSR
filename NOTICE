@@ -1,12 +1,17 @@
 Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium
 Copyright 2026 Nelson Dorbo Igbiriki
 
-Code: the scripts in checks/ and release/ are licensed under the Apache License,
+Paper 1 code: the scripts in RSR_Paper_I/checks/ and RSR_Paper_I/release/ are licensed under the Apache License,
 Version 2.0 (see APACHE-LICENSE).
 
-Paper: the text and figures in paper/ (main.tex, figs/) and the built paper (PDF,
+Paper 1: the text and figures in RSR_Paper_I/paper/ (main.tex, figs/) and the built paper (PDF,
 Word and Markdown) are licensed under the Creative Commons Attribution 4.0
 International Public License (CC BY 4.0; see LICENSE-CC-BY-4.0.txt).
+
+Papers II and III: the code in RSR_Paper_II/ and RSR_Paper_III/ is licensed under
+the MIT License (see the LICENSE file in each folder). The MIMIC-IV demo data in
+RSR_Paper_II/datasets/ and the tables derived from them are under the Open
+Database License v1.0 (see RSR_Paper_II/datasets/01_source_mimic_iv_demo_meds/LICENSE.txt).
 
 When you reuse either, credit: Nelson Dorbo Igbiriki, Reference State Recovery:
 Identifying an Unobserved Counterfactual Equilibrium,

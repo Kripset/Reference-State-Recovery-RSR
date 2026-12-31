@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the Zenodo release of Paper 1 from one commit of this repository.
 #
-# Usage: [VERSION=v2] [SKIP_SLOW=1] release/build_zenodo_release.sh [COMMIT] [UPLOAD_DIR]
+# Usage: [VERSION=v2] [SKIP_SLOW=1] RSR_Paper_I/release/build_zenodo_release.sh [COMMIT] [UPLOAD_DIR]
 #   VERSION     release label (default v2); sets the folder and file names
 #   COMMIT      commit or branch to build from (default: origin/main)
 #   SKIP_SLOW   set to 1 to skip checks_rebuild.py (about 10 minutes)
@@ -11,6 +11,7 @@
 # What it does:
 #   1. Exports paper/main.tex, paper/figs and checks/ at COMMIT (git archive),
 #      so uncommitted edits in the working tree never leak into the release.
+#      (from RSR_Paper_I/ for commits after the 31 Dec 2026 restructure)
 #   2. Stops if the Declarations section of main.tex no longer has the
 #      SHA-256 recorded below. The script never edits main.tex.
 #   3. Builds the PDF (pdflatex x3), runs both check scripts, converts the
@@ -25,7 +26,7 @@ set -euo pipefail
 
 COMMIT_REF="${1:-origin/main}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="$(cd "$HERE/.." && pwd)"
+REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 VERSION="${VERSION:-v2}"
 export VERSION
 UPLOAD="${2:-$HERE/zenodo_${VERSION}_upload}"
@@ -33,13 +34,9 @@ REL="$HERE/zenodo_${VERSION}"
 NAME="Reference_State_Recovery_${VERSION}"
 
 # SHA-256 of main.tex from "\section*{Declarations}" up to, not including,
-# "\section*{References}". Updated 24 Dec 2026 when Nelson added the Consensus
-# and Claude Code sentences to the Use of AI statement (PR 18), and again when he
-# approved the new repo link in Code availability, and again on 24 Dec 2026 (20:19 UTC) when he
-# expressly asked to append his own sentences (Claude checked scripts and proofs; Opus 5.5 assisted editorial formatting; author review) to the Use of AI
-# statement; then at 20:39 UTC he asked that "no AI system is an author" appear once, so the older
-# sentence "No AI system is listed as an author." was removed; at 21:24 UTC he approved a rewrite of the
-# statement into six sentences naming Claude once. The previous values were
+# "\section*{References}". It was updated each time the author approved a change to the
+# Declarations (the Use of AI statement and the Code availability link, 19 to 24 Dec 2026).
+# The previous values were
 # 362e48084f138f34bfcc8c0850f9f6c95f7039965b45b7927411c15d3e5dba98 (one author sentence),
 # 12b99228400b5030fbea258d108b8be25f2c50ab3c85fd662c22cde4b3fed0a8 (both sentences),
 # 34e9926f799f61106928bd99de9f8458abe5b66c9c73d54e93ef0b8200accead (repo link),
@@ -57,7 +54,10 @@ echo "Building from $COMMIT ($COMMIT_DATE)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/src"
-git archive "$COMMIT" paper/main.tex paper/figs checks APACHE-LICENSE LICENSE-CC-BY-4.0.txt NOTICE | tar -x -C "$WORK/src"
+# Since 31 Dec 2026 Paper 1 lives in RSR_Paper_I/; older commits have it at the top level.
+if git cat-file -e "$COMMIT:RSR_Paper_I/paper/main.tex" 2>/dev/null; then P="RSR_Paper_I/"; else P=""; fi
+git archive "$COMMIT" "${P}paper/main.tex" "${P}paper/figs" "${P}checks" APACHE-LICENSE LICENSE-CC-BY-4.0.txt NOTICE | tar -x -C "$WORK/src"
+if [ -n "$P" ]; then mv "$WORK/src/RSR_Paper_I/paper" "$WORK/src/RSR_Paper_I/checks" "$WORK/src/"; rmdir "$WORK/src/RSR_Paper_I"; fi
 
 # 2. Declarations guard
 DECL_SHA="$(python3 - "$WORK/src/paper/main.tex" <<'PY'
@@ -108,7 +108,7 @@ SAME=""
 CHECK_FILES="checks_paper1.json checks_audit8b.json checks_diagrams.json"
 [ "${SKIP_SLOW:-0}" != "1" ] && CHECK_FILES="$CHECK_FILES checks_rebuild.json"
 for f in $CHECK_FILES; do
-  if git show "$COMMIT:checks/$f" | cmp -s - "$WORK/src/checks/$f"; then SAME="$SAME $f identical to the committed copy;"
+  if git show "$COMMIT:${P}checks/$f" | cmp -s - "$WORK/src/checks/$f"; then SAME="$SAME $f identical to the committed copy;"
   else SAME="$SAME $f DIFFERS from the committed copy;"; fi
 done
 echo "Outputs:$SAME"
