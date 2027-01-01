@@ -35,6 +35,7 @@ cd RSR_Paper_III && pip install -r requirements.txt && bash reproduce_all.sh
 | Paper I text and figures (`RSR_Paper_I/paper/`) | CC BY 4.0 ([`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)) |
 | Paper I code (`RSR_Paper_I/checks/`, `RSR_Paper_I/release/`) | Apache-2.0 ([`APACHE-LICENSE`](APACHE-LICENSE)) |
 | Paper II and III code | MIT (the `LICENSE` file in each folder) |
+| Paper II and III manuscripts (Zenodo, on publication) | CC BY 4.0 |
 | MIMIC-IV demo data and tables derived from it (`RSR_Paper_II/datasets/`) | Open Database License v1.0 ([licence text](RSR_Paper_II/datasets/01_source_mimic_iv_demo_meds/LICENSE.txt)) |
 
 [`NOTICE`](NOTICE) sets out the split. [`CITATION.cff`](CITATION.cff) gives the citation for Paper I, so GitHub shows a "Cite this repository" button.
