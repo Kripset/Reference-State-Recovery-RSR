@@ -107,4 +107,10 @@ The scripts are those used for the paper, with these edits only: data and output
 
 ## Licence
 
-MIT (see `LICENSE`). The MIMIC-IV demo data are not part of this licence.
+| What | Licence |
+|---|---|
+| The code in this folder | MIT (see [`LICENSE`](LICENSE)) |
+| The manuscript (deposited on Zenodo on publication) | CC BY 4.0 |
+| The MIMIC-IV demo data in `datasets/01_source_mimic_iv_demo_meds/` and the tables derived from them | Open Database License v1.0 (see [`datasets/01_source_mimic_iv_demo_meds/LICENSE.txt`](datasets/01_source_mimic_iv_demo_meds/LICENSE.txt)) |
+
+The MIT licence covers the code only, not the data.

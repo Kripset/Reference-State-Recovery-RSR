@@ -32,4 +32,7 @@ Tables 1 to 4 are text tables and need no code.
 
 ## Licence
 
-MIT (see `LICENSE`).
+| What | Licence |
+|---|---|
+| The code and simulated outputs in this folder | MIT (see [`LICENSE`](LICENSE)) |
+| The manuscript (deposited on Zenodo on publication) | CC BY 4.0 |
